@@ -10,7 +10,7 @@ import { SearchButton } from "./SearchDialog";
 import { useShop } from "@/lib/store";
 import { moreNav, nav, site } from "@/lib/site";
 
-const moreLinks = moreNav.flatMap((g) => g.links);
+const moreLinks = moreNav;
 
 function Count({ n }: { n: number }) {
   if (!n) return null;
@@ -81,11 +81,12 @@ export function Header() {
   }, [moreOpen]);
 
   const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
     const path = href.split("#")[0];
     if (href.includes("#")) return false;
     return pathname === path || pathname.startsWith(path + "/");
   };
-  const moreActive = moreLinks.some((l) => !l.href.includes("#") && pathname === l.href);
+  const moreActive = moreLinks.some((l) => !l.href.includes("#") && (pathname === l.href || pathname.startsWith(l.href + "/")));
 
   return (
     <>
@@ -101,16 +102,18 @@ export function Header() {
               {site.email}
             </a>
             <LanguageSwitcher className="hidden sm:inline-flex" />
-            <span className="hidden items-center gap-4 lg:inline-flex">
+            <span className="hidden items-center gap-4 xl:inline-flex">
               <SearchButton className="hover:text-lime" iconClass="h-4 w-4" />
               <Link href="/wishlist" aria-label={`Wishlist, ${wishlist.length} saved`} className="relative hover:text-lime">
                 <Heart className="h-4 w-4" aria-hidden />
                 <Count n={wishlist.length} />
               </Link>
-              <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative hover:text-lime">
-                <ShoppingBag className="h-4 w-4" aria-hidden />
-                <Count n={cartCount} />
-              </Link>
+              {cartCount > 0 ? (
+                <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative hover:text-lime">
+                  <ShoppingBag className="h-4 w-4" aria-hidden />
+                  <Count n={cartCount} />
+                </Link>
+              ) : null}
             </span>
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <UserRound className="h-3.5 w-3.5" aria-hidden />
@@ -119,7 +122,7 @@ export function Header() {
               </Link>
               <span aria-hidden className="text-paper/40">|</span>
               <Link href="/register" className="hover:text-lime">
-                Register
+                Sign up
               </Link>
             </span>
           </div>
@@ -134,14 +137,14 @@ export function Header() {
         <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 xl:gap-1">
+          <nav aria-label="Main" className="hidden xl:block">
+            <ul className="flex items-center gap-0.5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`rounded-full px-2.5 py-2 text-[0.98rem] font-medium transition-colors xl:px-4 ${
+                    className={`rounded-full px-3.5 py-2 text-[0.98rem] font-medium whitespace-nowrap transition-colors ${
                       isActive(item.href) ? "bg-forest text-paper" : "text-forest hover:bg-forest/8"
                     }`}
                   >
@@ -155,7 +158,7 @@ export function Header() {
                   onClick={() => setMoreOpen((o) => (hovering.current ? true : !o))}
                   aria-expanded={moreOpen}
                   aria-controls="more-menu"
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-[0.98rem] font-medium transition-colors xl:px-4 ${
+                  className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.98rem] font-medium transition-colors ${
                     moreActive ? "bg-forest text-paper" : "text-forest hover:bg-forest/8"
                   }`}
                 >
@@ -164,53 +167,40 @@ export function Header() {
                 </button>
                 <div
                   id="more-menu"
-                  className={`absolute top-full right-0 mt-3 w-[34rem] origin-top-right before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-6 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
+                  className={`absolute top-full right-0 mt-3 w-[19rem] origin-top-right before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-3 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
                     moreOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-2 scale-[0.98] opacity-0"
                   }`}
                 >
-                  <div className="grid grid-cols-2 gap-6">
-                    {moreNav.map((group) => (
-                      <div key={group.title}>
-                        <p className="display text-lg text-leaf">{group.title}</p>
-                        <ul className="mt-2 space-y-0.5">
-                          {group.links.map((l) => (
-                            <li key={l.href}>
-                              <Link
-                                href={l.href}
-                                onClick={() => setMoreOpen(false)}
-                                aria-current={pathname === l.href ? "page" : undefined}
-                                className={`-mx-3 block rounded-xl px-3 py-2 font-medium transition-colors hover:bg-water ${
-                                  pathname === l.href ? "text-leaf" : "text-forest"
-                                }`}
-                              >
-                                {l.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                  <ul className="space-y-0.5">
+                    {moreNav.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          onClick={() => setMoreOpen(false)}
+                          aria-current={pathname === l.href ? "page" : undefined}
+                          className={`block rounded-xl px-3 py-2 font-medium transition-colors hover:bg-water ${
+                            pathname === l.href ? "text-leaf" : "text-forest"
+                          }`}
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </li>
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/donate"
-              className="hidden rounded-full bg-saffron px-5 py-2.5 text-[0.98rem] font-semibold text-white transition-colors hover:bg-saffron-2 sm:inline-flex"
-            >
-              Donate
-            </Link>
             <SearchButton
-              className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 xl:hidden"
               iconClass="h-5 w-5"
             />
             <Link
               href="/cart"
               aria-label={`Cart, ${cartCount} items`}
-              className="relative grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 lg:hidden"
+              className="relative grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 xl:hidden"
             >
               <ShoppingBag className="h-5 w-5" aria-hidden />
               <Count n={cartCount} />
@@ -218,7 +208,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="grid h-11 w-11 place-items-center rounded-full bg-forest text-paper lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full bg-forest text-paper xl:hidden"
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -234,7 +224,7 @@ export function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`fixed inset-0 z-[60] overflow-y-auto bg-forest text-paper transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] overflow-y-auto bg-forest text-paper transition-[opacity,visibility] duration-300 xl:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -251,7 +241,7 @@ export function Header() {
         </div>
         <nav aria-label="Mobile" className="container-x mt-6 pb-12">
           <ul className="space-y-0.5">
-            {[{ href: "/", label: "Home" }, ...nav, { href: "/donate", label: "Donate" }].map((item, i) => (
+            {nav.map((item, i) => (
               <li
                 key={item.href}
                 style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
@@ -260,13 +250,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`display block py-1.5 text-[2.6rem] ${
-                    item.href === "/donate"
-                      ? "text-saffron"
-                      : isActive(item.href) || (item.href === "/" && pathname === "/")
-                        ? "text-lime"
-                        : "text-paper"
-                  }`}
+                  className={`display block py-1.5 text-[2.3rem] ${isActive(item.href) ? "text-lime" : "text-paper"}`}
                 >
                   {item.label}
                 </Link>
@@ -274,21 +258,21 @@ export function Header() {
             ))}
           </ul>
 
-          <div className="mt-8 grid gap-8 border-t border-paper/15 pt-8 sm:grid-cols-2">
-            {moreNav.map((group) => (
-              <div key={group.title}>
-                <p className="display text-lg text-lime">{group.title}</p>
-                <ul className="mt-2 space-y-1">
-                  {group.links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} onClick={() => setOpen(false)} className="block py-1 text-lg text-paper/85 hover:text-lime">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-8 border-t border-paper/15 pt-8">
+            <p className="display text-lg text-lime">More</p>
+            <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
+              {moreNav.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={`block py-1.5 text-lg hover:text-lime ${pathname === l.href ? "text-lime" : "text-paper/85"}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/15 pt-8 text-lg">
@@ -311,7 +295,7 @@ export function Header() {
               Log in
             </Link>
             <Link href="/register" onClick={() => setOpen(false)} className="rounded-full border-2 border-paper/40 px-6 py-3 font-semibold text-paper">
-              Register
+              Sign up
             </Link>
           </div>
 

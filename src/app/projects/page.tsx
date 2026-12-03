@@ -31,7 +31,7 @@ export default function ProjectsPage() {
                     alt={p.alt}
                     fill
                     sizes={i === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className={`transition-transform duration-700 ease-out group-hover:scale-105 ${"fit" in p && p.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
                   />
                 </div>
                 <div className="p-7 md:p-9">
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
               Register as a water producer, distributor or retailer, or ask us about bringing a filter plant to your
               building.
             </p>
-            <Link href="/get-involved" className="mt-6 inline-flex w-fit rounded-full bg-paper px-6 py-3 font-semibold text-forest hover:bg-lime">
+            <Link href="/registration-portal" className="mt-6 inline-flex w-fit rounded-full bg-paper px-6 py-3 font-semibold text-forest hover:bg-lime">
               See registrations
             </Link>
           </li>

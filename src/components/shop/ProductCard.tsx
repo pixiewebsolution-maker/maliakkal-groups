@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ClipboardCheck, Droplets, Heart, Pill, ShoppingBag, Wrench } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { formatINR, type CategoryId, type Product } from "@/lib/shop";
 import { shop, useShop } from "@/lib/store";
@@ -81,10 +82,21 @@ export function AddButton({ product, className = "" }: { product: Product; class
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article id={product.id} className="lift flex scroll-mt-32 flex-col rounded-[1.5rem] bg-paper-2 p-5">
-      <div className="flex items-start justify-between gap-3">
-        <CategoryIcon category={product.category} className="h-14 w-14" />
-        <WishButton id={product.id} name={product.name} />
-      </div>
+      {product.image ? (
+        <div className="relative">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+            <Image src={product.image} alt="" fill sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-contain p-3" />
+          </div>
+          <div className="absolute top-2 right-2">
+            <WishButton id={product.id} name={product.name} />
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-start justify-between gap-3">
+          <CategoryIcon category={product.category} className="h-14 w-14" />
+          <WishButton id={product.id} name={product.name} />
+        </div>
+      )}
       <h3 className="mt-4 font-semibold leading-snug text-forest">{product.name}</h3>
       <p className="mt-1.5 flex-1 text-sm text-stone">{product.text}</p>
       <div className="mt-4">

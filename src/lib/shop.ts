@@ -14,6 +14,8 @@ export type Product = {
   /** Shown under the price, e.g. "booking fee" or "per year". */
   priceNote?: string;
   text: string;
+  /** Optional product photo in /public. */
+  image?: string;
   /** Extra words people might search for. */
   keywords?: string;
 };
@@ -45,8 +47,8 @@ export const products: Product[] = [
   { id: "seven-seas-cod-liver-oil", name: "Seven Seas Original Cod Liver Oil Capsule", category: "nutrition", price: null, text: "Cod liver oil capsules.", keywords: "fish oil" },
 
   // Water
-  { id: "water-filter-plant-booking", name: "iBOI Water Filter Plant: book with cash on delivery", category: "water", price: 5024, priceNote: "booking fee", text: "900 litres an hour, no electricity, no chemicals. Pay the balance on delivery; the fee is adjusted against your invoice and not returned if you cancel.", keywords: "filter plant purifier water treatment" },
-  { id: "water-filter-plant-po", name: "iBOI Water Filter Plant: purchase order", category: "water", price: null, priceNote: "quoted on proforma invoice", text: "Send a purchase order and pay 100% against our proforma invoice.", keywords: "filter plant purifier quote" },
+  { id: "water-filter-plant-booking", name: "iBOI Water Filter Plant: book with cash on delivery", category: "water", image: "/images/site/water-filter-plant.jpg", price: 5024, priceNote: "booking fee", text: "900 litres an hour, no electricity, no chemicals. Pay the balance on delivery; the fee is adjusted against your invoice and not returned if you cancel.", keywords: "filter plant purifier water treatment" },
+  { id: "water-filter-plant-po", name: "iBOI Water Filter Plant: purchase order", category: "water", image: "/images/site/water-filter-plant.jpg", price: null, priceNote: "quoted on proforma invoice", text: "Send a purchase order and pay 100% against our proforma invoice.", keywords: "filter plant purifier quote" },
 
   // Services
   { id: "annual-maintenance", name: "Annual maintenance contract", category: "services", price: 4999, priceNote: "per year, incl. GST", text: "24×7 customer service and free, unlimited service for product defects.", keywords: "amc service warranty" },

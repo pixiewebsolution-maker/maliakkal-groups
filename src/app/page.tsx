@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="container-x grid items-center gap-14 pt-10 pb-20 md:pt-14 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:pb-28">
+      <section className="container-x grid items-center gap-10 pt-8 pb-14 md:gap-14 md:pt-14 md:pb-20 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:pb-28">
         <div>
           <h1 className="rise display text-[clamp(3.1rem,7vw,6.4rem)] text-forest">
             Together for a sustainable and equitable future
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
             <article data-reveal className="shadow-card overflow-hidden rounded-[2rem] bg-paper-2">
               <div data-reveal="zoom" className="relative aspect-[16/9]">
-                <Image src={img(photo("1534274988757-a28bf1a57c17"))} alt="Heavy rain clouds gathering in the sky" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <Image src="/images/site/water-splash.jpg" alt="Clear water splashing against a blue background" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <div className="p-7 md:p-10">
                 <h3 className="display text-4xl text-forest">Fresh and Alkaline Water Project</h3>
@@ -159,10 +159,18 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <div className="relative mt-auto aspect-[16/9] lg:aspect-auto lg:flex-1">
-                <Image src={img(photo("1548839140-29a749e1cf4d"), 900)} alt="Clear water pouring into a glass" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-                <div className="absolute inset-x-0 bottom-0 p-7 md:p-10">
-                  <ButtonLink href="/projects/water-filter-plant" variant="light">See the filter plant</ButtonLink>
+              <div className="relative mx-4 mt-auto mb-4 flex flex-col overflow-hidden rounded-[1.5rem] bg-white md:mx-6 md:mb-6 lg:flex-1">
+                <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[16rem] lg:flex-1">
+                  <Image
+                    src="/images/site/water-filter-plant.jpg"
+                    alt="The iBOI Water Filter Plant: two steel filter columns with pipes and valves"
+                    fill
+                    sizes="(min-width: 1024px) 35vw, 90vw"
+                    className="object-contain p-4"
+                  />
+                </div>
+                <div className="p-5 pt-0">
+                  <ButtonLink href="/projects/water-filter-plant">See the filter plant</ButtonLink>
                 </div>
               </div>
             </article>
@@ -254,7 +262,7 @@ export default function Home() {
               </li>
             ))}
             <li className="pt-2">
-              <ButtonLink href="/get-involved">Register now</ButtonLink>
+              <ButtonLink href="/registration-portal">Register now</ButtonLink>
             </li>
           </ul>
         </div>

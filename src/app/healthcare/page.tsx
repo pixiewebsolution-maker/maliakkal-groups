@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Clock, FileText, Phone, Truck } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
-import { photo, site, waLink } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pharmacy and healthcare",
@@ -34,8 +34,8 @@ export default function HealthcarePage() {
       <PageHero
         title="Pharmacy and healthcare"
         intro="Approved and licensed under the Department of Drug Control, Government of Kerala. Medicines are not sold online: enquire with your prescription and we deliver to your doorstep."
-        image={photo("1576091160550-2173dba999ef")}
-        alt="A stethoscope beside a laptop on a desk"
+        image="/images/site/medicines.jpg"
+        alt="Strips of tablets and capsules"
       >
         <ButtonLink href={`${site.pharmacy.whatsappHref}?text=${encodeURIComponent("Hello, I would like to enquire about medicines. I will share my prescription.")}`}>
           Enquire on WhatsApp

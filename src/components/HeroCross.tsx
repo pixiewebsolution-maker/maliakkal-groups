@@ -23,7 +23,7 @@ export function HeroCross() {
 
   return (
     <div className="relative mx-auto w-full max-w-[34rem]">
-      <div className="relative aspect-[300/380]">
+      <div className="relative mx-auto aspect-[300/380] w-full max-w-[18.5rem] sm:max-w-[24rem] md:max-w-none">
         {/* saffron cross offset behind the photo */}
         <motion.div
           aria-hidden
@@ -74,14 +74,27 @@ export function HeroCross() {
         </ul>
       </div>
 
-      <ul className="mt-8 flex flex-wrap items-center gap-2 md:hidden lg:max-xl:flex" aria-label="Our ventures">
-        {chips.map((c) => (
-          <li key={c.name}>
-            <VentureChip name={c.name} badge={c.badge} />
+      {/* Phones and the 1024–1279px range: an even grid instead of floating chips. */}
+      <ul className="mt-8 grid grid-cols-2 gap-2.5 md:hidden lg:max-xl:grid" aria-label="Our ventures">
+        {tileOrder.map((c, i) => (
+          <li key={c.name} className={i === tileOrder.length - 1 ? "col-span-2" : ""}>
+            <VentureTile name={c.name} badge={c.badge} />
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+// Pairs that read well side by side; the long name gets a full row.
+const tileOrder = [chips[0], chips[3], chips[1], chips[2], chips[4]];
+
+function VentureTile({ name, badge }: { name: string; badge: string }) {
+  return (
+    <span className="flex h-full items-center justify-between gap-2 rounded-2xl border border-forest/10 bg-paper-2 py-2.5 pr-2.5 pl-3.5 text-forest shadow-[0_10px_24px_-16px_rgba(19,58,42,0.45)]">
+      <span className="text-[0.9rem] leading-tight font-semibold">{name}</span>
+      <span className="display shrink-0 rounded-full bg-leaf px-2.5 py-1 text-sm leading-none whitespace-nowrap text-white">{badge}</span>
+    </span>
   );
 }
 

@@ -55,7 +55,17 @@ export default function DonatePage() {
           <article data-reveal className="lift rounded-[1.5rem] bg-paper-2 p-8">
             <h2 data-reveal className="display text-3xl text-forest">Online</h2>
             <p className="mt-3 text-stone">Debit card, credit card, net banking, UPI or wallet.</p>
-            <p className="mt-3 text-stone">Message us on WhatsApp and we will send you a secure payment link.</p>
+            <p className="mt-3 text-stone">Scan with any UPI app (BHIM, Google Pay, PhonePe, Paytm), or message us on WhatsApp for a payment link.</p>
+            <div className="mt-5 w-44 overflow-hidden rounded-2xl border border-line bg-white p-2">
+              <Image
+                src="/images/site/upi-qr.png"
+                alt="UPI QR code for Best Organization Service Society of India"
+                width={760}
+                height={760}
+                sizes="176px"
+                className="h-auto w-full"
+              />
+            </div>
           </article>
           <article id="bank" data-reveal className="lift scroll-mt-28 rounded-[1.5rem] bg-paper-2 p-8">
             <h2 data-reveal className="display text-3xl text-forest">Bank transfer</h2>

@@ -24,7 +24,7 @@ export function PageHero({
           {children ? <div className="rise-2 mt-8 flex flex-wrap gap-3">{children}</div> : null}
         </div>
         <div className="unveil relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-          <Image src={img(image)} alt={alt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <Image src={image.startsWith("http") ? img(image) : image} alt={alt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
         </div>
       </div>
     </section>

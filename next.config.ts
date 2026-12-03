@@ -14,8 +14,9 @@ const nextConfig: NextConfig = {
       { source: "/water-project/:id*", destination: "/projects/water", permanent: true },
       { source: "/iboi-water-filter-plant/:id*", destination: "/projects/water-filter-plant", permanent: true },
       { source: "/iwater-filter-boss-of-india/:id*", destination: "/projects/water-filter-plant", permanent: true },
-      { source: "/registration-portal/:id*", destination: "/get-involved", permanent: true },
-      { source: "/downloads/:id*", destination: "/get-involved#downloads", permanent: true },
+      { source: "/registration-portal/:id+", destination: "/registration-portal", permanent: true },
+      { source: "/get-involved", destination: "/registration-portal", permanent: true },
+      { source: "/downloads/:id+", destination: "/downloads", permanent: true },
       { source: "/payments/:id*", destination: "/donate", permanent: true },
       { source: "/contact-us/:id*", destination: "/contact", permanent: true },
       { source: "/about-us/:id*", destination: "/about", permanent: true },
@@ -27,9 +28,8 @@ const nextConfig: NextConfig = {
       { source: "/feedbacksuggestioncomplaint/:id*", destination: "/feedback", permanent: true },
       { source: "/privacy-policy/:id*", destination: "/privacy", permanent: true },
       { source: "/terms-of-service/:id*", destination: "/terms", permanent: true },
-      // AgriBOI and HomeBOI had no content on the old site.
-      { source: "/iboi-agro/:id*", destination: "/divisions#agri-mall-24", permanent: true },
-      { source: "/iboi-home/:id*", destination: "/divisions", permanent: true },
+      { source: "/iboi-agro/:id*", destination: "/agriboi", permanent: true },
+      { source: "/iboi-home/:id*", destination: "/homeboi", permanent: true },
     ];
   },
   turbopack: {

@@ -6,7 +6,8 @@
 export const photo = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 /** Sized, cropped Unsplash URL for next/image. */
-export const img = (src: string, w = 1200) => `${src}?w=${w}&q=75&auto=format&fit=crop`;
+/** Sized, cropped Unsplash URL for next/image. Local images (starting with "/") pass through. */
+export const img = (src: string, w = 1200) => (src.startsWith("/") ? src : `${src}?w=${w}&q=75&auto=format&fit=crop`);
 
 export const site = {
   name: "Maliakkal Groups",
@@ -72,39 +73,38 @@ export const accountsOpen = false;
 export const waLink = (text: string) =>
   `${site.whatsappHref}?text=${encodeURIComponent(text)}`;
 
+/** Main menu, in the same order as the old bossofindia.com menu. */
 export const nav = [
-  { href: "/about", label: "About" },
-  { href: "/divisions", label: "Divisions" },
-  { href: "/projects", label: "Projects" },
-  { href: "/get-involved", label: "Get involved" },
-  { href: "/shop", label: "Shop" },
+  { href: "/", label: "Home" },
+  { href: "/registration-portal", label: "Registration Portal" },
+  { href: "/donate", label: "Payments & Donations" },
+  { href: "/downloads", label: "Downloads" },
   { href: "/careers", label: "Careers" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About Us" },
 ];
 
-/** Pages behind the "More" menu, grouped as on the old site. */
+/** The "More" menu, in the old site's order. */
 export const moreNav = [
-  {
-    title: "Services",
-    links: [
-      { href: "/healthcare", label: "Pharmacy and healthcare" },
-      { href: "/projects/water", label: "Water Project" },
-      { href: "/projects/water-filter-plant", label: "Water Filter Plant" },
-      { href: "/service", label: "Product registration and service" },
-      { href: "/track-order", label: "Track an order" },
-    ],
-  },
-  {
-    title: "Help",
-    links: [
-      { href: "/get-involved#downloads", label: "Downloads" },
-      { href: "/faq", label: "Questions and answers" },
-      { href: "/feedback", label: "Feedback, suggestions and complaints" },
-      { href: "/refunds", label: "Shipping, cancellation and refunds" },
-      { href: "/privacy", label: "Privacy policy" },
-      { href: "/terms", label: "Terms of service" },
-    ],
-  },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/healthcare", label: "Maliakkal Healthcare" },
+  { href: "/projects/water", label: "Maliakkal Water Project" },
+  { href: "/projects/water-filter-plant", label: "iBOI Water Filter Plant" },
+  { href: "/service", label: "Product Registration and Service" },
+  { href: "/agriboi", label: "AGRIBOI" },
+  { href: "/homeboi", label: "HOMEBOI" },
+  { href: "/feedback", label: "Feedback/Suggestion/Complaint" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Service" },
+  { href: "/faq", label: "FAQ" },
+];
+
+/** Pages that are not in the old menu; linked from the footer. */
+export const footerExtra = [
+  { href: "/divisions", label: "Our divisions" },
+  { href: "/projects", label: "Current projects" },
+  { href: "/shop", label: "Shop" },
+  { href: "/track-order", label: "Track an order" },
+  { href: "/refunds", label: "Shipping, cancellation and refunds" },
 ];
 
 export type Division = {
@@ -172,12 +172,12 @@ export const divisions: Division[] = [
 ];
 
 export const sectors = [
-  { name: "Healthcare", text: "Essential medicines, health camps and MediBOI B2B supply, closing the gap between the cost of care and those who need it.", image: photo("1576091160550-2173dba999ef"), alt: "A stethoscope beside a laptop on a desk" },
-  { name: "Agriculture", text: "Organic crop cultivation, traditional farming practices and fair markets for farmers.", image: photo("1605000797499-95a51c5269ae"), alt: "A farmer walking through a green field" },
+  { name: "Healthcare", text: "Essential medicines, health camps and MediBOI B2B supply, closing the gap between the cost of care and those who need it.", image: "/images/site/medicines.jpg", alt: "Strips of tablets and capsules" },
+  { name: "Agriculture", text: "Organic crop cultivation, traditional farming practices and fair markets for farmers.", image: "/images/site/agriculture-tea.jpg", alt: "Rows of green crops on a farm" },
   { name: "Clean water", text: "Rain harvesting, bottling and chemical-free filter plants.", image: photo("1497436072909-60f360e1d4b1"), alt: "An aerial view of a river beside green forest" },
   { name: "Tourism", text: "Farm tourism, eco-tourism and health tourism that lift local livelihoods.", image: photo("1602216056096-3b40cc0c9944"), alt: "A houseboat on the Kerala backwaters lined with palm trees" },
-  { name: "Infrastructure", text: "Economical buildings using pre-cast construction and low-cost materials.", image: photo("1504384308090-c894fdcc538d"), alt: "A team working together in an office" },
-  { name: "Renewable energy", text: "Wind, biogas and solar power for everyone, at the levels they need.", image: photo("1509391366360-2e959784a276"), alt: "Rows of solar panels under a blue sky" },
+  { name: "Infrastructure", text: "Economical buildings using pre-cast construction and low-cost materials.", image: "/images/site/infrastructure.jpg", alt: "Cranes over a building under construction" },
+  { name: "Renewable energy", text: "Wind, biogas and solar power for everyone, at the levels they need.", image: "/images/site/iboi-power.jpg", alt: "Wind turbines behind rows of solar panels" },
 ];
 
 export const projects = [
@@ -186,24 +186,26 @@ export const projects = [
     name: "Fresh Water Project",
     short: "Rain harvest ponds, local bottling and jobs for the families who run them.",
     href: "/projects/water",
-    image: photo("1534274988757-a28bf1a57c17"),
-    alt: "Heavy rain clouds gathering in the sky",
+    image: "/images/site/water-splash.jpg",
+    alt: "Clear water splashing against a blue background",
   },
   {
     slug: "water",
     name: "Alkaline Water Project",
     short: "Alkaline ionised drinking water, produced and sold through a local network.",
     href: "/projects/water",
-    image: photo("1523362628745-0c100150b504"),
-    alt: "A bottle of drinking water against a bright background",
+    image: "/images/site/alkaline-water-poster.jpg",
+    fit: "contain",
+    alt: "Poster for Best Healthy Water, alkaline ionised water",
   },
   {
     slug: "water-filter-plant",
     name: "Water Filter Plant",
     short: "An indigenously developed plant that needs no electricity, chemicals or cartridges.",
     href: "/projects/water-filter-plant",
-    image: photo("1548839140-29a749e1cf4d"),
-    alt: "Clear water pouring into a glass",
+    image: "/images/site/water-filter-plant.jpg",
+    fit: "contain",
+    alt: "The iBOI Water Filter Plant: two steel filter columns with pipes and valves",
   },
 ];
 
@@ -289,7 +291,7 @@ export const homeFaqs = [
   },
   {
     q: "How do I register as a partner?",
-    a: "Choose the registration that fits you on the Get involved page: Advisory Board, Water Project partner, or franchise and distributor. Our team reviews every application and contacts you with next steps.",
+    a: "Choose the registration that fits you on the Registration Portal: Advisory Board, Water Project partner, or franchise and distributor. Our team reviews every application and contacts you with next steps.",
   },
   {
     q: "Can I use the documents in the downloads list?",

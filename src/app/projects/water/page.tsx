@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
-import { photo, waLink, img } from "@/lib/site";
+import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Fresh and Alkaline Water Project",
@@ -38,8 +38,8 @@ export default function WaterProjectPage() {
       <PageHero
         title="Water project and treatment plants"
         intro="In many crowded places, drinking water still comes from wells that are no longer safe, or from river and pond water treated with chlorine that harms health. Our Fresh and Alkaline Water Project brings safe water and steady work to the same communities."
-        image={photo("1534274988757-a28bf1a57c17")}
-        alt="Heavy rain clouds gathering in the sky"
+        image="/images/site/water-splash.jpg"
+        alt="Clear water splashing against a blue background"
       >
         <ButtonLink href="#register">Register for the project</ButtonLink>
         <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>
@@ -76,10 +76,10 @@ export default function WaterProjectPage() {
 
       <section className="container-x pb-20 md:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div data-reveal="zoom" className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+          <div data-reveal="zoom" className="shadow-card relative mx-auto aspect-square w-full max-w-[30rem] overflow-hidden rounded-[2rem]">
             <Image
-              src={img(photo("1523362628745-0c100150b504"))}
-              alt="A bottle of drinking water against a bright background"
+              src="/images/site/alkaline-water-poster.jpg"
+              alt="Poster for Best Healthy Water, alkaline ionised water"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
@@ -95,6 +95,26 @@ export default function WaterProjectPage() {
               Alkaline ionised water is sold alongside fresh drinking water, giving partners two products from one
               network.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-water">
+        <div className="container-x py-20 md:py-28">
+          <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Why clean water matters</h2>
+          <p data-reveal className="mt-5 max-w-[56ch] text-lg text-stone">
+            Most of the human body is water, so the water we drink shapes our health. These guides from the project
+            explain why.
+          </p>
+          <div data-reveal-stagger className="mt-10 grid gap-6 lg:grid-cols-2">
+            <figure className="shadow-card overflow-hidden rounded-[1.5rem] bg-paper-2">
+              <Image src="/images/site/why-water.jpg" alt="Infographic: how much of the brain, lungs, skin, bones and kidneys is water" width={1800} height={1013} sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full" />
+              <figcaption className="p-5 font-semibold text-forest">How much of our body is water</figcaption>
+            </figure>
+            <figure className="shadow-card overflow-hidden rounded-[1.5rem] bg-paper-2">
+              <Image src="/images/site/alkaline-benefits.jpg" alt="Infographic: health benefits of drinking alkaline water" width={1800} height={1013} sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full" />
+              <figcaption className="p-5 font-semibold text-forest">Health benefits of alkaline water</figcaption>
+            </figure>
           </div>
         </div>
       </section>

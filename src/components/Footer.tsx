@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ButtonLink } from "./Button";
-import { divisions, moreNav, nav, site } from "@/lib/site";
+import { footerExtra, moreNav, nav, site } from "@/lib/site";
 
-const [services, help] = moreNav;
+const moreMain = moreNav.slice(0, 7);
+const moreHelp = moreNav.slice(7);
 
 export function Footer() {
   return (
@@ -27,35 +28,33 @@ export function Footer() {
         </div>
 
         <div>
+          <h2 className="display text-xl text-paper">Menu</h2>
+          <ul className="mt-4 space-y-2">
+            {nav.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-lime">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="display text-xl text-paper">More</h2>
+          <ul className="mt-4 space-y-2">
+            {moreMain.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-lime">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h2 className="display text-xl text-paper">Explore</h2>
           <ul className="mt-4 space-y-2">
-            {[{ href: "/", label: "Home" }, ...nav, { href: "/donate", label: "Donate" }].map((l) => (
+            {footerExtra.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-lime">{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="display text-xl text-paper">Services</h2>
-          <ul className="mt-4 space-y-2">
-            {services.links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-lime">{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="display text-xl text-paper">Divisions</h2>
-          <ul className="mt-4 space-y-2">
-            {divisions.map((d) => (
-              <li key={d.slug}>
-                <Link href={`/divisions#${d.slug}`} className="hover:text-lime">
-                  {d.name} {d.badge === "24" ? "24" : ""}
-                </Link>
               </li>
             ))}
           </ul>
@@ -91,15 +90,13 @@ export function Footer() {
         <div className="container-x flex flex-col gap-2 py-6 text-sm text-paper/55 md:flex-row md:items-center md:justify-between">
           <p>© {site.founded}–2026 Maliakkal Groups. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {help.links
-              .filter((l) => !l.href.includes("#"))
-              .map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="hover:text-lime">
-                    {l.label === "Feedback, suggestions and complaints" ? "Feedback" : l.label === "Questions and answers" ? "FAQ" : l.label === "Shipping, cancellation and refunds" ? "Refunds" : l.label}
-                  </Link>
-                </li>
-              ))}
+            {moreHelp.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-lime">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="container-x pb-6 text-sm text-paper/55">

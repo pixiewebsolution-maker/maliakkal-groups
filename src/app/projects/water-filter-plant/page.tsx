@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { CountUp } from "@/components/CountUp";
 import { Faq } from "@/components/Faq";
-import { filterFaqs, filterFeatures, filterUses, photo, site, waLink, img } from "@/lib/site";
+import { filterFaqs, filterFeatures, filterUses, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Water Filter Plant",
@@ -44,14 +44,14 @@ export default function FilterPlantPage() {
             </div>
           </div>
           <div className="shadow-card unveil relative overflow-hidden rounded-[2rem] bg-forest text-paper">
-            <div data-reveal="zoom" className="relative aspect-[4/3]">
+            <div className="relative m-3 aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-white">
               <Image
-                src={img(photo("1548839140-29a749e1cf4d"))}
-                alt="Clear water pouring into a glass"
+                src="/images/site/water-filter-plant.jpg"
+                alt="The iBOI Water Filter Plant: two steel filter columns with pipes and valves"
                 fill
                 priority
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
+                className="object-contain p-4"
               />
             </div>
             <p className="flex items-baseline gap-3 p-7">
