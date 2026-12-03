@@ -13,6 +13,7 @@ const items = [
   { href: "/admin/tenders", label: "Tenders", icon: "Gavel" as const },
   { href: "/admin/applications", label: "Applications", icon: "FileText" as const },
   { href: "/admin/team", label: "Admin team", icon: "ShieldCheck" as const },
+  { href: "/admin/account", label: "Account", icon: "UserCog" as const },
 ];
 
 export default function AdminLayout({ children }: { children: ReactNode }) {

@@ -32,7 +32,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/regis
 
   return (
     <>
-      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] [&>*]:min-w-0">
         <label>
           <span className="sr-only">Search</span>
           <input name="q" defaultValue={f.q} placeholder="Name, organisation, phone, GSTIN, number, district" className={`${inputClass} mt-0`} />

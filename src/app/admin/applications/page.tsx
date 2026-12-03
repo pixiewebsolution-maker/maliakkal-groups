@@ -29,7 +29,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/appli
   const rows = await listApplications(f);
   return (
     <>
-      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-[2fr_1fr_auto]">
+      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] [&>*]:min-w-0">
         {f.tenderId ? <input type="hidden" name="tender" value={f.tenderId} /> : null}
         <label>
           <span className="sr-only">Search</span>
