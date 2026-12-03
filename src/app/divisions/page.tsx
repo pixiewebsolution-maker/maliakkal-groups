@@ -7,7 +7,7 @@ import { divisions, waLink, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our divisions",
   description:
-    "Food Mall 24, Agri Mall 24, One Nation One Price 24, the Maliakkal Foundation and Maliakkal International Group Pvt. Ltd.",
+    "Food & Agri Mall 24, One Nation One Price 24, the Maliakkal Foundation and Maliakkal International Group Pvt. Ltd.",
   alternates: { canonical: "/divisions" },
 };
 
@@ -15,10 +15,10 @@ export default function DivisionsPage() {
   return (
     <>
       <section className="container-x pt-10 pb-12 md:pt-16">
-        <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Five ventures, one purpose</h1>
+        <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Four divisions, one purpose</h1>
         <p className="rise-1 mt-6 max-w-[58ch] text-lg text-stone">
-          Each Maliakkal venture answers one everyday need: food on the table, a fair price for farmers, the same
-          price in every state, care for the deserving, and the trade that funds it all.
+          Each Maliakkal division answers one everyday need: food on the table and a fair price for farmers, the
+          same price in every state, care for the deserving, and the trade that funds it all.
         </p>
         <nav aria-label="Divisions on this page" className="rise-2 mt-8">
           <ul data-reveal-stagger className="flex flex-wrap gap-2">

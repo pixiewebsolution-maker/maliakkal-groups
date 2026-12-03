@@ -48,8 +48,33 @@ export default function PrivacyPage() {
                 <li>details you include in your message, application or order</li>
               </ul>
               <p>
+                If you register on our tender portal, we also keep: your organisation or FPO details, GST and PAN
+                numbers, qualification and biodata, tender experience, the names and phone numbers of your two
+                referees, bank details for returning an EMD, your tender applications, and the documents you upload
+                (such as your photo, certificates and EMD or bank guarantee proof).
+              </p>
+              <p>
                 Like most websites, our hosting provider also records basic technical information when you visit, such
                 as your IP address, browser type and the pages you open.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: "Tender portal accounts",
+          body: (
+            <>
+              <p>
+                Tender portal accounts and the documents in them are stored in our own database and private file
+                storage, hosted by DigitalOcean in India. Only you and our authorised staff can see your registration
+                and documents. Passwords are stored only as secure one-way hashes, and we never see them.
+              </p>
+              <p>
+                We use these details to assess your registration and tender applications, to contact you by
+                telephone, WhatsApp, email or post, and to process purchase orders and EMD refunds. We may call your
+                referees. We keep your records for as long as your account is open and for as long after as the law
+                requires for tender and tax records. To close your account or correct your details, call{" "}
+                {site.phone}.
               </p>
             </>
           ),
@@ -58,11 +83,10 @@ export default function PrivacyPage() {
           title: "Messages sent through WhatsApp or email",
           body: (
             <p>
-              Our forms, registrations and shop orders do not store your details on this website. They open WhatsApp
+              Apart from the tender portal, our forms, registrations and shop orders do not store your details on this website. They open WhatsApp
               or your email app with your message filled in, and nothing is sent until you press send there. Those
               messages are then handled under the privacy terms of WhatsApp or your email provider, as well as this
-              policy. Your cart, wishlist and the list of orders you have sent are saved only in your own browser on
-              this device, and you can clear them at any time.
+              policy.
             </p>
           ),
         },
@@ -70,9 +94,10 @@ export default function PrivacyPage() {
           title: "Cookies",
           body: (
             <p>
-              This website does not use advertising or tracking cookies. If you choose a language from the language
-              menu, Google Translate sets a cookie to remember your choice and translates the page through
-              Google&apos;s servers. If we add analytics or online accounts in future, we will update this page first.
+              This website does not use advertising or tracking cookies. When you log in to the tender portal, we
+              set one cookie that keeps you signed in; it is removed when you log out. If you choose a language from
+              the language menu, Google Translate sets a cookie to remember your choice and translates the page
+              through Google&apos;s servers. If we add analytics in future, we will update this page first.
             </p>
           ),
         },
@@ -105,11 +130,10 @@ export default function PrivacyPage() {
               <p>We do not sell your information. We may share it:</p>
               <ul>
                 <li>with companies in the Maliakkal group that provide the service you asked for</li>
-                <li>with service providers who work for us, such as payment and delivery partners</li>
+                <li>with service providers who work for us, such as payment and delivery services</li>
                 <li>with authorities, when the law requires it or in response to a valid request from a public authority</li>
                 <li>as part of a merger, acquisition or sale of assets</li>
                 <li>to do what you asked us to do when you gave us the information</li>
-                <li>to include your company&apos;s logo on our website, if you are a partner and agree to it</li>
                 <li>when we believe it is needed to protect the rights, property or safety of {site.name}, our customers or others</li>
                 <li>in any other case, with your consent</li>
               </ul>
@@ -181,7 +205,7 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 To use these rights, email{" "}
-                <a href="mailto:info.bossofindia@gmail.com" className={link}>info.bossofindia@gmail.com</a> or{" "}
+                <a href={`mailto:${site.email}`} className={link}>{site.email}</a> or{" "}
                 <a href={`mailto:${site.email}`} className={link}>{site.email}</a>. You can also complain to your local
                 data protection authority.
               </p>
@@ -227,7 +251,7 @@ export default function PrivacyPage() {
           title: "Links to other websites",
           body: (
             <p>
-              The Service links to websites we do not run, such as WhatsApp, Google Maps, Justdial and iboi24.com. We
+              The Service links to websites we do not run, such as WhatsApp, Google Maps and iboi24.com. We
               have no control over their content or privacy practices, so please read their privacy policies.
             </p>
           ),

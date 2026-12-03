@@ -3,27 +3,48 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Self-hosted on DigitalOcean: a small server bundle for the Docker image.
+  output: "standalone",
+  experimental: {
+    // Tender applications carry an EMD proof and up to 5 documents of 10 MB each.
+    serverActions: { bodySizeLimit: "70mb" },
+    // src/proxy.ts runs on /portal and /admin, where documents are uploaded.
+    proxyClientMaxBodySize: "70mb",
+  },
+  // Images never go through Vercel's on-demand optimiser (it has a monthly cap):
+  // Unsplash resizes its own photos, and our images are pre-built WebP files.
+  // See src/lib/image-loader.ts and scripts/optimize-images.mjs.
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 828, 1080, 1280, 1920],
+    imageSizes: [256, 384],
+    qualities: [80, 90],
   },
   // Send links from the old bossofindia.com pages to their new homes.
   async redirects() {
     return [
       { source: "/water-project/:id*", destination: "/projects/water", permanent: true },
-      { source: "/iboi-water-filter-plant/:id*", destination: "/projects/water-filter-plant", permanent: true },
-      { source: "/iwater-filter-boss-of-india/:id*", destination: "/projects/water-filter-plant", permanent: true },
+      { source: "/iboi-water-filter-plant/:id*", destination: "/projects/water", permanent: true },
+      { source: "/iwater-filter-boss-of-india/:id*", destination: "/projects/water", permanent: true },
+      // The filter plant and the pharmacy are no longer offered.
+      { source: "/projects/water-filter-plant", destination: "/projects/water", permanent: true },
+      { source: "/healthcare", destination: "/", permanent: true },
+      // The online shop is closed.
+      { source: "/shop", destination: "/projects", permanent: true },
+      { source: "/cart", destination: "/projects", permanent: true },
+      { source: "/wishlist", destination: "/projects", permanent: true },
+      { source: "/track-order", destination: "/contact", permanent: true },
       { source: "/registration-portal/:id+", destination: "/registration-portal", permanent: true },
       { source: "/get-involved", destination: "/registration-portal", permanent: true },
       { source: "/downloads/:id+", destination: "/downloads", permanent: true },
       { source: "/payments/:id*", destination: "/donate", permanent: true },
       { source: "/contact-us/:id*", destination: "/contact", permanent: true },
       { source: "/about-us/:id*", destination: "/about", permanent: true },
-      // ":id+" where the new path shares the old prefix, so /careers itself does not loop.
-      { source: "/careers/:id+", destination: "/careers", permanent: true },
+      // Careers is no longer offered.
+      { source: "/careers/:id*", destination: "/", permanent: true },
       { source: "/faq/:id+", destination: "/faq", permanent: true },
-      { source: "/boss-of-india-pharmacy-&-healthcare/:id*", destination: "/healthcare", permanent: true },
+      { source: "/boss-of-india-pharmacy-&-healthcare/:id*", destination: "/", permanent: true },
       { source: "/product-registration-and-service/:id*", destination: "/service", permanent: true },
       { source: "/feedbacksuggestioncomplaint/:id*", destination: "/feedback", permanent: true },
       { source: "/privacy-policy/:id*", destination: "/privacy", permanent: true },

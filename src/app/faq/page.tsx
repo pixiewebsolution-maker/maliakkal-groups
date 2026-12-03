@@ -2,23 +2,21 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { SimpleHero } from "@/components/SimpleHero";
-import { filterFaqs, homeFaqs, moreFaqs, site } from "@/lib/site";
+import { productFaqs, homeFaqs, moreFaqs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Questions and answers",
   description:
-    "Answers about Maliakkal Groups, donations, registrations, the Water Filter Plant, the pharmacy, careers and accounts.",
+    "Answers about Maliakkal Groups, donations, registrations, food, AWG Water, the E-Generator, tenders and FPOs.",
   alternates: { canonical: "/faq" },
 };
 
 const groups = [
   { id: "general", title: "About us", items: homeFaqs },
-  { id: "shopping", title: "Shopping and Janamithra", items: moreFaqs.shopping },
   { id: "payments", title: "Payments and fees", items: moreFaqs.payments },
-  { id: "water-filter-plant", title: "Water Filter Plant", items: filterFaqs },
-  { id: "healthcare", title: "Pharmacy", items: moreFaqs.healthcare },
-  { id: "careers", title: "Careers", items: moreFaqs.careers },
-  { id: "accounts", title: "Accounts", items: moreFaqs.accounts },
+  { id: "products", title: "Food, water and power", items: productFaqs },
+  { id: "accounts", title: "Tenders and the portal", items: moreFaqs.accounts },
+  { id: "fpos", title: "Farmer Producer Organisations (FPOs)", items: moreFaqs.fpos },
 ];
 
 export default function FaqPage() {

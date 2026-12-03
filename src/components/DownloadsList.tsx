@@ -1,13 +1,13 @@
 import { Download, FileText } from "lucide-react";
 import { downloads } from "@/lib/site";
 
-/** The partner documents copied from the old site, with download buttons. */
+/** The documents copied from the old site, with download buttons. */
 export function DownloadsList() {
   return (
   <section className="container-x pb-20 md:pb-28">
     <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div>
-        <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Partner documents</h2>
+        <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Documents</h2>
         <p data-reveal className="mt-6 max-w-[44ch] text-lg text-stone">
           Use these documents only after you receive an intimation from us. Downloading, using or copying them
           without our approval is not allowed.

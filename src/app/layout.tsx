@@ -1,28 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed, Kalam } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { AccountLinks } from "@/components/AccountLinks";
+import { HeaderPlaceholder } from "@/components/HeaderPlaceholder";
+import { Suspense } from "react";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Fonts are served from this site (src/app/fonts), so they load even when Google Fonts can't be reached.
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/barlow-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/barlow-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/barlow-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-barlow",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const barlowCondensed = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700" },
+    { path: "./fonts/barlow-condensed-latin-800-normal.woff2", weight: "800" },
+  ],
   variable: "--font-barlow-condensed",
   display: "swap",
 });
 
-const kalam = Kalam({
-  subsets: ["latin"],
-  weight: ["400"],
+const kalam = localFont({
+  src: [{ path: "./fonts/kalam-latin-400-normal.woff2", weight: "400" }],
   variable: "--font-kalam",
   display: "swap",
 });
@@ -53,16 +63,16 @@ const orgJsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/brand/maliakkal-logo.png`,
+  logo: `${site.url}/images/opt/brand-card-640.webp`,
   email: site.email,
   telephone: "+917373831831",
   foundingDate: String(site.founded),
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.address.line1,
-    addressLocality: "Mala, Thrissur",
-    addressRegion: "Kerala",
-    postalCode: "680732",
+    streetAddress: site.address.street,
+    addressLocality: `${site.address.locality}, ${site.address.district}`,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
     addressCountry: "IN",
   },
 };
@@ -80,7 +90,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        {/* The header reads the URL, so pages with an id in their address stream it in. */}
+        <Suspense fallback={<HeaderPlaceholder />}>
+          <Header account={<AccountLinks variant="bar" />} mobileAccount={<AccountLinks variant="menu" />} />
+        </Suspense>
         <main id="main" className="flex-1">
           {children}
         </main>

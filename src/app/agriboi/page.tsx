@@ -8,13 +8,13 @@ import { waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "AGRIBOI",
   description:
-    "AgriBOI: iBOI agro and organic farming, the AgriBOI FMCG supply chain and the Wednesday Market, through Agri Mall 24.",
+    "AgriBOI: iBOI agro and organic farming, the AgriBOI FMCG supply chain and the Wednesday Market, through Food & Agri Mall 24.",
   alternates: { canonical: "/agriboi" },
 };
 
 const points = [
   "Organic crop cultivation and traditional farming practices",
-  "Farm inputs and seedlings through Agri Mall 24",
+  "Farm inputs and seedlings through Food & Agri Mall 24",
   "The AgriBOI FMCG supply chain, from farm to shop",
   "The Wednesday Market for local produce",
 ];
@@ -24,15 +24,15 @@ export default function AgriboiPage() {
     <>
       <PageHero
         title="AGRIBOI"
-        intro="iBOI Agro and Organic Farming. We help farmers grow organically, reach buyers directly through Agri Mall 24 and the Wednesday Market, and keep more of the price for the people who grow our food."
+        intro="iBOI Agro and Organic Farming. We help farmers grow organically, reach buyers directly through Food & Agri Mall 24 and the Wednesday Market, and keep more of the price for the people who grow our food."
         image="/images/site/agriculture-tea.jpg"
         alt="Rows of green crops on a farm"
       >
         <ButtonLink href={waLink("Hello, I would like to know about AgriBOI agro and organic products.")}>
           Ask about AgriBOI
         </ButtonLink>
-        <ButtonLink href="/divisions#agri-mall-24" variant="outline">
-          About Agri Mall 24
+        <ButtonLink href="/divisions#food-agri-mall-24" variant="outline">
+          About Food & Agri Mall 24
         </ButtonLink>
       </PageHero>
 

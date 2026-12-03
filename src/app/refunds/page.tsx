@@ -27,8 +27,8 @@ export default function RefundsPage() {
           title: "Shipping",
           body: (
             <p>
-              Goods are shipped across India by our courier partners and India Post. Delivery takes at least 7 days
-              and at most 14 days. Made-to-order products, such as the Water Filter Plant, take about 30 days.
+              Goods are shipped across India by courier and India Post. Delivery takes at least 7 days
+              and at most 14 days. Made-to-order products, such as water generators and E-Generators, take about 30 days.
             </p>
           ),
         },

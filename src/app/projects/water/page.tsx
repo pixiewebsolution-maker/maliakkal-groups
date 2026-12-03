@@ -3,47 +3,41 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
-import { waLink } from "@/lib/site";
+import { waLink, waterGenerator } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Fresh and Alkaline Water Project",
+  title: "Fresh and Alkaline Water Project from Air",
   description:
-    "Rain harvest ponds, local bottling and steady jobs. Register as a water producer, distributor or retailer.",
+    "Drinking water made from the atmosphere with AWG Water machines, 1000 litres a day, bottled locally.",
   alternates: { canonical: "/projects/water" },
 };
 
 const objectives = [
   "Steady employment and income for many households",
   "Relief from waterborne diseases",
-  "Access to clean drinking water",
+  "Safe drinking water from the atmosphere",
   "Economic development for the whole region",
 ];
 
 const steps = [
-  { t: "Harvest the rain", d: "Rain runoff is collected in harvest ponds instead of flowing away to lakes and the sea." },
-  { t: "Test and treat", d: "Water is tested for dissolved waste and treated so it is safe to drink, without relying on chlorine." },
+  { t: "Make water from the atmosphere", d: "AWG Water machines draw in air and condense its moisture into water. No well, river or pipeline is needed." },
+  { t: "Treat and make alkaline", d: "The water is filtered and treated so it is safe to drink, and made alkaline, without relying on chlorine." },
   { t: "Bottle locally", d: "Local people, trained by us, bottle the water with our machinery." },
-  { t: "Sell and earn", d: "Producers, distributors and retailers sell the water and keep the income in their community." },
-];
-
-const roles = [
-  { t: "Water Producer", d: "Run a harvest pond and bottling unit in your area." },
-  { t: "Distributor", d: "Move bottled water from producers to shops in your district." },
-  { t: "Retailer", d: "Sell Fresh and Alkaline water to customers from your shop." },
+  { t: "Sell and earn", d: "Local shops sell the water, and the income stays in the community." },
 ];
 
 export default function WaterProjectPage() {
   return (
     <>
       <PageHero
-        title="Water project and treatment plants"
-        intro="In many crowded places, drinking water still comes from wells that are no longer safe, or from river and pond water treated with chlorine that harms health. Our Fresh and Alkaline Water Project brings safe water and steady work to the same communities."
+        title="Fresh and Alkaline Water Project from Air"
+        intro="In many crowded places, drinking water still comes from wells that are no longer safe, or from river and pond water treated with chlorine. Our AWG Water machines make safe drinking water from the atmosphere instead, and the project bottles it locally, bringing safe water and steady work to the same communities."
         image="/images/site/water-splash.jpg"
         alt="Clear water splashing against a blue background"
       >
-        <ButtonLink href="#register">Register for the project</ButtonLink>
-        <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>
-          Download the brochure (PDF, 3 MB)
+        <ButtonLink href="#generator">See AWG Water</ButtonLink>
+        <ButtonLink href={waLink("Hello, I would like to know more about AWG Water.")} variant="outline">
+          Ask on WhatsApp
         </ButtonLink>
       </PageHero>
 
@@ -62,7 +56,7 @@ export default function WaterProjectPage() {
       </section>
 
       <section className="container-x py-20 md:py-28">
-        <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">From rain to bottle</h2>
+        <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">From air to bottle</h2>
         <ol data-reveal-stagger className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.t} className="border-t-2 border-forest pt-6">
@@ -88,20 +82,83 @@ export default function WaterProjectPage() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">The market</h2>
             <p data-reveal className="mt-6 max-w-[54ch] text-lg text-stone">
-              We support every partner with promotional material so the water reaches buyers. We also ask buyers and
-              partners for feedback, and use it to improve how the project performs.
+              We support every producer and retailer with promotional material so the water reaches buyers. We also ask buyers and
+              producers for feedback, and use it to improve how the project performs.
             </p>
             <p data-reveal className="mt-4 max-w-[54ch] text-stone">
-              Alkaline ionised water is sold alongside fresh drinking water, giving partners two products from one
+              Alkaline ionised water is sold alongside fresh drinking water, giving producers two products from one
               network.
             </p>
           </div>
         </div>
       </section>
 
+      <section id="generator" className="scroll-mt-28 bg-forest text-paper">
+        <div className="container-x py-20 md:py-28">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <div>
+              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)]">AWG Water</h2>
+              <p className="mt-1 text-lg font-semibold text-lime">water.maliakkalgroup.com · 1000 litres a day capacity</p>
+              <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/80">
+                Safe drinking water from the atmosphere, for homes, offices, hospitals, schools and whole
+                villages. It needs electricity, but no water source at all.
+              </p>
+              <ul data-reveal-stagger className="mt-8 flex flex-wrap gap-2">
+                {waterGenerator.features.map((f) => (
+                  <li key={f} className="rounded-full border border-paper/20 px-3.5 py-1.5 text-sm">{f}</li>
+                ))}
+              </ul>
+              <div data-reveal className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href={waLink("Hello, I would like a quote for AWG Water.")} variant="light">
+                  Ask for a quote
+                </ButtonLink>
+              </div>
+            </div>
+            <div data-reveal="zoom" className="shadow-card relative aspect-[949/594] overflow-hidden rounded-[2rem]">
+              <Image
+                src="/images/site/water-generator.jpg"
+                alt="Three AWG Water machines: 1000, 500 and 100 litres a day"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div data-reveal className="mt-14 overflow-x-auto rounded-[1.5rem] border border-paper/15">
+            <table className="w-full min-w-[44rem] text-left">
+              <caption className="sr-only">AWG Water models</caption>
+              <thead className="border-b border-paper/15 text-sm text-paper/65">
+                <tr>
+                  {["Model", "Water a day", "Power use", "Power supply", "Weight", "Water treatment"].map((h) => (
+                    <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-paper/10">
+                {waterGenerator.models.map((m) => (
+                  <tr key={m.name}>
+                    <th scope="row" className="px-5 py-3.5 font-semibold text-lime">{m.name}</th>
+                    <td className="px-5 py-3.5">{m.litres.toLocaleString("en-IN")} litres</td>
+                    <td className="px-5 py-3.5">{m.power}</td>
+                    <td className="px-5 py-3.5">{m.supply}</td>
+                    <td className="px-5 py-3.5">{m.weight}</td>
+                    <td className="px-5 py-3.5">{m.treatment}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-paper/65">
+            Rated at 27°C and 80% relative humidity. Works from 20 to 45°C with humidity above 20%; output is lower in
+            cooler or drier air.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-water">
         <div className="container-x py-20 md:py-28">
-          <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Why clean water matters</h2>
+          <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Why safe water matters</h2>
           <p data-reveal className="mt-5 max-w-[56ch] text-lg text-stone">
             Most of the human body is water, so the water we drink shapes our health. These guides from the project
             explain why.
@@ -119,37 +176,6 @@ export default function WaterProjectPage() {
         </div>
       </section>
 
-      <section id="register" className="scroll-mt-28 bg-forest text-paper">
-        <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)]">Register for the Water Project</h2>
-            <p data-reveal className="mt-6 max-w-[48ch] text-lg text-paper/80">
-              Choose your role. The registration fee is ₹1,024 (one thousand and twenty-four rupees) and is not
-              refundable.
-            </p>
-            <p className="mt-4 text-paper/70">
-              Questions about registering? Write to us on WhatsApp and we will reply.
-            </p>
-          </div>
-          <ul data-reveal-stagger className="space-y-4">
-            {roles.map((r) => (
-              <li key={r.t} className="flex flex-col gap-4 rounded-[1.5rem] border border-paper/15 p-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <h3 className="display text-3xl text-lime">{r.t}</h3>
-                  <p className="mt-1 text-paper/75">{r.d}</p>
-                </div>
-                <ButtonLink
-                  href={waLink(`Hello, I would like to register as a ${r.t} for the Water Project (fee ₹1,024).`)}
-                  variant="light"
-                  className="shrink-0"
-                >
-                  Register
-                </ButtonLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </>
   );
 }

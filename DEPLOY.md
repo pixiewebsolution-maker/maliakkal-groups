@@ -1,0 +1,157 @@
+# Putting the site live on DigitalOcean
+
+The site is one Next.js server plus a PostgreSQL database. Uploaded documents
+(biodata, GST certificates, EMD proofs) are private files.
+
+There are two ways to host it. **Option A** is the simplest and cheapest, and
+is what the files in this repository are set up for.
+
+| | Option A: one Droplet | Option B: App Platform |
+| --- | --- | --- |
+| What runs where | Site, PostgreSQL and HTTPS on one server, with Docker | Site on App Platform, database on Managed PostgreSQL, files on Spaces |
+| Monthly cost (approx.) | Droplet 2 GB ($12) + backups ($2.40) | App ($12) + database ($15) + Spaces ($5) |
+| You look after | Updates and backups (scripts included) | Nothing; DigitalOcean manages it |
+
+---
+
+## Option A: one Droplet with Docker
+
+### 1. Create the Droplet
+
+1. In DigitalOcean, create a Droplet from the **Docker** image in the Marketplace
+   (Ubuntu with Docker already installed). Pick **Bangalore (BLR1)**, 2 GB RAM or more.
+2. Add your SSH key, and turn on **weekly backups**.
+3. Note its IP address.
+4. Add a **Cloud Firewall** (Networking → Firewalls) that allows only SSH (22), HTTP (80) and HTTPS (443) in.
+   PostgreSQL is never exposed; it only talks to the site inside Docker.
+5. Log in once and add 2 GB of swap, so building the site never runs out of memory:
+
+   ```bash
+   ssh root@YOUR_DROPLET_IP
+   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+   echo '/swapfile none swap sw 0 0' >> /etc/fstab
+   ```
+
+### 2. Point the domain at it
+
+At your domain registrar (or DigitalOcean Networking → Domains), create:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` (maliakkalgroup.com) | the Droplet's IP |
+| A | `www` | the Droplet's IP |
+
+Remove the old records that point at Vercel. Wait until `ping www.maliakkalgroup.com` shows the new IP.
+
+### 3. Put the code on the server
+
+If the repository is private, the server needs permission to read it. The simplest way: on GitHub, create a
+[fine-grained personal access token](https://github.com/settings/personal-access-tokens) with read-only access to
+**Contents** of this one repository, and use it as the password when `git clone` asks.
+
+```bash
+ssh root@YOUR_DROPLET_IP
+git clone https://github.com/pixiewebsolution-maker/maliakkal-groups.git /opt/maliakkal
+cd /opt/maliakkal
+cp .env.example .env
+nano .env
+```
+
+In `.env`, set at least:
+
+- `DOMAIN=maliakkalgroup.com`
+- `SITE_URL=https://www.maliakkalgroup.com`
+- `POSTGRES_PASSWORD=` a long random value, letters and numbers only (`openssl rand -hex 24` makes one)
+- `ADMIN_EMAIL=` and `ADMIN_PASSWORD=` for the first admin account
+- the `SMTP_` settings, so applicants get emails (see "Email" below)
+
+Leave `DATABASE_URL` as it is; `docker-compose.yml` sets it for you.
+
+Keep `.env` private: it holds your passwords. It is never copied into the Docker image or the repository.
+
+### 4. Start it
+
+```bash
+docker compose up -d --build
+docker compose logs -f app
+```
+
+The first start takes a few minutes. You should see `Database migrations are up to date`
+and `Created admin account`. Caddy gets the HTTPS certificate on its own. Then open
+https://www.maliakkalgroup.com/admin and log in.
+
+**After your first login, remove `ADMIN_PASSWORD` from `.env`** and change your password
+under Account.
+
+### 5. Backups
+
+```bash
+chmod +x deploy/backup.sh
+crontab -e
+# add this line: every night at 2:15
+15 2 * * * cd /opt/maliakkal && ./deploy/backup.sh >> backups/backup.log 2>&1
+```
+
+It keeps 14 days of database dumps and uploaded documents in `/opt/maliakkal/backups`.
+Copy them off the server now and then (for example to Spaces with `s3cmd`), as Droplet
+backups alone are weekly.
+
+To restore a database dump:
+
+```bash
+docker compose exec -T db pg_restore -U maliakkal -d maliakkal --clean < backups/db-YYYY-MM-DD_HHMM.dump
+```
+
+### 6. Updating the site later
+
+```bash
+cd /opt/maliakkal
+git pull
+docker compose up -d --build
+```
+
+Database changes run automatically when the new version starts.
+
+---
+
+## Option B: App Platform, Managed PostgreSQL and Spaces
+
+1. **Database:** create a Managed PostgreSQL 17 cluster in BLR1. Copy its connection string.
+2. **Spaces:** create a Space (private) in BLR1 and a Spaces access key.
+3. **App:** create an App from the GitHub repository. It finds the `Dockerfile`. Set:
+   - HTTP port `3000`, health check path `/api/health`
+   - Environment variables (mark the secret ones as encrypted):
+     - `DATABASE_URL` = the managed database connection string, and `DATABASE_SSL=true`
+     - `SITE_URL=https://www.maliakkalgroup.com`
+     - `S3_BUCKET`, `S3_REGION=blr1`, `S3_ENDPOINT=https://blr1.digitaloceanspaces.com`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
+     - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and the `SMTP_` settings
+4. Add the domains `maliakkalgroup.com` and `www.maliakkalgroup.com` to the app and follow the DNS steps it shows.
+
+App Platform has no lasting disk, which is why uploaded files go to Spaces in this option.
+Managed PostgreSQL has daily backups built in.
+
+---
+
+## Email
+
+Applicants get emails when they sign up, submit, apply and when you change a status.
+Without SMTP settings the site still works, and the emails are only written to the log.
+
+Any SMTP service works. Two easy ones:
+
+- **Gmail / Google Workspace:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, your address as `SMTP_USER`,
+  and an [app password](https://myaccount.google.com/apppasswords) as `SMTP_PASSWORD`. Fine for a few hundred emails a day.
+- **Brevo, Zoho ZeptoMail or Amazon SES** for more volume. Add their SPF and DKIM records to your domain so emails don't land in spam.
+
+Keep `MAIL_FROM` as helpworldwide24@gmail.com, the one email address the site uses, and `ADMIN_NOTIFY_EMAIL` to where new-registration alerts go.
+
+---
+
+## Checklist before announcing the portal
+
+- [ ] `https://www.maliakkalgroup.com/api/health` shows `{"ok":true}`
+- [ ] You can register a test vendor, upload a document, submit, and see it under Admin → Registrations
+- [ ] The test vendor gets the emails
+- [ ] Backups run (check `backups/backup.log` the next morning)
+- [ ] Delete the test vendor's data, or disable the account, before going live
+- [ ] Have the privacy policy and terms reviewed: the portal now stores personal data and documents

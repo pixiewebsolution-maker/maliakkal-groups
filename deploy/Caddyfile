@@ -1,0 +1,26 @@
+# HTTPS certificates are issued and renewed automatically.
+# Point the A records for DOMAIN and www.DOMAIN at the Droplet first.
+
+{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
+}
+
+www.{$DOMAIN} {
+	encode zstd gzip
+
+	# Tender applications can carry several documents.
+	request_body {
+		max_size 80MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}

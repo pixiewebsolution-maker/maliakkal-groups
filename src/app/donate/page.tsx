@@ -7,7 +7,7 @@ import { bankDetailsFile, photo, site, waLink, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Support clean water, fair food and care for deserving families. Donations are tax exempt under Section 80G.",
+    "Support safe drinking water, fair food and care for deserving families. Donations are tax exempt under Section 80G.",
   alternates: { canonical: "/donate" },
 };
 
@@ -35,8 +35,8 @@ export default function DonatePage() {
           <div className="max-w-2xl p-8 py-16 md:p-16 md:py-24">
             <h1 className="rise display text-[clamp(3.5rem,10vw,8rem)] leading-[0.85] text-paper">Help others</h1>
             <p className="rise-1 mt-6 max-w-[48ch] text-lg text-paper/85">
-              Your gift helps us serve the community that truly deserves it, in healthcare, agriculture, clean water
-              and more. Donations are tax exempt under Section 80G.
+              Your gift helps us serve the community that truly deserves it, with energy, safe drinking water, food
+              and care. Donations are tax exempt under Section 80G.
             </p>
             <div className="rise-2 mt-8 flex flex-wrap gap-3">
               <ButtonLink href={waLink("Hello, I would like to make a donation. Please send me the payment link.")} variant="donate" className="px-8 py-4 text-lg">
@@ -62,7 +62,7 @@ export default function DonatePage() {
                 alt="UPI QR code for Best Organization Service Society of India"
                 width={760}
                 height={760}
-                sizes="176px"
+                unoptimized
                 className="h-auto w-full"
               />
             </div>
@@ -105,9 +105,8 @@ export default function DonatePage() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)]">Where your gift goes</h2>
             <p data-reveal className="mt-6 max-w-[50ch] text-lg text-paper/80">
-              We serve the deserving community and support development in healthcare, agriculture, tourism,
-              infrastructure, renewable energy and resources, in India and abroad, to improve the livelihood of
-              common people.
+              We serve the deserving community through renewable energy, drinking water from the air, and
+              ready-to-eat and ready-to-cook food, in India and abroad, to improve the livelihood of common people.
             </p>
             <p className="mt-6 inline-flex rounded-full border border-lime/40 px-4 py-2 text-lime">
               Approved under Sections 12A and 80G of the Income Tax Act, 1961

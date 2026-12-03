@@ -47,7 +47,7 @@ export default function ServicePage() {
         title="Product registration and service"
         intro={
           <p>
-            Register your Water Filter Plant or other product, choose the cover that suits you, and book a technician
+            Register your iBOI water generator, E-Generator or other product, choose the cover that suits you, and book a technician
             when you need one. Every request opens WhatsApp with the details filled in.
           </p>
         }
@@ -100,8 +100,8 @@ export default function ServicePage() {
         <div data-reveal className="shadow-card mt-10 flex flex-col gap-4 rounded-[1.5rem] border border-line p-7 md:flex-row md:items-center md:justify-between">
           <p className="max-w-[56ch] text-stone">
             Need help choosing? Customer care is open 24×7 on{" "}
-            <a href={site.customerCareHref} className="whitespace-nowrap font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-              {site.customerCare}
+            <a href={site.phoneHref} className="whitespace-nowrap font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
+              {site.phone}
             </a>
             .
           </p>

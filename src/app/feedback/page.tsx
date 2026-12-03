@@ -30,10 +30,10 @@ export default function FeedbackPage() {
               <p className="mt-2 text-stone">
                 Customer care is open 24×7 on{" "}
                 <a
-                  href={site.customerCareHref}
+                  href={site.phoneHref}
                   className="whitespace-nowrap font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4"
                 >
-                  {site.customerCare}
+                  {site.phone}
                 </a>
                 .
               </p>

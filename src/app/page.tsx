@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageCircle } from "lucide-react";
-import { HeroCross } from "@/components/HeroCross";
+import { BrandCard } from "@/components/Logo";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { Marquee } from "@/components/Marquee";
 import { CountUp } from "@/components/CountUp";
-import { divisions, filterFeatures, homeFaqs, photo, registrations, sectors, site, waLink, img } from "@/lib/site";
+import { divisions, eGenerator, homeFaqs, photo, registrations, sectors, site, waLink, waterGenerator, img } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -18,8 +18,8 @@ export default function Home() {
             Together for a sustainable and equitable future
           </h1>
           <p className="rise-1 mt-7 max-w-[50ch] text-lg text-stone">
-            Maliakkal Groups brings food, farming, clean water, healthcare and fair trade under one roof, so the
-            people who need these services most can reach them at a fair price.
+            Maliakkal Groups brings renewable energy, drinking water from the air and good food under one roof, so
+            the people who need these most can reach them at a fair price.
           </p>
           <div className="rise-2 mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/divisions">See our divisions</ButtonLink>
@@ -32,12 +32,15 @@ export default function Home() {
             </a>
           </p>
         </div>
-        <HeroCross />
+        <div className="rise-2 relative mx-auto w-full max-w-[36rem]">
+          <div aria-hidden className="absolute inset-x-[8%] top-[12%] bottom-0 -z-10 rounded-[2rem] bg-leaf/15 blur-2xl" />
+          <BrandCard priority sizes="(min-width: 1024px) 36rem, 92vw" className="h-auto w-full drop-shadow-[0_24px_40px_rgb(19_58_42/0.22)]" />
+        </div>
       </section>
 
       <Marquee
-        label="Our ventures"
-        items={["Food Mall 24", "Agri Mall 24", "One Nation One Price 24", "Maliakkal Foundation", "Maliakkal International Group"]}
+        label="Our divisions"
+        items={["Food & Agri Mall 24", "One Nation One Price 24", "Maliakkal Foundation", "Maliakkal International Group"]}
       />
 
       {/* Who we are */}
@@ -49,20 +52,19 @@ export default function Home() {
           <div className="flex flex-col justify-center">
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Who we are</h2>
             <p data-reveal className="mt-6 max-w-[58ch] text-lg">
-              We serve the community that truly deserves it. Our work covers healthcare, agriculture, tourism,
-              infrastructure, renewable energy and natural resources, in India and abroad, with one aim: a better
+              We serve the community that truly deserves it. Our work covers renewable energy, drinking water from
+              the air, and ready-to-eat and ready-to-cook food, in India and abroad, with one aim: a better
               livelihood for common people.
             </p>
             <p data-reveal className="mt-4 max-w-[58ch] text-stone">
-              From our office in Mala, Thrissur, five ventures share the work. Each one runs on its own, and every
+              From our office in Mala, Thrissur, four divisions share the work. Each one runs on its own, and every
               rupee and every product is accounted for to the same standard.
             </p>
-            <dl data-reveal-stagger className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
+            <dl data-reveal-stagger className="mt-10 grid grid-cols-3 gap-x-8 gap-y-6 border-t border-line pt-8">
               {[
                 [String(site.founded), "Serving since"],
-                ["6", "Sectors we work in"],
+                ["4", "Ventures"],
                 ["24×7", "Customer care"],
-                ["80G", "Tax-exempt donations"],
               ].map(([v, l]) => (
                 <div key={l} className="flex flex-col-reverse justify-end gap-1.5">
                   <dt className="text-sm leading-snug text-stone">{l}</dt>
@@ -80,9 +82,9 @@ export default function Home() {
       {/* Divisions */}
       <section className="container-x py-20 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Five ventures, one purpose</h2>
+          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four divisions, one purpose</h2>
           <p className="max-w-[44ch] text-stone">
-            Each venture answers one everyday need. Together they make food, farming and fair trade work for ordinary
+            Each division answers one everyday need. Together they make food, farming and fair trade work for ordinary
             families.
           </p>
         </div>
@@ -113,7 +115,7 @@ export default function Home() {
       <section className="bg-water">
         <div className="container-x py-20 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 data-reveal className="display max-w-[13ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Clean water, close to home</h2>
+            <h2 data-reveal className="display max-w-[13ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Our water projects</h2>
             <ButtonLink href="/projects" variant="outline">All current projects</ButtonLink>
           </div>
 
@@ -123,13 +125,14 @@ export default function Home() {
                 <Image src="/images/site/water-splash.jpg" alt="Clear water splashing against a blue background" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <div className="p-7 md:p-10">
-                <h3 className="display text-4xl text-forest">Fresh and Alkaline Water Project</h3>
+                <h3 className="display text-4xl text-forest">Fresh and Alkaline Water Project from Air</h3>
                 <p data-reveal className="mt-4 max-w-[56ch] text-stone">
-                  Rain runoff is collected in harvest ponds, treated and bottled by local people we train. Families
-                  earn a steady income, waterborne illness falls, and less runoff reaches our lakes and seas.
+                  Our AWG Water machines make safe drinking water from the atmosphere, with no well, river or
+                  pipeline. Local people we train treat it, make it alkaline and bottle it. Families earn a steady
+                  income, and waterborne illness falls.
                 </p>
                 <ul data-reveal-stagger className="mt-6 grid gap-2 sm:grid-cols-2">
-                  {["Steady jobs for many households", "Relief from waterborne disease", "Clean drinking water for all", "Growth for the whole region"].map((t) => (
+                  {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
                     <li key={t} className="flex gap-2.5">
                       <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
                       {t}
@@ -144,36 +147,66 @@ export default function Home() {
 
             <article data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-forest text-paper">
               <div className="p-7 md:p-10">
-                <h3 className="display text-4xl">Water Filter Plant</h3>
+                <h3 className="display text-4xl">AWG Water</h3>
+                <p className="mt-1 font-semibold text-lime">water.maliakkalgroup.com</p>
                 <p className="mt-4 text-paper/75">
-                  Indigenously developed for homes, hospitals, hotels and hostels. It clears muddy, coloured and
-                  foul-smelling water without power or chemicals.
+                  Makes safe drinking water from the atmosphere for homes, offices, hospitals and whole communities.
+                  It needs no water source at all.
                 </p>
                 <p className="mt-8 flex items-baseline gap-3">
-                  <CountUp to={900} className="display text-7xl text-lime" />
-                  <span className="text-paper/75">litres an hour</span>
+                  <CountUp to={1000} className="display text-7xl text-lime" />
+                  <span className="text-paper/75">litres a day capacity</span>
                 </p>
                 <ul data-reveal-stagger className="mt-8 flex flex-wrap gap-2">
-                  {filterFeatures.slice(0, 5).map((f) => (
+                  {waterGenerator.features.slice(0, 4).map((f) => (
                     <li key={f} className="rounded-full border border-paper/20 px-3.5 py-1.5 text-sm">{f}</li>
                   ))}
                 </ul>
               </div>
-              <div className="relative mx-4 mt-auto mb-4 flex flex-col overflow-hidden rounded-[1.5rem] bg-white md:mx-6 md:mb-6 lg:flex-1">
-                <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[16rem] lg:flex-1">
+              <div className="relative mx-4 mt-auto mb-4 flex flex-col overflow-hidden rounded-[1.5rem] bg-[#cde6f6] md:mx-6 md:mb-6">
+                <div className="relative aspect-[949/594]">
                   <Image
-                    src="/images/site/water-filter-plant.jpg"
-                    alt="The iBOI Water Filter Plant: two steel filter columns with pipes and valves"
+                    src="/images/site/water-generator.jpg"
+                    alt="Three AWG Water machines: 1000, 500 and 100 litres a day"
                     fill
                     sizes="(min-width: 1024px) 35vw, 90vw"
-                    className="object-contain p-4"
+                    className="object-cover"
                   />
                 </div>
-                <div className="p-5 pt-0">
-                  <ButtonLink href="/projects/water-filter-plant">See the filter plant</ButtonLink>
+                <div className="p-5 pt-2">
+                  <ButtonLink href="/projects/water#generator">See the models</ButtonLink>
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* E-Generator */}
+      <section className="container-x py-20 md:py-28">
+        <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 lg:grid-cols-[1fr_1.1fr]">
+          <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
+            <Image src={img(photo("1589276534126-adef63a95e05"))} alt="Solar panels in a field beside battery storage units" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          </div>
+          <div className="p-7 md:p-12">
+            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">iBOI E‑Generator</h2>
+            <p data-reveal className="mt-2 text-xl font-semibold text-leaf">power.maliakkalgroup.com · {eGenerator.range} available</p>
+            <p data-reveal className="mt-5 max-w-[52ch] text-stone">
+              A silent, battery-powered generator that replaces diesel. It takes over the moment the power goes, makes
+              no fumes or noise, and charges from the grid or from solar panels.
+            </p>
+            <dl data-reveal-stagger className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
+              {eGenerator.facts.slice(0, 2).map(([v, l]) => (
+                <div key={l} className="flex flex-col-reverse justify-end gap-1">
+                  <dt className="text-sm leading-snug text-stone">{l}</dt>
+                  <dd className="display text-3xl text-forest">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div data-reveal className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/projects/e-generator">About the E-Generator</ButtonLink>
+              <ButtonLink href={waLink("Hello, I would like a quote for the iBOI E-Generator.")} variant="outline">Ask for a quote</ButtonLink>
+            </div>
           </div>
         </div>
       </section>
@@ -184,18 +217,24 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)]">Where our work reaches</h2>
             <p className="max-w-[50ch] text-paper/75 lg:justify-self-end">
-              Six sectors that shape a family&apos;s daily life. We work in each of them directly, through our own
-              plants, outlets and partners.
+              Four ventures that shape a family&apos;s daily life. We run each of them directly, through our own
+              plants, outlets and vendors.
             </p>
           </div>
-          <ul data-reveal-stagger className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-reveal-stagger className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {sectors.map((s) => (
-              <li key={s.name} className="group">
-                <div data-reveal="zoom" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-                  <Image src={img(s.image, 800)} alt={s.alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                </div>
-                <h3 className="display mt-5 text-3xl text-lime">{s.name}</h3>
-                <p className="mt-2 max-w-[38ch] text-paper/75">{s.text}</p>
+              <li key={s.name}>
+                <Link href={s.href} className="group block">
+                  <div data-reveal="zoom" className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
+                    <Image src={img(s.image, 800)} alt={s.alt} fill sizes="(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                  </div>
+                  <h3 className="mt-5 text-lime">
+                    <span className="display block text-3xl">{s.name}</span>
+                    <span className="block font-semibold break-all text-paper group-hover:underline">{s.web}</span>
+                  </h3>
+                  <p className="mt-1 text-sm font-semibold tracking-wide text-paper/60">{s.kind}</p>
+                  <p className="mt-2 max-w-[38ch] text-paper/75">{s.text}</p>
+                </Link>
               </li>
             ))}
           </ul>
@@ -204,19 +243,13 @@ export default function Home() {
 
       {/* Leadership */}
       <section className="container-x py-20 md:py-28">
-        <div className="shadow-card grid items-center gap-12 rounded-[2rem] bg-paper-2 p-8 md:grid-cols-[auto_1fr] md:p-14 lg:gap-16">
-          <div data-reveal="zoom" className="relative mx-auto">
-            <div data-reveal="zoom" className="relative h-44 w-44 overflow-hidden rounded-full ring-8 ring-leaf/15 md:h-56 md:w-56">
-              <Image src="/images/mala-johnson-portrait.jpg" alt="Portrait of Mala Johnson" fill sizes="224px" className="object-cover" />
-            </div>
-          </div>
+        <div className="shadow-card rounded-[2rem] bg-paper-2 p-8 md:p-14">
           <div>
-            <p className="font-script text-3xl text-saffron">Praise the Lord</p>
-            <h2 data-reveal className="display mt-3 text-[clamp(2.4rem,5vw,4rem)] text-forest">Mala Johnson</h2>
-            <p className="mt-1 text-lg font-semibold text-leaf">Director General, Maliakkal Foundation</p>
+            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Mala Johnson</h2>
+            <p className="mt-1 text-lg font-semibold text-leaf">Chairman of the Trust</p>
             <p data-reveal className="mt-5 max-w-[60ch] text-stone">
-              Mala Johnson leads the Foundation and the group&apos;s charitable work, directing donations and the
-              group&apos;s resources to families who need clean water, fair food prices and care.
+              Mala Johnson leads the Trust and the group&apos;s charitable work, directing donations and the
+              group&apos;s resources to families who need safe drinking water, fair food prices and care.
             </p>
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/about">Meet the group</ButtonLink>
@@ -232,7 +265,7 @@ export default function Home() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Work with us</h2>
             <p data-reveal className="mt-6 max-w-[46ch] text-lg text-stone">
-              Join the advisory board, produce or sell water, or run a Janamithra outlet in your town.
+              Join the Advisory Board, or register as a vendor or FPO and supply us through our tenders.
             </p>
             <ol data-reveal-stagger className="mt-10 space-y-6">
               {[
@@ -300,7 +333,7 @@ export default function Home() {
             <p className="display text-[clamp(4.5rem,15vw,12rem)] leading-[0.82] text-paper">Help others</p>
             <div data-reveal className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="max-w-[48ch] text-lg text-paper/85">
-                Your gift funds clean water, fair food and care for families who need it. Donations are tax exempt
+                Your gift funds safe drinking water, fair food and care for families who need it. Donations are tax exempt
                 under Section 80G.
               </p>
               <ButtonLink href="/donate" variant="donate" className="shrink-0 px-8 py-4 text-lg">Donate now</ButtonLink>

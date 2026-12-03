@@ -31,9 +31,6 @@ export default function HomeboiPage() {
         <ButtonLink href={waLink("Hello, I would like to know about HomeBOI products. Please share the list.")}>
           Ask for the product list
         </ButtonLink>
-        <ButtonLink href="/shop" variant="outline">
-          Visit the shop
-        </ButtonLink>
       </SimpleHero>
 
       <section className="container-x pb-20 md:pb-28">

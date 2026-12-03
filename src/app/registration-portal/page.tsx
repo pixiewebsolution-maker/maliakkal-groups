@@ -1,31 +1,102 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { registrations, waLink } from "@/lib/site";
+import { getOpenTenders } from "@/lib/server/data";
+import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/portal";
 
 export const metadata: Metadata = {
-  title: "Registration portal",
+  title: "Tender registration portal",
   description:
-    "Active registrations: the Advisory Board, the Water Project, and franchise or distributor partnerships.",
+    "Register as a vendor with Maliakkal Groups and apply for tenders for edible products, and fuel and energy. FPOs, companies, firms and individuals welcome.",
   alternates: { canonical: "/registration-portal" },
 };
+
+const steps = [
+  ["Create an account", "With your name, mobile number and email."],
+  ["Complete your registration", "Organisation or FPO, team, qualification and biodata, two referees, GST and your documents."],
+  ["Apply for tenders", "Give your offer, time to finish and EMD or bank guarantee. Payment is by purchase order with 100% inland LC."],
+  ["Hear from us in 5 days", `We contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
+];
+
+const needs = [
+  "Profile photo",
+  "Biodata or CV, and qualification details",
+  "FPO, company or society registration certificate",
+  "GST certificate and PAN, if you have them",
+  "Contact details and team name",
+  "Two referees with phone numbers",
+  "Your tender experience, as a fresher or experienced",
+  "Ability to furnish an EMD or bank guarantee",
+];
 
 export default function RegistrationPortalPage() {
   return (
     <>
       <PageHero
-        title="Registration portal"
-        intro="Guide our work on the Advisory Board, produce and sell clean water, or open a Janamithra outlet in your town. Every application is reviewed by our team."
+        title="Tender registration portal"
+        intro="We buy edible products, and fuel and energy, from registered vendors, FPOs and farmers' groups. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
-        alt="Illustration of partners shaking hands"
+        alt="Illustration of two people shaking hands"
       >
-        <ButtonLink href="#registrations">See registrations</ButtonLink>
-        <ButtonLink href="/downloads" variant="outline">Partner documents</ButtonLink>
+        <ButtonLink href="/register">Register as a vendor</ButtonLink>
+        <ButtonLink href="/login" variant="outline">Log in</ButtonLink>
       </PageHero>
+
+      <section className="container-x py-20 md:py-28">
+        <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">How it works</h2>
+        <ol data-reveal-stagger className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {steps.map(([t, d], i) => (
+            <li key={t} className="lift rounded-[1.5rem] bg-paper-2 p-7">
+              <span className="display text-5xl text-leaf">{i + 1}</span>
+              <h3 className="mt-3 text-xl font-semibold text-forest">{t}</h3>
+              <p className="mt-2 text-stone">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-water">
+        <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Keep these ready</h2>
+            <p data-reveal className="mt-5 max-w-[46ch] text-stone">
+              You can save your registration and finish it later. Documents can be PDF, JPG, PNG or WebP, up to{" "}
+              {MAX_UPLOAD_MB} MB each.
+            </p>
+            <div data-reveal className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/register">Start registering</ButtonLink>
+              <ButtonLink href="/tenders" variant="outline">See open tenders</ButtonLink>
+            </div>
+          </div>
+          <ul data-reveal-stagger className="grid gap-3 sm:grid-cols-2">
+            {needs.map((n) => (
+              <li key={n} className="flex gap-3 rounded-2xl bg-paper-2 p-4 text-forest">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                {n}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="container-x py-20 md:py-28">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Open tenders</h2>
+          <ButtonLink href="/tenders" variant="outline">All tenders</ButtonLink>
+        </div>
+        <Suspense fallback={<p className="mt-6 text-stone">Loading tenders…</p>}>
+          <OpenTenders />
+        </Suspense>
+      </section>
 
       <section id="registrations" className="scroll-mt-28 bg-paper-2">
         <div className="container-x py-20 md:py-28">
-          <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Active registrations</h2>
+          <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Other registrations</h2>
           <ul data-reveal-stagger className="mt-12 grid gap-6 lg:grid-cols-3">
             {registrations.map((r) => (
               <li key={r.name} className="shadow-card flex flex-col rounded-[1.5rem] border border-line bg-paper p-8">
@@ -46,34 +117,36 @@ export default function RegistrationPortalPage() {
         </div>
       </section>
 
-      <section className="container-x py-20 md:py-28">
-        <div className="shadow-card flex flex-col gap-6 rounded-[2rem] bg-forest p-8 text-paper md:flex-row md:items-center md:justify-between md:p-12">
-          <div>
-            <h2 data-reveal className="display text-[clamp(2.2rem,4.5vw,3.6rem)]">Partner documents</h2>
-            <p className="mt-3 max-w-[52ch] text-paper/80">
-              Agreements, project reports and presentations for registered partners.
-            </p>
-          </div>
-          <ButtonLink href="/downloads" variant="light" className="shrink-0">
-            Go to downloads
-          </ButtonLink>
-        </div>
-      </section>
-
-      <section className="container-x pb-20 md:pb-28">
-        <div className="shadow-card flex flex-col gap-6 rounded-[2rem] bg-forest p-8 text-paper md:flex-row md:items-center md:justify-between md:p-14">
-          <div>
-            <h2 data-reveal className="display text-[clamp(2.2rem,4.5vw,3.6rem)]">Franchise checklist</h2>
-            <p data-reveal className="mt-3 max-w-[56ch] text-paper/75">
-              Service providers, franchisees, distributors and joint-venture partners start by sending the checklist.
-              We review it and call you back.
-            </p>
-          </div>
-          <ButtonLink href={waLink("Hello, I would like to submit the franchise / distributor checklist.")} variant="light" className="shrink-0">
-            Start the checklist
-          </ButtonLink>
-        </div>
-      </section>
     </>
+  );
+}
+
+async function OpenTenders() {
+  // Rendered per request (from the cache), so building the site never needs the database.
+  await connection();
+  const open = await getOpenTenders().catch((err) => {
+    console.error("[tenders] could not load:", err);
+    return null;
+  });
+  if (!open) return <p className="mt-6 rounded-[1.5rem] bg-paper-2 p-6 text-forest">Tenders couldn&apos;t load just now. Please refresh in a moment.</p>;
+  if (!open.length) {
+    return (
+      <p className="mt-6 max-w-[60ch] rounded-[1.5rem] bg-paper-2 p-6 text-forest">
+        No tenders are open right now. Register now so you&apos;re ready when the next one opens.
+      </p>
+    );
+  }
+  return (
+    <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {open.slice(0, 6).map((t) => (
+        <li key={t.id}>
+          <Link href={`/tenders/${encodeURIComponent(t.referenceNo)}`} className="lift group block h-full rounded-[1.5rem] border border-line bg-paper-2 p-6">
+            <span className="text-sm text-stone">{t.referenceNo} · {productCategories[t.category]}</span>
+            <span className="mt-1 block text-lg font-semibold text-forest group-hover:text-leaf">{t.title}</span>
+            <span className="mt-2 block text-sm text-stone">Closes {formatDate(t.closingDate)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

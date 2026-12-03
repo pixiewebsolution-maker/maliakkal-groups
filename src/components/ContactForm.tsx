@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { site } from "@/lib/site";
 
-const defaultTopics = ["General question", "Donation", "Registration", "Water Filter Plant order", "Franchise or distributor", "Feedback or complaint"];
+const defaultTopics = ["General question", "Donation", "Registration", "Water generator or E-Generator", "Tenders and vendor registration", "Feedback or complaint"];
 
 type Errors = Partial<Record<"name" | "phone" | "message", string>>;
 

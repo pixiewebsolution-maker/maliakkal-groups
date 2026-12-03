@@ -2,32 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Heart, Menu, Phone, ShoppingBag, UserRound, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SearchButton } from "./SearchDialog";
-import { useShop } from "@/lib/store";
 import { moreNav, nav, site } from "@/lib/site";
 
 const moreLinks = moreNav;
 
-function Count({ n }: { n: number }) {
-  if (!n) return null;
-  return (
-    <span className="absolute -top-1 -right-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-saffron px-1 text-[0.68rem] leading-none font-bold text-white">
-      {n > 99 ? "99+" : n}
-    </span>
-  );
-}
-
-export function Header() {
+export function Header({ account, mobileAccount }: { account: ReactNode; mobileAccount: ReactNode }) {
   const pathname = usePathname();
-  const { cart, wishlist } = useShop();
-  const cartCount = cart.reduce((s, l) => s + l.qty, 0);
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Close the mobile menu after navigating, including from the account links.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
   const moreRef = useRef<HTMLLIElement>(null);
   const hovering = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -104,27 +98,8 @@ export function Header() {
             <LanguageSwitcher className="hidden sm:inline-flex" />
             <span className="hidden items-center gap-4 xl:inline-flex">
               <SearchButton className="hover:text-lime" iconClass="h-4 w-4" />
-              <Link href="/wishlist" aria-label={`Wishlist, ${wishlist.length} saved`} className="relative hover:text-lime">
-                <Heart className="h-4 w-4" aria-hidden />
-                <Count n={wishlist.length} />
-              </Link>
-              {cartCount > 0 ? (
-                <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative hover:text-lime">
-                  <ShoppingBag className="h-4 w-4" aria-hidden />
-                  <Count n={cartCount} />
-                </Link>
-              ) : null}
             </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <UserRound className="h-3.5 w-3.5" aria-hidden />
-              <Link href="/login" className="hover:text-lime">
-                Log in
-              </Link>
-              <span aria-hidden className="text-paper/40">|</span>
-              <Link href="/register" className="hover:text-lime">
-                Sign up
-              </Link>
-            </span>
+            {account}
           </div>
         </div>
       </div>
@@ -197,14 +172,6 @@ export function Header() {
               className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 xl:hidden"
               iconClass="h-5 w-5"
             />
-            <Link
-              href="/cart"
-              aria-label={`Cart, ${cartCount} items`}
-              className="relative grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/8 xl:hidden"
-            >
-              <ShoppingBag className="h-5 w-5" aria-hidden />
-              <Count n={cartCount} />
-            </Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -229,7 +196,7 @@ export function Header() {
         }`}
       >
         <div className="container-x sticky top-0 flex h-[4.5rem] items-center justify-between bg-forest">
-          <Logo tone="light" />
+          <Logo />
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -275,29 +242,11 @@ export function Header() {
             </ul>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/15 pt-8 text-lg">
-            <Link href="/wishlist" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 text-paper/85 hover:text-lime">
-              <Heart className="h-5 w-5" aria-hidden /> Wishlist{wishlist.length ? ` (${wishlist.length})` : ""}
-            </Link>
-            <Link href="/cart" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 text-paper/85 hover:text-lime">
-              <ShoppingBag className="h-5 w-5" aria-hidden /> Cart{cartCount ? ` (${cartCount})` : ""}
-            </Link>
-            <Link href="/track-order" onClick={() => setOpen(false)} className="inline-flex items-center gap-2 text-paper/85 hover:text-lime">
-              Track order
-            </Link>
-          </div>
-          <div className="mt-6 text-lg">
+          <div className="mt-8 border-t border-paper/15 pt-8 text-lg">
             <LanguageSwitcher />
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/login" onClick={() => setOpen(false)} className="rounded-full bg-paper px-6 py-3 font-semibold text-forest">
-              Log in
-            </Link>
-            <Link href="/register" onClick={() => setOpen(false)} className="rounded-full border-2 border-paper/40 px-6 py-3 font-semibold text-paper">
-              Sign up
-            </Link>
-          </div>
+          {mobileAccount}
 
           <div className="mt-8 space-y-1 text-paper/75">
             <a href={site.phoneHref} className="block">{site.phone}</a>

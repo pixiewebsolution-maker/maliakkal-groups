@@ -5,7 +5,7 @@ import { projects, img } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Current projects",
-  description: "Our current projects: the Fresh Water Project, the Alkaline Water Project and the Water Filter Plant.",
+  description: "Our current projects: Food (ready to eat and drink), Foods (ready to cook), the Water Project from Air, AWG Water and the iBOI E-Generator.",
   alternates: { canonical: "/projects" },
 };
 
@@ -15,8 +15,8 @@ export default function ProjectsPage() {
       <section className="container-x pt-10 pb-12 md:pt-16">
         <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Current projects</h1>
         <p className="rise-1 mt-6 max-w-[58ch] text-lg text-stone">
-          Safe drinking water is where we started. Each project creates local jobs while it brings clean water closer
-          to the families who need it.
+          Organic food that keeps for 5 years, safe drinking water from the atmosphere, and power from batteries
+          and the sun. Each project brings what families need closer, at one fair price.
         </p>
       </section>
 
@@ -47,8 +47,8 @@ export default function ProjectsPage() {
           <li className="shadow-card flex flex-col justify-end rounded-[2rem] bg-forest p-7 text-paper md:col-span-2 md:p-9">
             <h2 data-reveal className="display text-4xl">Want to join a project?</h2>
             <p data-reveal className="mt-3 max-w-[52ch] text-paper/75">
-              Register as a water producer, distributor or retailer, or ask us about bringing a filter plant to your
-              building.
+              Supply us as a registered vendor or FPO, join the Advisory Board, or ask us about AWG Water or an
+              E-Generator for your building.
             </p>
             <Link href="/registration-portal" className="mt-6 inline-flex w-fit rounded-full bg-paper px-6 py-3 font-semibold text-forest hover:bg-lime">
               See registrations

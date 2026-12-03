@@ -1,30 +1,27 @@
-import { categories, products } from "./shop";
-import { divisions, downloads, filterFaqs, homeFaqs, moreFaqs, productLines, sectors } from "./site";
+import { divisions, downloads, homeFaqs, moreFaqs, productFaqs, productLines, sectors } from "./site";
 
 export type SearchItem = { title: string; text: string; href: string; kind: string; keywords?: string };
 
 const pages: SearchItem[] = [
   { title: "Home", text: "Together for a sustainable and equitable future.", href: "/", kind: "Page" },
-  { title: "About us", text: "Mission, vision, values, aims and our iBOI product lines.", href: "/about", kind: "Page", keywords: "history founded 2015 mission vision values mala johnson" },
-  { title: "Our divisions", text: "Food Mall 24, Agri Mall 24, One Nation One Price 24, Maliakkal Foundation, Maliakkal International Group.", href: "/divisions", kind: "Page" },
-  { title: "Current projects", text: "Fresh Water, Alkaline Water and the Water Filter Plant.", href: "/projects", kind: "Page" },
-  { title: "Water Project", text: "Rain harvest ponds, local bottling, and registration as producer, distributor or retailer.", href: "/projects/water", kind: "Page", keywords: "alkaline fresh water register 1024" },
-  { title: "Water Filter Plant", text: "900 litres an hour, no electricity, no chemicals, maintenance free.", href: "/projects/water-filter-plant", kind: "Page", keywords: "filter purifier booking 5024 amc" },
-  { title: "Registration portal", text: "Advisory Board, Water Project and franchise registrations.", href: "/registration-portal", kind: "Page", keywords: "register advisory board franchise distributor get involved" },
+  { title: "About us", text: "Mission, vision, values, aims and our iBOI product lines.", href: "/about", kind: "Page", keywords: "history mission vision values mala johnson" },
+  { title: "Tenders", text: "Open tenders for edible products, and fuel and energy. Apply online.", href: "/tenders", kind: "Page", keywords: "tender emd bank guarantee lc purchase order bid" },
+  { title: "Vendor registration", text: "Register as a vendor or FPO to apply for tenders.", href: "/registration-portal", kind: "Page", keywords: "register vendor fpo supplier gst biodata" },
+  { title: "Our divisions", text: "Food & Agri Mall 24, One Nation One Price 24, Maliakkal Foundation, Maliakkal International Group.", href: "/divisions", kind: "Page" },
+  { title: "Food and Foods", text: "Organic ready-to-eat and ready-to-cook food, 5-year shelf life, ₹124 a pack, ₹24 for registered BPL families.", href: "/projects/food", kind: "Product", keywords: "tea coffee herbs immunity noodles pickle jackfruit dehydrated bpl" },
+  { title: "Current projects", text: "Food and Foods, the Water Project from Air, AWG Water and the iBOI E-Generator.", href: "/projects", kind: "Page" },
+  { title: "iBOI E-Generator", text: "Battery generator from 24 kWh to 124 kWh. Silent, emission-free, replaces diesel.", href: "/projects/e-generator", kind: "Product", keywords: "generator battery power backup solar diesel inverter kwh" },
+  { title: "AWG Water", text: "Safe drinking water from the atmosphere, 1000 litres a day capacity.", href: "/projects/water#generator", kind: "Product", keywords: "awg water from air drinking water machine" },
+  { title: "Fresh and Alkaline Water Project from Air", text: "Drinking water made from the atmosphere and bottled locally.", href: "/projects/water", kind: "Page", keywords: "alkaline fresh water register 1024" },
+  { title: "Registration portal", text: "Tender registration for vendors and FPOs, and the Advisory Board.", href: "/registration-portal", kind: "Page", keywords: "register advisory board fpo vendor tender get involved" },
   { title: "Downloads", text: "Agreements, project reports, presentations, brochures and bank details.", href: "/downloads", kind: "Page", keywords: "documents files pdf agreement mou ncnd" },
   { title: "AGRIBOI", text: "iBOI agro and organic farming, AgriBOI FMCG and the Wednesday Market.", href: "/agriboi", kind: "Page", keywords: "agro organic farming agri" },
   { title: "HOMEBOI", text: "iBOI products for the home, food products and FMCG.", href: "/homeboi", kind: "Page", keywords: "home products fmcg" },
   { title: "Donate", text: "Give online, by bank transfer or by cheque. Tax exempt under 80G.", href: "/donate", kind: "Page", keywords: "payment donation bank cheque 80g 12a" },
   { title: "Bank details", text: "Download our bank details for NEFT, RTGS or IMPS transfers.", href: "/donate#bank", kind: "Page", keywords: "account ifsc axis transfer neft rtgs imps payment" },
   { title: "Contact us", text: "Phone, WhatsApp, email, address, hours and department contacts.", href: "/contact", kind: "Page", keywords: "phone email address whatsapp map" },
-  { title: "Careers", text: "Jobs, training, internships and industrial visits.", href: "/careers", kind: "Page", keywords: "job vacancy hr internship" },
-  { title: "Pharmacy and healthcare", text: "Licensed pharmacy. Enquire with your prescription for doorstep delivery.", href: "/healthcare", kind: "Page", keywords: "medicine prescription pharmacy" },
   { title: "Product registration and service", text: "Warranty registration, annual maintenance and technician booking.", href: "/service", kind: "Page", keywords: "warranty amc technician repair" },
-  { title: "Shop", text: "Vitamins, the Water Filter Plant, maintenance and registrations.", href: "/shop", kind: "Page", keywords: "buy order cart" },
-  { title: "Your cart", text: "Review your items and send the order.", href: "/cart", kind: "Page", keywords: "checkout basket" },
-  { title: "Wishlist", text: "Products you saved for later.", href: "/wishlist", kind: "Page", keywords: "saved favourites heart" },
-  { title: "Track your order", text: "Check the status of an order.", href: "/track-order", kind: "Page", keywords: "order status delivery" },
-  { title: "Questions and answers", text: "Answers about us, shopping, payments, the filter plant and more.", href: "/faq", kind: "Page", keywords: "faq help" },
+  { title: "Questions and answers", text: "Answers about us, payments, our products, tenders and FPOs.", href: "/faq", kind: "Page", keywords: "faq help" },
   { title: "Feedback, suggestions and complaints", text: "Tell us what you think.", href: "/feedback", kind: "Page", keywords: "complaint suggestion" },
   { title: "Shipping, cancellation and refunds", text: "Delivery times, cancellations, returns and refunds.", href: "/refunds", kind: "Page", keywords: "return refund delivery shipping" },
   { title: "Privacy policy", text: "How we collect, use and protect your information.", href: "/privacy", kind: "Page", keywords: "gdpr data cookies" },
@@ -35,12 +32,10 @@ const pages: SearchItem[] = [
 
 const faqs = [
   ...homeFaqs.map((f) => ({ ...f, g: "general" })),
-  ...moreFaqs.shopping.map((f) => ({ ...f, g: "shopping" })),
   ...moreFaqs.payments.map((f) => ({ ...f, g: "payments" })),
-  ...filterFaqs.map((f) => ({ ...f, g: "water-filter-plant" })),
-  ...moreFaqs.healthcare.map((f) => ({ ...f, g: "healthcare" })),
-  ...moreFaqs.careers.map((f) => ({ ...f, g: "careers" })),
+  ...productFaqs.map((f) => ({ ...f, g: "products" })),
   ...moreFaqs.accounts.map((f) => ({ ...f, g: "accounts" })),
+  ...moreFaqs.fpos.map((f) => ({ ...f, g: "fpos" })),
 ];
 
 export const searchIndex: SearchItem[] = [
@@ -52,15 +47,8 @@ export const searchIndex: SearchItem[] = [
     kind: "Division",
     keywords: d.points.join(" "),
   })),
-  ...products.map((p) => ({
-    title: p.name,
-    text: p.text,
-    href: `/shop?q=${encodeURIComponent(p.name.split(/[,:(]/)[0].trim())}#${p.id}`,
-    kind: categories.find((c) => c.id === p.category)?.name ?? "Product",
-    keywords: p.keywords,
-  })),
   ...productLines.map((p) => ({ title: p.name, text: p.text, href: p.href, kind: "iBOI" })),
-  ...sectors.map((s) => ({ title: s.name, text: s.text, href: "/about", kind: "Sector" })),
+  ...sectors.map((s) => ({ title: `${s.name}: ${s.web}`, text: `${s.kind}. ${s.text}`, href: s.href, kind: "Venture", keywords: "awg water power food foods ready to eat ready to cook" })),
   ...downloads.map((d) => ({ title: d.name, text: `${d.format}, ${d.size}`, href: d.file, kind: "Download" })),
   ...faqs.map((f) => ({ title: f.q, text: f.a, href: `/faq#${f.g}`, kind: "Question" })),
 ];

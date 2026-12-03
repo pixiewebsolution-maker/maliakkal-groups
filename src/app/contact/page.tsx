@@ -5,16 +5,14 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Call, WhatsApp, email or visit Maliakkal Groups at C.P Tower, Mala, Thrissur, Kerala.",
+  description: "Call, WhatsApp, email or visit Maliakkal Groups at Maliakkal Building, Kuruvilassery, Mala, Thrissur, Kerala.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const rows = [
-    { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
+    { icon: Phone, label: "Call, 24×7", value: site.phone, href: site.phoneHref },
     { icon: MessageCircle, label: "WhatsApp", value: site.whatsapp, href: site.whatsappHref },
-    { icon: Phone, label: "Customer care, 24×7", value: site.customerCare, href: site.customerCareHref },
-    { icon: Phone, label: "Office landline", value: site.landline, href: site.landlineHref },
     { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
   ];
 
@@ -60,9 +58,12 @@ export default function ContactPage() {
                 <div>
                   <h2 className="font-semibold text-forest">Visit us</h2>
                   <address className="mt-1 text-stone not-italic">
-                    {site.address.line1}, {site.address.line2}
-                    <br />
-                    {site.address.line3}
+                    {site.address.lines.map((l, i) => (
+                      <span key={l} className="block">
+                        {l}
+                        {i < site.address.lines.length - 1 ? "," : ""}
+                      </span>
+                    ))}
                   </address>
                   <a
                     href={site.mapsHref}
@@ -94,47 +95,10 @@ export default function ContactPage() {
       </section>
 
       <section className="container-x pb-20 md:pb-28">
-        <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Reach a department</h2>
-        <p data-reveal className="mt-4 max-w-[60ch] text-stone">
-          For anything else, use the main number and email above.
-        </p>
-        <ul data-reveal-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {site.departments.map((d) => (
-            <li key={d.name} className="shadow-card rounded-[1.5rem] bg-paper-2 p-6">
-              <h3 className="text-lg font-semibold text-forest">{d.name}</h3>
-              <ul className="mt-3 space-y-1.5 text-stone">
-                {"whatsapp" in d && d.whatsapp ? (
-                  <li>
-                    WhatsApp{" "}
-                    <a href={d.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 whitespace-nowrap">
-                      {d.whatsapp}
-                    </a>
-                  </li>
-                ) : null}
-                {"phone" in d && d.phone ? (
-                  <li>
-                    Phone{" "}
-                    <a href={d.phoneHref} className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 whitespace-nowrap">
-                      {d.phone}
-                    </a>
-                  </li>
-                ) : null}
-                <li>
-                  <a href={`mailto:${d.email}`} className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 break-all">
-                    {d.email}
-                  </a>
-                </li>
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="container-x pb-20 md:pb-28">
         <div className="shadow-card overflow-hidden rounded-[2rem] border border-line">
           <iframe
             title="Map showing the Maliakkal Groups office in Mala, Thrissur"
-            src="https://www.google.com/maps?q=C.P%20Tower%2C%20Mala%2C%20Thrissur%2C%20Kerala%20680732&output=embed"
+            src="https://www.google.com/maps?q=Maliakkal%20Building%2C%20Kuruvilassery%2C%20Mala%2C%20Thrissur%2C%20Kerala%20680732&output=embed"
             className="h-[22rem] w-full md:h-[28rem]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

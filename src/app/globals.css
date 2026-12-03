@@ -77,16 +77,6 @@
   }
 }
 
-/* The rounded cross from the Maliakkal brand card, used as an image mask. */
-@utility mask-cross {
-  -webkit-mask-image: url("/cross-mask.svg");
-  mask-image: url("/cross-mask.svg");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
 /* FAQ disclosure */
 details > summary {
   list-style: none;

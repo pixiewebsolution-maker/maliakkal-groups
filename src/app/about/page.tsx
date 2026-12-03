@@ -13,15 +13,15 @@ export const metadata: Metadata = {
 const values = [
   { t: "Integrity", d: "Every rupee and every product is accounted for. A small share of what we charge covers running costs, and the rest serves people in need." },
   { t: "Compassion", d: "Our services go first to the people who need them most and can least afford them." },
-  { t: "Innovation", d: "From a filter plant that needs no power to rain-harvested drinking water, we look for simpler, lower-cost ways to meet basic needs." },
-  { t: "Sustainability", d: "Organic farming, renewable energy and clean water, so the good we do today lasts." },
+  { t: "Innovation", d: "From drinking water made from the air to battery generators that replace diesel, we look for simpler, cleaner ways to meet basic needs." },
+  { t: "Sustainability", d: "Organic farming, renewable energy and water drawn from the air, so the good we do today lasts." },
 ];
 
 const aims = [
-  { t: "Agriculture", d: "Preserve traditional agricultural practices and focus on organic crop cultivation." },
-  { t: "Construction", d: "Build economical buildings with pre-cast methods and low-cost materials." },
-  { t: "Energy", d: "Provide renewable energy to people everywhere, at the levels they need." },
-  { t: "Tourism", d: "Promote farm tourism, eco-tourism and health tourism to improve local livelihoods." },
+  { t: "Energy", d: "Provide solar and wind power to people everywhere, at the levels they need." },
+  { t: "Water", d: "Make safe drinking water from the air with atmospheric water generators, where wells and pipelines fall short." },
+  { t: "Food", d: "Make wholesome ready-to-eat and ready-to-cook food that families can afford." },
+  { t: "Agriculture (FPO)", d: "Organic crop cultivation, traditional farming practices and fair markets for farmers." },
   { t: "Charity", d: "Use the income from every initiative primarily for the benefit of the poor." },
 ];
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="A group built to serve"
-        intro={`Founded in ${site.founded} and first registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Today five ventures share that work from Mala, Thrissur.`}
+        intro={`First registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Serving since ${site.founded}, four divisions share that work from Mala, Thrissur.`}
         image={photo("1559027615-cd4628902d4a")}
         alt="A volunteer in a bright shirt helping at a community event"
       >
@@ -49,17 +49,17 @@ export default function AboutPage() {
           <div className="space-y-5 text-lg">
             <p>
               Our mission is to improve the quality of life of underserved communities through lasting development
-              programmes in water, healthcare, food security, poultry and meat production, and renewable energy.
+              programmes in drinking water, food security, poultry and meat production, and renewable energy.
             </p>
             <p className="text-stone">
-              We install water purification systems and improve water supply, make essential medicines and medical
-              services available and run health camps, supply food and everyday goods to families who need them,
-              support sustainable poultry farming, and promote solar and wind power.
+              We make safe drinking water from the air and improve water supply, supply food and everyday goods to
+              families who need them, support sustainable poultry farming, and promote solar power and battery
+              generators that replace diesel.
             </p>
             <p className="text-stone">
               Our vision is to be a leading force in social development, empowering communities and building a more
               sustainable and equitable future, in the spirit of Make in India and organic living. We work through
-              donations, grants and partnerships, and are approved under Sections 12A and 80G of the Income Tax
+              donations and grants, and are approved under Sections 12A and 80G of the Income Tax
               Act, 1961.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function AboutPage() {
       <section className="container-x py-20 md:py-28">
         <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Our product lines</h2>
         <p data-reveal className="mt-6 max-w-[58ch] text-lg text-stone">
-          Our products, services and projects carry the iBOI™ name, from clean water to fresh meat and medicines.
+          Our products, services and projects carry the iBOI™ name, from drinking water and clean power to fresh meat.
         </p>
         <ul data-reveal-stagger className="mt-10 grid gap-x-10 border-t border-forest/20 sm:grid-cols-2">
           {productLines.map((p) => (
@@ -122,18 +122,13 @@ export default function AboutPage() {
       </section>
 
       <section className="container-x pb-20 md:pb-28">
-        <div className="shadow-card grid items-center gap-12 rounded-[2rem] bg-forest p-8 text-paper md:grid-cols-[auto_1fr] md:p-14 lg:gap-16">
-          <div data-reveal="zoom" className="relative mx-auto h-48 w-48 overflow-hidden rounded-full ring-8 ring-lime/20 md:h-60 md:w-60">
-            <Image src="/images/mala-johnson-portrait.jpg" alt="Portrait of Mala Johnson" fill sizes="240px" className="object-cover" />
-          </div>
+        <div className="shadow-card rounded-[2rem] bg-forest p-8 text-paper md:p-14">
           <div>
-            <p className="font-script text-3xl text-lime">Praise the Lord</p>
-            <h2 data-reveal className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">Mala Johnson</h2>
-            <p className="mt-1 text-lg font-semibold text-lime">Director General, Maliakkal Foundation</p>
+            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)]">Mala Johnson</h2>
+            <p className="mt-1 text-lg font-semibold text-lime">Chairman of the Trust</p>
             <p data-reveal className="mt-5 max-w-[60ch] text-paper/80">
-              Mala Johnson leads the Maliakkal Foundation and guides the group&apos;s charitable work. Faith sits at
-              the centre of how the group works, and the cross in our mark carries the words on every Maliakkal
-              card: Praise the Lord.
+              Mala Johnson leads the Trust and guides the group&apos;s charitable work, directing
+              donations and the group&apos;s resources to the families who need them most.
             </p>
           </div>
         </div>
@@ -143,7 +138,7 @@ export default function AboutPage() {
         <div className="container-x py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Five ventures</h2>
+              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four divisions</h2>
               <ul data-reveal-stagger className="mt-8 divide-y divide-line border-y border-line">
                 {divisions.map((d) => (
                   <li key={d.slug} className="flex items-center justify-between gap-4 py-4">
@@ -154,11 +149,14 @@ export default function AboutPage() {
               </ul>
             </div>
             <div>
-              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Six sectors</h2>
+              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four ventures</h2>
               <ul data-reveal-stagger className="mt-8 divide-y divide-line border-y border-line">
                 {sectors.map((s) => (
                   <li key={s.name} className="py-4">
-                    <span className="text-lg font-semibold text-forest">{s.name}</span>
+                    <a href={s.href} className="text-lg font-semibold text-forest hover:text-leaf">
+                      {s.name}: {s.web}
+                    </a>
+                    <span className="block text-sm font-semibold text-leaf">{s.kind}</span>
                     <span className="block text-stone">{s.text}</span>
                   </li>
                 ))}
@@ -176,7 +174,7 @@ export default function AboutPage() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">From Kerala, for all of India</h2>
             <p data-reveal className="mt-6 max-w-[54ch] text-lg text-stone">
-              Our office is in {site.address.line2}, Kerala, and our partners and outlets work across the country.
+              Our office is in Kuruvilassery, Mala, in Thrissur district, Kerala, and our outlets and vendors work across the country.
               Call, WhatsApp or email us and we will reply.
             </p>
           </div>

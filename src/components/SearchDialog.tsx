@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { search } from "@/lib/search-index";
 
-const suggestions = ["Water Filter Plant", "Donate", "Vitamins", "Downloads", "Careers", "Track order"];
+const suggestions = ["Tenders", "E-Generator", "Water generator", "Donate", "Downloads"];
 
 /** Site-wide search: a button that opens a search window (also Ctrl/⌘ + K). */
 export function SearchButton({ className = "", iconClass = "h-4 w-4" }: { className?: string; iconClass?: string }) {

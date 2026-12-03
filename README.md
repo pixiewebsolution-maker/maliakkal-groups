@@ -1,15 +1,34 @@
 # Maliakkal Groups website
 
-The new website for Maliakkal Groups (formerly bossofindia.com), built with Next.js 16 (App Router), Tailwind CSS v4, Framer Motion and Lucide icons.
+The new website for Maliakkal Groups (formerly bossofindia.com), built with Next.js 16 (App Router), Tailwind CSS v4 and Lucide icons, with a tender portal backed by PostgreSQL.
+
+To put it live on DigitalOcean, follow [DEPLOY.md](DEPLOY.md).
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build
-npm start          # serve the production build
+cp .env.example .env   # then set ADMIN_EMAIL and ADMIN_PASSWORD
+npm run db:local       # PostgreSQL on port 55432, in its own terminal
+npm run dev            # http://localhost:3000
 ```
+
+The first request runs the database migrations and creates the admin account.
+
+## Tender portal
+
+| Who | Where | What they do |
+| --- | --- | --- |
+| Public | `/tenders`, `/registration-portal` | See open tenders and how to register |
+| Vendors | `/register`, `/login`, `/portal` | Create an account, complete the vendor registration (organisation or FPO, team, qualification and biodata, two referees, experience, GST, EMD/BG ability, inland LC acceptance, documents), submit it, and apply for tenders |
+| Admins | `/admin` | Review registrations, record calls, WhatsApp messages, emails and letters, approve or reject, create tenders, review applications, download registrations as CSV |
+
+- **Stack:** PostgreSQL with Drizzle ORM (`src/db/schema.ts`, migrations in `drizzle/`), Server Actions, Zod validation.
+- **Accounts:** email and password. Passwords are hashed with scrypt; sessions are random tokens stored hashed in the database, in an HTTP-only cookie. Login, sign-up and password resets are rate limited.
+- **Documents:** PDF, JPG, PNG or WebP up to 10 MB, checked by their content, not their name. Stored privately on disk (`UPLOAD_DIR`) or in DigitalOcean Spaces (`S3_*`), and served only to the owner and admins through `/api/files/[id]`.
+- **The 5-day promise:** submitting a registration starts the clock. The admin overview flags anyone waiting more than 5 days without a recorded contact.
+- **Emails** go out through SMTP (`SMTP_*`). Without it they're printed to the server log.
+- **Changing the database:** edit `src/db/schema.ts`, run `npm run db:generate`, and commit the new file in `drizzle/`. It runs on the next start.
 
 ## Where things live
 
@@ -17,44 +36,47 @@ npm start          # serve the production build
 | --- | --- |
 | All text, phone numbers, emails, divisions, projects, FAQs | `src/lib/site.ts` |
 | Colours, fonts, shared utilities | `src/app/globals.css` (`@theme` block) |
-| Header, footer, buttons, hero cross, contact form | `src/components/` |
+| Header, footer, buttons, logo, contact form | `src/components/` |
 | Pages | `src/app/**/page.tsx` |
 | Old bossofindia.com URL redirects | `next.config.ts` |
-| Director portrait (cropped from the brand card) | `public/images/mala-johnson.jpg` |
 
 ## Design
 
 - **Colours:** sage paper `#EEF0E4`, forest `#133A2A`, leaf `#2F8A4C`, lime `#B8DB7A`, saffron `#F26B1D` (from the brand card's cross; used only for donate actions), water `#DFE9EE`.
-- **Type:** Barlow Condensed (headings, uppercase) and Barlow (body). Kalam is used only for "Praise the Lord".
-- **Signature element:** the hero photo is cut into the rounded cross from the Maliakkal brand card, with the five ventures placed around it the way the card places them.
+- **Type:** Barlow Condensed (headings, uppercase) and Barlow (body). Kalam is used for the mission line on the About page.
+- **Signature element:** the Maliakkal brand card, shown large in the home page hero.
 
 ## Logo
 
-The logo is a cross made of three leaves and a water drop around a saffron centre: faith, food and farming, clean water, and one shared heart for the five ventures. The wordmark is Barlow Condensed ExtraBold with Barlow SemiBold, converted to outlines so the files look the same everywhere.
+The logo is the Maliakkal brand card. The original file is `assets/brand/reworked-logo.webp`. `assets/images/brand-card.png` is the same card, cropped, with the white outside the card made transparent, and `npm run images` builds the sizes the site uses.
 
-| File in `public/brand/` | Use |
-| --- | --- |
-| `maliakkal-logo.svg` / `.png` | Main logo on light backgrounds |
-| `maliakkal-logo-reversed.svg` / `.png` | On dark green or photos |
-| `maliakkal-logo-stacked*.svg` | Square spaces, signage, social profiles |
-| `maliakkal-mark*.svg`, `maliakkal-mark.png` | The symbol on its own |
-| `maliakkal-app-icon.svg`, `maliakkal-app-icon-512.png` | App and social avatar |
+- `src/components/Logo.tsx` shows it in the header, footer, home page hero and 404 page.
+- The favicon and Apple touch icon (`src/app/icon.svg`, `src/app/apple-icon.png`) use the orange cross from the card. The card's text can't be read at icon size.
+- The social sharing image (`src/app/opengraph-image.png`) is the card on the site's sage background.
 
-On the site, `src/components/Logo.tsx` draws the same artwork from `src/components/logo-data.ts`. The favicon (`src/app/icon.svg`), Apple touch icon and social sharing image (`src/app/opengraph-image.png`) use it too. Keep clear space around the logo of at least the height of the orange centre.
+To update the logo, replace `assets/brand/reworked-logo.webp`, cut it out again into `assets/images/brand-card.png`, then run `npm run images`.
 
-## Shop, search and languages
+## Products, search and languages
 
-- **Shop** (`/shop`): products live in `src/lib/shop.ts`. Items the old site listed for enquiry only have `price: null` and show "Price on request".
-- **Cart, wishlist and orders** are kept in the visitor's browser (`src/lib/store.ts`). Checkout opens WhatsApp with the order and an order number such as `MG-261203-1234`; `/track-order` asks for the status on WhatsApp.
-- **Search** (icon in the header, or Ctrl/⌘ + K) covers pages, products, FAQ answers and downloads (`src/lib/search-index.ts`).
+- **Ventures:** Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (food.maliakkalgroup.com) and Foods (foods.maliakkalgroup.com). Their text is in `sectors`, `foodRange`, `waterGenerator` and `eGenerator` in `src/lib/site.ts`. These names are shown on the site; the subdomains are not set up.
+- **Food and Foods** (`/projects/food`): ₹124 a pack, ₹24 for registered BPL families. Orders and BPL registrations go through WhatsApp.
+- **There is no online shop.** Old shop, cart and wishlist links redirect to `/projects`.
+- **Search** (icon in the header, or Ctrl/⌘ + K) covers pages, FAQ answers and downloads (`src/lib/search-index.ts`).
 - **Languages**: the language menu uses Google Translate, like the old site, for English plus nine Indian languages. Google's script loads only after a visitor picks another language.
 - **Documents** copied from the old site are in `public/assets/`.
 
+## Images
+
+Images never go through Vercel's on-demand image optimiser (the free plan caps it, and images stop loading once the cap is hit).
+
+- **Stock photos** (from Unsplash) are stored as masters in `assets/images/photo-<id>.jpg` and served from the site, like our own images.
+- **Our own images** have full-quality masters in `assets/images/` (not deployed). Run `npm run images` to rebuild the WebP sizes in `public/images/opt/`, then commit them.
+- To add an image: put the master in `assets/images/`, run `npm run images`, and use it as `<Image src="/images/site/<name>.jpg" … />`. The loader in `src/lib/image-loader.ts` picks the right size.
+
 ## Before going live
 
-- Photos are free Unsplash images served from `images.unsplash.com`. Replace them with your own photos when you have them.
+- Some photos are free Unsplash images. Replace them with your own photos when you have them.
 - The contact form opens WhatsApp or the visitor's email app with the message already written. To receive messages directly, connect a form service or an email API.
 - Donations, registration fees and shop orders are confirmed over WhatsApp for now. Connect a payment gateway and an order database when ready.
-- Check the contact details and the cheque payee name in `src/lib/site.ts`.
-- Log in and Register (`/login`, `/register`) are designed and validated but store nothing yet. To turn on accounts, connect an auth backend (for example Better Auth with a database, or Supabase) in `src/components/AuthForm.tsx` and set `accountsOpen` to `true` in `src/lib/site.ts`.
+- Check the contact details and the cheque payee name in `src/lib/site.ts`. The site uses one phone number for calls and WhatsApp: +91 73 73 831 831.
 - Have the privacy policy and terms (`/privacy`, `/terms`) checked before launch. They are adapted from the old site.
