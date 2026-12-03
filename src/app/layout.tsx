@@ -15,18 +15,14 @@ const barlow = localFont({
     { path: "./fonts/barlow-latin-400-normal.woff2", weight: "400" },
     { path: "./fonts/barlow-latin-500-normal.woff2", weight: "500" },
     { path: "./fonts/barlow-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/barlow-latin-700-normal.woff2", weight: "700" },
   ],
   variable: "--font-barlow",
   display: "swap",
 });
 
+// Headings use only the 800 weight (see .display in globals.css).
 const barlowCondensed = localFont({
-  src: [
-    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700" },
-    { path: "./fonts/barlow-condensed-latin-800-normal.woff2", weight: "800" },
-  ],
+  src: [{ path: "./fonts/barlow-condensed-latin-800-normal.woff2", weight: "800" }],
   variable: "--font-barlow-condensed",
   display: "swap",
 });
@@ -35,6 +31,8 @@ const kalam = localFont({
   src: [{ path: "./fonts/kalam-latin-400-normal.woff2", weight: "400" }],
   variable: "--font-kalam",
   display: "swap",
+  // Used for one line on the About page, so it is not preloaded on every page.
+  preload: false,
 });
 
 export const metadata: Metadata = {

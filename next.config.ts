@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
     imageSizes: [256, 384],
     qualities: [80, 90],
   },
+  // Pre-built images rarely change, so browsers keep them for a week instead of re-checking on every visit.
+  async headers() {
+    return [
+      {
+        source: "/images/opt/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   // Send links from the old bossofindia.com pages to their new homes.
   async redirects() {
     return [

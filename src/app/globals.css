@@ -37,6 +37,11 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  /* Bold text uses the 600 weight, so no 700 font file is needed. */
+  b,
+  strong {
+    font-weight: 600;
+  }
   ::selection {
     background: var(--color-lime);
     color: var(--color-forest);
