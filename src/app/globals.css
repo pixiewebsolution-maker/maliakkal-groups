@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #eef0e4;
+  --color-paper-2: #f7f8f1;
+  --color-forest: #133a2a;
+  --color-forest-2: #0e2d20;
+  --color-leaf: #2f8a4c;
+  --color-lime: #b8db7a;
+  --color-saffron: #f26b1d;
+  --color-saffron-2: #d9560c;
+  --color-ink: #18211c;
+  --color-stone: #56625b;
+  --color-line: #d5dac8;
+  --color-water: #dfe9ee;
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-script: var(--font-kalam), cursive;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  /* Soft, green-tinted card shadows. */
+  --shadow-card: 0 1px 2px rgb(19 58 42 / 0.05), 0 12px 30px -16px rgb(19 58 42 / 0.24);
+  --shadow-card-hover: 0 2px 4px rgb(19 58 42 / 0.06), 0 26px 48px -22px rgb(19 58 42 / 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* The rounded cross from the Maliakkal brand card, used as an image mask. */
+@utility mask-cross {
+  -webkit-mask-image: url("/cross-mask.svg");
+  mask-image: url("/cross-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* FAQ disclosure */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes unveil {
+  from { opacity: 0; transform: scale(1.06); clip-path: inset(12% 0 0 0 round 2rem); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 2rem); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Load-in for page openings. Works without JavaScript. */
+@utility rise {
+  animation: rise 0.9s var(--ease-out-soft) backwards;
+}
+@utility rise-1 {
+  animation: rise 0.9s var(--ease-out-soft) 0.12s backwards;
+}
+@utility rise-2 {
+  animation: rise 0.9s var(--ease-out-soft) 0.24s backwards;
+}
+@utility rise-3 {
+  animation: rise 0.9s var(--ease-out-soft) 0.36s backwards;
+}
+@utility unveil {
+  animation: unveil 1.2s var(--ease-out-soft) 0.15s backwards;
+}
+@utility page-in {
+  animation: fade-in 0.45s ease-out both;
+}
+@utility bob {
+  animation: float 5s ease-in-out infinite;
+}
+@utility pop-in {
+  animation: pop 0.6s var(--ease-out-soft) 0.8s backwards;
+}
+
+/* Gentle hover lift for cards. */
+@utility lift {
+  box-shadow: var(--shadow-card);
+  transition: translate 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft), border-color 0.35s;
+  &:hover {
+    translate: 0 -4px;
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* Moving strip of words. Pauses on hover. */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/*
+ * Scroll reveal, only with JavaScript on and no reduced-motion preference.
+ * These start hidden; MotionObserver animates them in as they scroll into view.
+ *   data-reveal            fade and rise
+ *   data-reveal="zoom"     fade and settle from slightly larger
+ *   data-reveal-stagger    each direct child rises in turn
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    opacity: 0;
+  }
+  /* Anything inside a block that is already animating comes along with it. */
+  [data-reveal] [data-reveal],
+  [data-reveal] [data-reveal-stagger] > *,
+  [data-reveal-stagger] > * [data-reveal],
+  [data-reveal-stagger] > * [data-reveal-stagger] > * {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .bob {
+    animation: none !important;
+  }
+}
+
+/* CountUp hides its number until counting starts. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .count-wait {
+    opacity: 0;
+  }
+}
+
+/* Google Translate (language menu): hide its toolbar, tooltip and highlights. */
+body > .skiptranslate,
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
