@@ -53,3 +53,7 @@ storage/
 
 # supplier documents: keep private, not needed for the build
 assets/source/
+
+# server-only files
+backups/
+build.log
