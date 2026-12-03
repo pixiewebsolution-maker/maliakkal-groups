@@ -100,8 +100,8 @@ export default function FoodPage() {
         kind="Ready to eat and drink"
         intro="Open the pack and enjoy. Herbal drinks made to build immunity, and pickle and fruit that keep for years."
         items={f.readyToEat}
-        image={photo("1589778655375-3e622a9fc91c")}
-        alt="A thali of rice, flatbread and small bowls of curries"
+        image="/images/site/food-ready-to-eat.png"
+        alt="A hand passing a bowl of hot cooked food to another person"
       />
 
       <div className="bg-paper-2">
@@ -112,8 +112,8 @@ export default function FoodPage() {
           kind="Ready to cook"
           intro="Vegetables and fruits are dehydrated naturally, with no chemicals, so they keep their goodness and are quick to cook."
           items={f.readyToCook}
-          image={photo("1586197103709-a0b1f31b76ff")}
-          alt="Chopped onion, peppers, cabbage and herbs laid out on a wooden board"
+          image="/images/site/foods-ready-to-cook.png"
+          alt="Baskets of fresh vegetables and fruit: beans, tomatoes, chillies, ginger, sweet potatoes and more"
           flip
         />
       </div>
