@@ -5,3 +5,4 @@ deploy/Caddyfile text eol=lf
 *.yml text eol=lf
 .env.example text eol=lf
 drizzle/*.sql text eol=lf
+deploy/*.conf text eol=lf

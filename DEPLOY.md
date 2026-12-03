@@ -3,14 +3,38 @@
 The site is one Next.js server plus a PostgreSQL database. Uploaded documents
 (biodata, GST certificates, EMD proofs) are private files.
 
-There are two ways to host it. **Option A** is the simplest and cheapest, and
-is what the files in this repository are set up for.
+There are three ways to host it:
+
+- **Droplet that already hosts other sites with nginx:** see the next section. Nothing of the other sites is touched.
+- **Option A:** a new Droplet of its own, with Docker and automatic HTTPS (Caddy).
+- **Option B:** DigitalOcean App Platform with managed services.
 
 | | Option A: one Droplet | Option B: App Platform |
 | --- | --- | --- |
 | What runs where | Site, PostgreSQL and HTTPS on one server, with Docker | Site on App Platform, database on Managed PostgreSQL, files on Spaces |
 | Monthly cost (approx.) | Droplet 2 GB ($12) + backups ($2.40) | App ($12) + database ($15) + Spaces ($5) |
 | You look after | Updates and backups (scripts included) | Nothing; DigitalOcean manages it |
+
+---
+
+## On a Droplet that already hosts other sites (nginx)
+
+The site and its own PostgreSQL run in Docker. The site listens only on `127.0.0.1:3100`, and your
+existing nginx and Certbot serve it on the domain, like your other sites. The database is not reachable
+from outside Docker and keeps its data in its own volume, so it never mixes with another project's database.
+
+1. **Check port 3100 is free**: `ss -ltn | grep ':3100 '` should print nothing. If it is taken, pick another
+   port and use it for `APP_PORT` in `.env` and in the nginx file.
+2. **Docker**: if `docker compose version` fails, install it with `apt install -y docker.io docker-compose-v2`.
+3. **Swap**: if `swapon --show` prints nothing, add 2 GB (see Option A, step 1.5). Building the site needs memory.
+4. **DNS**: A records for `maliakkalgroup.com` and `www` pointing at the Droplet.
+5. **Code and settings**: clone to `/opt/maliakkal` and fill in `.env` as in Option A, step 3. Leave `COMPOSE_PROFILES` commented out.
+6. **Start**: `docker compose up -d --build`, then check `curl -s http://127.0.0.1:3100/api/health`.
+7. **nginx**: copy `deploy/nginx-maliakkal.conf` to `/etc/nginx/sites-available/maliakkal`, link it into
+   `sites-enabled`, run `nginx -t` and `systemctl reload nginx`.
+8. **HTTPS**: `certbot --nginx -d maliakkalgroup.com -d www.maliakkalgroup.com`.
+
+Backups and updates work as in Option A, steps 5 and 6.
 
 ---
 
@@ -63,6 +87,7 @@ In `.env`, set at least:
 - `SITE_URL=https://www.maliakkalgroup.com`
 - `POSTGRES_PASSWORD=` a long random value, letters and numbers only (`openssl rand -hex 24` makes one)
 - `ADMIN_EMAIL=` and `ADMIN_PASSWORD=` for the first admin account
+- on a Droplet of its own (Option A), `COMPOSE_PROFILES=caddy`, so Caddy serves HTTPS
 - the `SMTP_` settings, so applicants get emails (see "Email" below)
 
 Leave `DATABASE_URL` as it is; `docker-compose.yml` sets it for you.
