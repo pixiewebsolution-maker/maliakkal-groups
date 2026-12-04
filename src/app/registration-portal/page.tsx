@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
+import { VendorButtons } from "@/components/VendorButtons";
 import { registrations } from "@/lib/site";
 import { getOpenTenders } from "@/lib/server/data";
 import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/portal";
@@ -43,8 +44,7 @@ export default function RegistrationPortalPage() {
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >
-        <ButtonLink href="/register">Register as a vendor</ButtonLink>
-        <ButtonLink href="/login" variant="outline">Log in</ButtonLink>
+        <VendorButtons page="portal" />
       </PageHero>
 
       <section className="container-x">

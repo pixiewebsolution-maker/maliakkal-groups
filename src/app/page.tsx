@@ -242,21 +242,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Water projects */}
+      {/* Fresh and Alkaline Water Project from Air */}
       <section className="bg-water">
         <div className="container-x py-20 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 data-reveal className="display max-w-[13ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Our water projects</h2>
-            <ButtonLink href="/projects" variant="outline">All our projects</ButtonLink>
+            <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Fresh and Alkaline Water Project from Air</h2>
+            <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>Project report</ButtonLink>
           </div>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
             <article data-reveal className="shadow-card overflow-hidden rounded-[2rem] bg-paper-2">
-              <div data-reveal="zoom" className="relative aspect-[16/9]">
-                <Image src="/images/site/water-splash.jpg" alt="Clear water splashing against a blue background" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+              <div data-reveal="zoom" className="relative aspect-[949/594] bg-[#cde6f6]">
+                <Image src="/images/site/water-generator.jpg" alt="Three AWG Water machines: 1000, 500 and 100 litres a day" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <div className="p-7 md:p-10">
-                <h3 className="display text-4xl text-forest">Fresh and Alkaline Water Project from Air</h3>
+                <h3 className="display text-4xl text-forest">Drinking water made from the air</h3>
                 <p data-reveal className="mt-4 max-w-[56ch] text-stone">
                   Our AWG Water machines make safe drinking water from the atmosphere, with no well, river or
                   pipeline. Local people we train treat it, make it alkaline and bottle it. Families earn a steady
@@ -294,19 +294,8 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-              <div className="relative mx-4 mt-auto mb-4 flex flex-col overflow-hidden rounded-[1.5rem] bg-[#cde6f6] md:mx-6 md:mb-6">
-                <div className="relative aspect-[949/594]">
-                  <Image
-                    src="/images/site/water-generator.jpg"
-                    alt="Three AWG Water machines: 1000, 500 and 100 litres a day"
-                    fill
-                    sizes="(min-width: 1024px) 35vw, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5 pt-2">
-                  <ButtonLink href="/projects/water#generator">See the models</ButtonLink>
-                </div>
+              <div className="mt-auto px-7 pb-7 md:px-10 md:pb-10">
+                <ButtonLink href="/projects/water#generator" variant="light">See the models</ButtonLink>
               </div>
             </article>
           </div>

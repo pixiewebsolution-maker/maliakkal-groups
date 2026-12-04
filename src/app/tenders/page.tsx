@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { CalendarClock, MapPin } from "lucide-react";
-import { ButtonLink } from "@/components/Button";
+import { VendorButtons } from "@/components/VendorButtons";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { getOpenTenders, getPastTenders } from "@/lib/server/data";
 import { REPLY_DAYS, formatDate, formatRupees, productCategories } from "@/lib/portal";
@@ -26,8 +26,7 @@ export default function TendersPage() {
           tender. We reply to every application within {REPLY_DAYS} days.
         </p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
-          <ButtonLink href="/register">Register as a vendor</ButtonLink>
-          <ButtonLink href="/login" variant="outline">Log in</ButtonLink>
+          <VendorButtons page="tenders" />
         </div>
       </section>
 

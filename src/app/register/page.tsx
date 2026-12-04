@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SignUpForm } from "@/components/AuthForm";
 import { AuthShell } from "@/components/AuthShell";
+import { RedirectIfSignedIn } from "@/components/VendorButtons";
 
 export const metadata: Metadata = {
   title: "Create an account",
@@ -15,6 +16,7 @@ export default function RegisterPage() {
       title="Create your account"
       intro="Start here, then complete your vendor registration: your organisation or FPO, team, qualification, two referees and documents."
     >
+      <RedirectIfSignedIn />
       <SignUpForm />
     </AuthShell>
   );
