@@ -4,8 +4,8 @@ import Link from "next/link";
 import { projects, img } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Current projects",
-  description: "Our current projects: Food (ready to eat and drink), Foods (ready to cook), the Water Project from Air, AWG Water and the iBOI E-Generator.",
+  title: "Our projects",
+  description: "Our projects: Food (ready to eat and drink), Foods (ready to cook), the Water Project from Air, AWG Water and the E-Generator.",
   alternates: { canonical: "/projects" },
 };
 
@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   return (
     <>
       <section className="container-x pt-10 pb-12 md:pt-16">
-        <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Current projects</h1>
+        <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Our projects</h1>
         <p className="rise-1 mt-6 max-w-[58ch] text-lg text-stone">
           Organic food that keeps for 5 years, safe drinking water from the atmosphere, and power from batteries
           and the sun. Each project brings what families need closer, at one fair price.

@@ -4,14 +4,14 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
-import { activities, applications, documents, profiles, tenders, users } from "@/db/schema";
+import { activities, advisorRegistrations, applications, bplRegistrations, documents, profiles, tenders, users } from "@/db/schema";
 import { requireAdmin } from "@/lib/server/auth";
 import { sendMail, siteUrl } from "@/lib/server/mail";
 import { nextNumber } from "@/lib/server/numbers";
 import { storage } from "@/lib/server/storage";
 import { UploadError, isFile, saveUpload } from "@/lib/server/uploads";
 import { announceTender } from "@/lib/server/tender-publish";
-import { applicationStatuses, contactChannels, registrationStatuses, type ContactChannel } from "@/lib/portal";
+import { ADVISORY_FEE, applicationStatuses, contactChannels, registrationStatuses, requestStatuses, type ContactChannel } from "@/lib/portal";
 import { formToObject, tenderSchema, zodErrors, type FormState } from "@/lib/validation";
 
 const uuidOk = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
@@ -291,3 +291,50 @@ export async function setApplicationStatus(_prev: FormState, form: FormData): Pr
   return { ok: true, message: `Status set to ${label}.${notify ? " The applicant has been emailed." : ""}` };
 }
 
+
+/* -------------------------------------------- Advisory Board and BPL families */
+
+const REQUEST_STATUSES = ["submitted", "under_review", "approved", "rejected"] as const;
+
+/** Sets the status of an Advisory Board or BPL family registration, with an internal note. */
+export async function setRequestStatus(_prev: FormState, form: FormData): Promise<FormState> {
+  const admin = await requireAdmin();
+  const kind = String(form.get("kind") ?? "");
+  const id = String(form.get("id") ?? "");
+  const status = String(form.get("status") ?? "") as (typeof REQUEST_STATUSES)[number];
+  const note = String(form.get("note") ?? "").trim().slice(0, 3000);
+  const notify = form.get("notify") === "on";
+  if ((kind !== "advisor" && kind !== "bpl") || !uuidOk(id) || !REQUEST_STATUSES.includes(status)) return { message: "Choose a status." };
+
+  const set = { status, adminNote: note || null, reviewedAt: new Date(), reviewedBy: admin.id };
+  const [row] =
+    kind === "advisor"
+      ? await db
+          .update(advisorRegistrations)
+          .set(set)
+          .where(eq(advisorRegistrations.id, id))
+          .returning({ no: advisorRegistrations.registrationNo, name: advisorRegistrations.name, email: advisorRegistrations.email })
+      : await db
+          .update(bplRegistrations)
+          .set(set)
+          .where(eq(bplRegistrations.id, id))
+          .returning({ no: bplRegistrations.registrationNo, name: bplRegistrations.headName, email: bplRegistrations.email });
+  if (!row) return { message: "Registration not found." };
+
+  const label = requestStatuses[status].label;
+  let emailed = false;
+  if (notify && row.email && (status === "approved" || status === "rejected")) {
+    const what = kind === "advisor" ? "Advisory Board registration" : "BPL family registration";
+    const next =
+      status === "rejected"
+        ? `We're sorry, your ${what} ${row.no} was not approved. Call us if you'd like to know more.`
+        : kind === "advisor"
+          ? `Your ${what} ${row.no} is approved. Our team will contact you about paying the non-refundable registration fee of ${ADVISORY_FEE} and your role on the board.`
+          : `Your ${what} ${row.no} is approved. Your family can now get a meal or food pack for ₹24. Quote your registration number when you order.`;
+    emailed = await sendMail({ to: row.email, subject: `Your ${what} ${row.no}: ${label}`, text: `Hello ${row.name},
+
+${next}` });
+  }
+  revalidatePath(kind === "advisor" ? `/admin/advisory/${id}` : `/admin/bpl/${id}`);
+  return { ok: true, message: `Status set to ${label}.${emailed ? " They have been emailed." : ""}` };
+}

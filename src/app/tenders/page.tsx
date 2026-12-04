@@ -21,7 +21,7 @@ export default function TendersPage() {
       <section className="container-x pt-10 pb-10 md:pt-16">
         <h1 className="rise display max-w-[16ch] text-[clamp(3rem,8vw,6rem)] text-forest">Tenders</h1>
         <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">
-          We buy edible products, and fuel and energy, from registered vendors, FPOs and farmers&apos; groups.
+          We buy edible products, and fuel and energy, from Farmer Producer Organisations (FPOs), farmers&apos; groups and registered vendors.
           Purchase orders are paid by 100% inland letter of credit (LC). Register once, then apply for any open
           tender. We reply to every application within {REPLY_DAYS} days.
         </p>

@@ -1,6 +1,6 @@
-import { applicationStatuses, registrationStatuses, tenderStatuses, toneClass } from "@/lib/portal";
+import { applicationStatuses, registrationStatuses, requestStatuses, tenderStatuses, toneClass } from "@/lib/portal";
 
-const maps = { registration: registrationStatuses, tender: tenderStatuses, application: applicationStatuses };
+const maps = { registration: registrationStatuses, tender: tenderStatuses, application: applicationStatuses, request: requestStatuses };
 
 export function StatusBadge({ kind, status, className = "" }: { kind: keyof typeof maps; status: string; className?: string }) {
   const s = maps[kind][status] ?? { label: status, tone: "neutral" as const };

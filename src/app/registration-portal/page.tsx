@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
-import { registrations, waLink } from "@/lib/site";
+import { registrations } from "@/lib/site";
 import { getOpenTenders } from "@/lib/server/data";
 import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/portal";
 
@@ -39,13 +39,26 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy edible products, and fuel and energy, from registered vendors, FPOs and farmers' groups. Register once online, then apply for any open tender."
+        intro="We buy edible products, and fuel and energy, from Farmer Producer Organisations (FPOs), farmers' groups and registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >
         <ButtonLink href="/register">Register as a vendor</ButtonLink>
         <ButtonLink href="/login" variant="outline">Log in</ButtonLink>
       </PageHero>
+
+      <section className="container-x">
+        <div className="flex flex-col gap-5 rounded-[1.5rem] bg-forest p-7 text-paper md:flex-row md:items-center md:justify-between md:p-9">
+          <div>
+            <h2 className="display text-3xl text-lime">Farmer Producer Organisations come first</h2>
+            <p className="mt-2 max-w-[60ch] text-paper/80">
+              FPOs are at the heart of how we buy food. Choose &lsquo;Farmer Producer Organisation (FPO)&rsquo; when you
+              register. New FPOs are welcome, and GST is optional.
+            </p>
+          </div>
+          <ButtonLink href="/fpos" variant="light" className="shrink-0">For FPOs</ButtonLink>
+        </div>
+      </section>
 
       <section className="container-x py-20 md:py-28">
         <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">How it works</h2>
@@ -97,7 +110,8 @@ export default function RegistrationPortalPage() {
       <section id="registrations" className="scroll-mt-28 bg-paper-2">
         <div className="container-x py-20 md:py-28">
           <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Other registrations</h2>
-          <ul data-reveal-stagger className="mt-12 grid gap-6 lg:grid-cols-3">
+          <p className="mt-5 max-w-[60ch] text-lg text-stone">Not a vendor? These registrations have their own forms.</p>
+          <ul data-reveal-stagger className="mt-10 grid gap-6 md:grid-cols-2">
             {registrations.map((r) => (
               <li key={r.name} className="shadow-card flex flex-col rounded-[1.5rem] border border-line bg-paper p-8">
                 <h3 className="display text-3xl text-forest">{r.name}</h3>
@@ -105,14 +119,14 @@ export default function RegistrationPortalPage() {
                 <p className="mt-1 text-sm text-stone">{r.note}</p>
                 <p className="mt-5 text-stone">{r.text}</p>
                 <div className="mt-auto pt-8">
-                  <ButtonLink href={waLink(`Hello, I would like to register: ${r.name}.`)}>Register on WhatsApp</ButtonLink>
+                  <ButtonLink href={r.href}>Register: {r.name}</ButtonLink>
                 </div>
               </li>
             ))}
           </ul>
           <p className="mt-8 max-w-[70ch] text-sm text-stone">
-            Registration fees are paid online or by bank transfer after we confirm your application. Terms and
-            conditions are shared with you before you pay.
+            The Advisory Board fee is paid online or by bank transfer after we confirm your application. BPL families
+            register free.
           </p>
         </div>
       </section>

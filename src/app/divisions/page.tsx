@@ -7,7 +7,7 @@ import { divisions, waLink, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our divisions",
   description:
-    "Food & Agri Mall 24, One Nation One Price 24, the Maliakkal Foundation and Maliakkal International Group Pvt. Ltd.",
+    "Food and Foods 24, One Nation One Price 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd.",
   alternates: { canonical: "/divisions" },
 };
 
@@ -26,10 +26,11 @@ export default function DivisionsPage() {
               <li key={d.slug}>
                 <a
                   href={`#${d.slug}`}
-                  className="inline-flex items-stretch overflow-hidden rounded-full border border-forest/15 bg-paper-2 font-semibold text-forest transition-colors hover:border-leaf"
+                  className="inline-flex items-stretch overflow-hidden rounded-full border border-forest/15 bg-paper-2 text-sm font-semibold whitespace-nowrap text-forest transition-colors hover:border-leaf sm:text-base"
                 >
-                  <span className="px-4 py-2">{d.name}</span>
+                  <span className="px-3 py-2 sm:px-4">{d.name}</span>
                   <span className="display grid place-items-center bg-leaf px-3 text-white">{d.badge}</span>
+                  {d.org ? <span className="px-3 py-2 sm:px-4">{d.org}</span> : null}
                 </a>
               </li>
             ))}
@@ -61,6 +62,7 @@ export default function DivisionsPage() {
                   <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3.5 py-1.5 align-middle text-2xl leading-none whitespace-nowrap text-white">
                     {d.badge}
                   </span>
+                  {d.org ? <span className={`mt-2 block text-[0.6em] ${dark ? "text-lime" : "text-leaf"}`}>{d.org}</span> : null}
                 </h2>
                 <p className={`mt-5 max-w-[52ch] text-lg ${dark ? "text-paper/80" : "text-stone"}`}>{d.body}</p>
                 <ul data-reveal-stagger className="mt-6 space-y-2.5">
@@ -73,10 +75,10 @@ export default function DivisionsPage() {
                 </ul>
                 <div data-reveal className="mt-8">
                   <ButtonLink
-                    href={waLink(`Hello, I would like to know more about ${d.name}${d.badge === "24" ? " 24" : ""}.`)}
+                    href={waLink(`Hello, I would like to know more about ${d.org ?? d.name}${d.badge === "24" ? " 24" : ""}.`)}
                     variant={dark ? "light" : "primary"}
                   >
-                    Ask about {d.name}
+                    Ask about {d.org ? `the ${d.org}` : d.name}
                   </ButtonLink>
                 </div>
               </div>

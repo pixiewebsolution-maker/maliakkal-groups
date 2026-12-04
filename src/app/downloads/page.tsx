@@ -7,7 +7,7 @@ import { bankDetailsFile } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Downloads",
   description:
-    "Janamithra agreements and project reports, MOU and NCND templates, the AgriBOI project report, brochures and bank details.",
+    "MOU and NCND templates, supply agreements, the AgriBOI project report, brochures and bank details.",
   alternates: { canonical: "/downloads" },
 };
 

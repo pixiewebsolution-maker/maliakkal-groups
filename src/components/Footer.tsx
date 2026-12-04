@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { ButtonLink } from "./Button";
-import { footerExtra, legalNav, moreNav, nav, site } from "@/lib/site";
+import { consultancy, footerExtra, legalNav, moreNav, nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -19,7 +19,9 @@ export function Footer() {
           <ul className="mt-4 space-y-2">
             {nav.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-lime">{l.label}</Link>
+                <Link href={l.href} className="hover:text-lime">
+                  {l.href === "/donate" ? "Payments & Donations for poor families" : l.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -34,6 +36,19 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <div className="mt-6 border-t border-paper/10 pt-5">
+            <h3 className="font-semibold text-paper">Contact for consultancy and administration</h3>
+            <address className="mt-2 not-italic">
+              <span className="block text-paper">{consultancy.name}</span>
+              <span className="block">{consultancy.address}</span>
+              <span className="mt-1.5 block">
+                Landline:{" "}
+                <a href={consultancy.landlineHref} className="whitespace-nowrap text-paper hover:text-lime">
+                  {consultancy.landline}
+                </a>
+              </span>
+            </address>
+          </div>
         </div>
 
         <div>
@@ -58,7 +73,10 @@ export function Footer() {
           </address>
           <ul className="mt-4 space-y-1.5">
             <li>
-              Phone and WhatsApp: <a href={site.phoneHref} className="whitespace-nowrap text-paper hover:text-lime">{site.phone}</a>
+              Landphone: <a href={site.landlineHref} className="whitespace-nowrap text-paper hover:text-lime">{site.landline}</a>
+            </li>
+            <li>
+              Mobile: <a href={site.mobileHref} className="whitespace-nowrap text-paper hover:text-lime">{site.mobile}</a>
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="text-paper break-all hover:text-lime">{site.email}</a>
@@ -82,9 +100,6 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="container-x pb-6 text-sm text-paper/55">
-          <p>Approved under Sections 12A and 80G of the Income Tax Act, 1961</p>
         </div>
       </div>
     </footer>

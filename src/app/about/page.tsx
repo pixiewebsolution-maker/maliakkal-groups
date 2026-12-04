@@ -59,8 +59,7 @@ export default function AboutPage() {
             <p className="text-stone">
               Our vision is to be a leading force in social development, empowering communities and building a more
               sustainable and equitable future, in the spirit of Make in India and organic living. We work through
-              donations and grants, and are approved under Sections 12A and 80G of the Income Tax
-              Act, 1961.
+              donations and grants.
             </p>
           </div>
         </div>
@@ -125,10 +124,10 @@ export default function AboutPage() {
         <div className="shadow-card rounded-[2rem] bg-forest p-8 text-paper md:p-14">
           <div>
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)]">Mala Johnson</h2>
-            <p className="mt-1 text-lg font-semibold text-lime">Chairman of the Trust</p>
+            <p className="mt-1 text-lg font-semibold text-lime">DG, Maliakkal Foundation · Chairman of the Trust</p>
             <p data-reveal className="mt-5 max-w-[60ch] text-paper/80">
-              Mala Johnson leads the Trust and guides the group&apos;s charitable work, directing
-              donations and the group&apos;s resources to the families who need them most.
+              Mala Johnson, DG of the Maliakkal Foundation, is the Chairman of the Trust. He guides the group&apos;s
+              charitable work, directing donations and the group&apos;s resources to the families who need them most.
             </p>
           </div>
         </div>
@@ -142,7 +141,10 @@ export default function AboutPage() {
               <ul data-reveal-stagger className="mt-8 divide-y divide-line border-y border-line">
                 {divisions.map((d) => (
                   <li key={d.slug} className="flex items-center justify-between gap-4 py-4">
-                    <a href={`/divisions#${d.slug}`} className="text-lg font-semibold text-forest hover:text-leaf">{d.name}</a>
+                    <a href={`/divisions#${d.slug}`} className="text-lg font-semibold text-forest hover:text-leaf">
+                      {d.name}
+                      {d.org ? <span className="block text-base font-medium text-stone">DG, {d.org}</span> : null}
+                    </a>
                     <span className="display rounded-full bg-leaf px-3 py-0.5 text-lg text-white">{d.badge}</span>
                   </li>
                 ))}

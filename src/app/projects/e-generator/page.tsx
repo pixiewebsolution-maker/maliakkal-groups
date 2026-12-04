@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/Button";
 import { eGenerator, photo, img, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "iBOI E-Generator",
+  title: "E-Generator",
   description:
     "A silent, emission-free battery generator that replaces diesel. Available from 24 kWh to 124 kWh. Charges from the grid or solar.",
   alternates: { canonical: "/projects/e-generator" },
@@ -25,15 +25,12 @@ export default function EGeneratorPage() {
     <>
       <PageHero
         // A non-breaking hyphen keeps "E-Generator" on one line in the big heading.
-        title="iBOI E‑Generator"
-        intro={`A clean, silent replacement for the diesel generator. It runs on lithium-ion batteries, makes no fumes or noise, and costs about a quarter as much to run. Available from ${eGenerator.range}.`}
+        title="E‑Generator"
+        intro={`A clean, silent replacement for the diesel generator. It runs on lithium-ion batteries, makes no fumes or noise, and needs no fuel. Available from ${eGenerator.range}.`}
         image={photo("1589276534126-adef63a95e05")}
         alt="Solar panels in a field beside battery storage units"
       >
-        <ButtonLink href={waLink("Hello, I would like a quote for the iBOI E-Generator.")}>Ask for a quote</ButtonLink>
-        <ButtonLink href={site.phoneHref} variant="outline">
-          Call {site.phone}
-        </ButtonLink>
+        <ButtonLink href={site.phoneHref}>Call {site.phone}</ButtonLink>
       </PageHero>
 
       <section className="bg-forest text-paper">
@@ -90,10 +87,6 @@ export default function EGeneratorPage() {
                 </li>
               ))}
             </ul>
-            <p data-reveal className="mt-8 max-w-[52ch] text-stone">
-              Running cost is about ₹8 to ₹10 a unit, against ₹40 to ₹50 for a diesel generator. Charged from solar
-              panels, it costs almost nothing to run.
-            </p>
           </div>
         </div>
       </section>
@@ -111,16 +104,15 @@ export default function EGeneratorPage() {
             </ul>
           </div>
           <div className="shadow-card self-start rounded-[2rem] bg-forest p-8 text-paper md:p-10">
-            <h2 data-reveal className="display text-4xl">Get a quote</h2>
+            <h2 data-reveal className="display text-4xl">Talk to us</h2>
             <p className="mt-3 text-paper/80">
-              Tell us what you need to run and for how long. We&apos;ll suggest the right size, from {eGenerator.range},
-              and send a quote for supply and installation.
+              Tell us what you need to run and for how long, and we&apos;ll suggest the right size, from {eGenerator.range}.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={waLink("Hello, I would like a quote for the iBOI E-Generator.")} variant="light">
+              <ButtonLink href={waLink("Hello, I would like to know more about the E-Generator.")} variant="light">
                 WhatsApp us
               </ButtonLink>
-              <ButtonLink href={`mailto:${site.email}?subject=${encodeURIComponent("iBOI E-Generator quote")}`} variant="outline-light">
+              <ButtonLink href={`mailto:${site.email}?subject=${encodeURIComponent("E-Generator")}`} variant="outline-light">
                 Email us
               </ButtonLink>
             </div>

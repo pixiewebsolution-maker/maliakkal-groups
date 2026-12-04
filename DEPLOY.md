@@ -168,7 +168,7 @@ Any SMTP service works. Two easy ones:
   and an [app password](https://myaccount.google.com/apppasswords) as `SMTP_PASSWORD`. Fine for a few hundred emails a day.
 - **Brevo, Zoho ZeptoMail or Amazon SES** for more volume. Add their SPF and DKIM records to your domain so emails don't land in spam.
 
-Keep `MAIL_FROM` as helpworldwide24@gmail.com, the one email address the site uses, and `ADMIN_NOTIFY_EMAIL` to where new-registration alerts go.
+Keep `MAIL_FROM` as maliakkalgroup@gmail.com, the email address the site shows, and `ADMIN_NOTIFY_EMAIL` to where new-registration alerts go.
 
 ---
 

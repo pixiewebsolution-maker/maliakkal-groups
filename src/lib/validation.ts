@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { applicantTypes, contactChannels, productCategories, qualifications } from "./portal";
+import { advisorCategories, applicantTypes, bplProofs, contactChannels, productCategories, qualifications } from "./portal";
 
 /** Turns FormData into a plain object. Blank fields become undefined; `multi` fields become arrays. */
 export function formToObject(form: FormData, multi: string[] = []) {
@@ -234,3 +234,38 @@ export const tenderSchema = z
     status: z.enum(["draft", "open", "closed", "awarded", "cancelled"], { error: "Choose a status." }),
   })
   .refine((v) => !Number.isNaN(Date.parse(v.closingDate)), { path: ["closingDate"], message: "Choose the closing date." });
+
+/* -------------------------------------------- Advisory Board and BPL families */
+
+const optEmail = z
+  .union([z.literal(""), z.email("Enter a valid email address, or leave it blank.").max(200)])
+  .optional()
+  .transform((v) => (v ? v.toLowerCase() : undefined));
+
+export const advisorSchema = z
+  .object({
+    name: required(120, "Enter your full name.", 2),
+    phone: z.string({ error: "Enter your mobile number." }).pipe(phone),
+    email: optEmail,
+    category: z.enum(Object.keys(advisorCategories) as [keyof typeof advisorCategories], { error: "Choose the advisor category that suits you." }),
+    categoryOther: optText(120),
+    qualification: required(200, "Enter your educational qualification.", 2),
+    terms: z.literal("on", { error: "Read and accept the terms and conditions to continue." }),
+  })
+  .refine((v) => v.category !== "other" || !!v.categoryOther, { path: ["categoryOther"], message: "Tell us your area of advice." });
+
+export const bplSchema = z.object({
+  headName: required(120, "Enter the name of the head of the family.", 2),
+  phone: z.string({ error: "Enter a mobile number we can call." }).pipe(phone),
+  email: optEmail,
+  address: required(400, "Enter your house name or number, street and village or town.", 5),
+  district: required(80, "Enter your district.", 2),
+  state: required(80, "Enter your state.", 2),
+  pincode: z.string({ error: "Enter your PIN code." }).regex(/^\d{6}$/, "Enter your 6-digit PIN code."),
+  familyMembers: intIn(1, 30, "Enter how many people live in your family, from 1 to 30."),
+  proofType: z.enum(Object.keys(bplProofs) as [keyof typeof bplProofs], { error: "Choose the proof you have." }),
+  proofNumber: optText(60),
+  churchName: optText(160),
+  notes: optText(1000),
+  declaration: z.literal("on", { error: "Confirm the details are true to continue." }),
+});

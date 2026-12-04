@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, count, desc, eq, ilike, inArray, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { activities, applications, documents, profiles, referees, tenders, users } from "@/db/schema";
+import { activities, advisorRegistrations, applications, bplRegistrations, documents, profiles, referees, tenders, users } from "@/db/schema";
 import { REPLY_DAYS } from "@/lib/portal";
 import { requireAdmin } from "./auth";
 
@@ -11,11 +11,13 @@ const replyDue = sql`now() - make_interval(days => ${REPLY_DAYS})`;
 
 export async function getOverview() {
   await requireAdmin();
-  const [byStatus, overdue, openTenders, newApps, recent] = await Promise.all([
+  const [byStatus, overdue, openTenders, newApps, newAdvisors, newBpl, recent] = await Promise.all([
     db.select({ status: profiles.status, n: count() }).from(profiles).groupBy(profiles.status),
     db.$count(profiles, and(inArray(profiles.status, ["submitted", "under_review"]), isNull(profiles.firstContactedAt), lt(profiles.submittedAt, replyDue))),
     db.$count(tenders, eq(tenders.status, "open")),
     db.$count(applications, eq(applications.status, "submitted")),
+    db.$count(advisorRegistrations, eq(advisorRegistrations.status, "submitted")),
+    db.$count(bplRegistrations, eq(bplRegistrations.status, "submitted")),
     db
       .select({ userId: profiles.userId, name: users.name, org: profiles.organisationName, status: profiles.status, submittedAt: profiles.submittedAt, registrationNo: profiles.registrationNo })
       .from(profiles)
@@ -25,7 +27,7 @@ export async function getOverview() {
       .limit(8),
   ]);
   const counts = Object.fromEntries(byStatus.map((r) => [r.status, r.n])) as Record<string, number>;
-  return { counts, overdue, openTenders, newApps, recent };
+  return { counts, overdue, openTenders, newApps, newAdvisors, newBpl, recent };
 }
 
 export type RegistrationFilters = { q?: string; status?: string; type?: string; category?: string; overdue?: string };
@@ -196,4 +198,61 @@ export async function getApplicationForAdmin(id: string) {
 export async function listAdmins() {
   await requireAdmin();
   return db.select({ id: users.id, name: users.name, email: users.email, lastLoginAt: users.lastLoginAt }).from(users).where(eq(users.role, "admin")).orderBy(asc(users.name));
+}
+
+/* -------------------------------------------- Advisory Board and BPL families */
+
+export type RequestFilters = { q?: string; status?: string; category?: string };
+const like = (q: string) => `%${q.replace(/[%_]/g, "")}%`;
+
+export async function listAdvisors(f: RequestFilters) {
+  await requireAdmin();
+  const t = advisorRegistrations;
+  const where: SQL[] = [];
+  if (f.status) where.push(sql`${t.status} = ${f.status}`);
+  if (f.category) where.push(sql`${t.category} = ${f.category}`);
+  if (f.q) {
+    const q = like(f.q);
+    where.push(or(ilike(t.name, q), ilike(t.phone, q), ilike(t.email, q), ilike(t.registrationNo, q), ilike(t.qualification, q), ilike(t.categoryOther, q))!);
+  }
+  return db.select().from(t).where(where.length ? and(...where) : undefined).orderBy(desc(t.createdAt)).limit(500);
+}
+
+export async function getAdvisor(id: string) {
+  await requireAdmin();
+  if (!uuidOk(id)) return null;
+  const row = await db.query.advisorRegistrations.findFirst({
+    where: eq(advisorRegistrations.id, id),
+    with: { documents: { orderBy: asc(documents.createdAt) } },
+  });
+  if (!row) return null;
+  const reviewer = row.reviewedBy ? await db.query.users.findFirst({ where: eq(users.id, row.reviewedBy), columns: { name: true } }) : null;
+  return { ...row, reviewerName: reviewer?.name ?? null };
+}
+
+export async function listBpl(f: RequestFilters) {
+  await requireAdmin();
+  const t = bplRegistrations;
+  const where: SQL[] = [];
+  if (f.status) where.push(sql`${t.status} = ${f.status}`);
+  if (f.category) where.push(sql`${t.proofType} = ${f.category}`);
+  if (f.q) {
+    const q = like(f.q);
+    where.push(
+      or(ilike(t.headName, q), ilike(t.phone, q), ilike(t.registrationNo, q), ilike(t.proofNumber, q), ilike(t.district, q), ilike(t.pincode, q), ilike(t.churchName, q))!,
+    );
+  }
+  return db.select().from(t).where(where.length ? and(...where) : undefined).orderBy(desc(t.createdAt)).limit(500);
+}
+
+export async function getBpl(id: string) {
+  await requireAdmin();
+  if (!uuidOk(id)) return null;
+  const row = await db.query.bplRegistrations.findFirst({
+    where: eq(bplRegistrations.id, id),
+    with: { documents: { orderBy: asc(documents.createdAt) } },
+  });
+  if (!row) return null;
+  const reviewer = row.reviewedBy ? await db.query.users.findFirst({ where: eq(users.id, row.reviewedBy), columns: { name: true } }) : null;
+  return { ...row, reviewerName: reviewer?.name ?? null };
 }

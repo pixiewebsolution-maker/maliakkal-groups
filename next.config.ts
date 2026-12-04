@@ -44,7 +44,9 @@ const nextConfig: NextConfig = {
       { source: "/cart", destination: "/projects", permanent: true },
       { source: "/wishlist", destination: "/projects", permanent: true },
       { source: "/track-order", destination: "/contact", permanent: true },
-      { source: "/registration-portal/:id+", destination: "/registration-portal", permanent: true },
+      // The old Advisory Board page, then any other old page (they all start with "page-").
+      { source: "/registration-portal/page-33814329", destination: "/registration-portal/advisory-board", permanent: true },
+      { source: "/registration-portal/:id(page-.*)", destination: "/registration-portal", permanent: true },
       { source: "/get-involved", destination: "/registration-portal", permanent: true },
       { source: "/downloads/:id+", destination: "/downloads", permanent: true },
       { source: "/payments/:id*", destination: "/donate", permanent: true },

@@ -9,9 +9,11 @@ export const metadata: Metadata = {
 
 const items = [
   { href: "/admin", label: "Overview", icon: "LayoutDashboard" as const, exact: true },
-  { href: "/admin/registrations", label: "Registrations", icon: "Users" as const },
+  { href: "/admin/registrations", label: "Tender registrations", icon: "Users" as const },
   { href: "/admin/tenders", label: "Tenders", icon: "Gavel" as const },
   { href: "/admin/applications", label: "Applications", icon: "FileText" as const },
+  { href: "/admin/advisory", label: "Advisory Board", icon: "Briefcase" as const },
+  { href: "/admin/bpl", label: "BPL families", icon: "HeartHandshake" as const },
   { href: "/admin/team", label: "Admin team", icon: "ShieldCheck" as const },
   { href: "/admin/account", label: "Account", icon: "UserCog" as const },
 ];

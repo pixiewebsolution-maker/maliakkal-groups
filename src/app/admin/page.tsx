@@ -26,12 +26,14 @@ export default function AdminHome() {
 async function Overview() {
   const o = await getOverview();
   const tiles: [string, number, string][] = [
-    ["New registrations", o.counts.submitted ?? 0, "/admin/registrations?status=submitted"],
+    ["New tender registrations", o.counts.submitted ?? 0, "/admin/registrations?status=submitted"],
     ["Under review", o.counts.under_review ?? 0, "/admin/registrations?status=under_review"],
     ["Approved vendors", o.counts.approved ?? 0, "/admin/registrations?status=approved"],
     ["Not yet submitted", o.counts.draft ?? 0, "/admin/registrations?status=draft"],
     ["Open tenders", o.openTenders, "/admin/tenders"],
     ["New applications", o.newApps, "/admin/applications?status=submitted"],
+    ["New Advisory Board registrations", o.newAdvisors, "/admin/advisory?status=submitted"],
+    ["New BPL families", o.newBpl, "/admin/bpl?status=submitted"],
   ];
   return (
     <>

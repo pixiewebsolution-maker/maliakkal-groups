@@ -7,7 +7,7 @@ import { bankDetailsFile, photo, site, waLink, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Support safe drinking water, fair food and care for deserving families. Donations are tax exempt under Section 80G.",
+    "Support safe drinking water, fair food and care for deserving families.",
   alternates: { canonical: "/donate" },
 };
 
@@ -33,14 +33,17 @@ export default function DonatePage() {
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest via-forest/70 to-transparent" />
           <div className="max-w-2xl p-8 py-16 md:p-16 md:py-24">
-            <h1 className="rise display text-[clamp(3.5rem,10vw,8rem)] leading-[0.85] text-paper">Help others</h1>
+            <h1 className="rise display text-[clamp(3.5rem,10vw,8rem)] leading-[0.85] text-paper">
+              Help others
+              <span className="mt-3 block text-[0.32em] leading-tight text-lime">For poor families</span>
+            </h1>
             <p className="rise-1 mt-6 max-w-[48ch] text-lg text-paper/85">
-              Your gift helps us serve the community that truly deserves it, with energy, safe drinking water, food
-              and care. Donations are tax exempt under Section 80G.
+              We find poor families and hand them food: Food, ready to eat, and Foods, ready to cook. Every donation puts
+              more packs in the hands of a family that needs them.
             </p>
             <div className="rise-2 mt-8 flex flex-wrap gap-3">
               <ButtonLink href={waLink("Hello, I would like to make a donation. Please send me the payment link.")} variant="donate" className="px-8 py-4 text-lg">
-                Donate online
+                Donate now for Food and Foods for deserving poor families
               </ButtonLink>
               <ButtonLink href="#bank" variant="outline-light" className="px-8 py-4 text-lg">
                 Pay by bank or cheque
@@ -107,9 +110,6 @@ export default function DonatePage() {
             <p data-reveal className="mt-6 max-w-[50ch] text-lg text-paper/80">
               We serve the deserving community through renewable energy, drinking water from the air, and
               ready-to-eat and ready-to-cook food, in India and abroad, to improve the livelihood of common people.
-            </p>
-            <p className="mt-6 inline-flex rounded-full border border-lime/40 px-4 py-2 text-lime">
-              Approved under Sections 12A and 80G of the Income Tax Act, 1961
             </p>
           </div>
           <ul data-reveal-stagger className="grid gap-x-8 gap-y-10 sm:grid-cols-2">

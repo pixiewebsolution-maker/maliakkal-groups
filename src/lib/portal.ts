@@ -113,6 +113,8 @@ export const documentKinds = {
   lc_document: "Letter of credit document",
   tender_document: "Tender document",
   other: "Other document",
+  bpl_proof: "Proof of BPL status",
+  id_proof: "ID proof",
 } as const;
 export type DocumentKind = keyof typeof documentKinds;
 
@@ -139,6 +141,39 @@ export function requiredDocuments(p: { applicantType?: string | null; gstNumber?
   if (p.gstNumber) kinds.push("gst_certificate");
   return kinds;
 }
+
+/* -------------------------------------------- Advisory Board and BPL families */
+
+/** Non-refundable Advisory Board registration fee, paid after we confirm the application. */
+export const ADVISORY_FEE = "₹2,024";
+
+export const advisorCategories = {
+  legal: "Legal",
+  finance: "Finance",
+  business: "Business",
+  agriculture: "Agriculture",
+  export_import: "Export / Import",
+  scientific_research: "Scientific Research",
+  other: "Other",
+} as const;
+export type AdvisorCategory = keyof typeof advisorCategories;
+
+export const bplProofs = {
+  ration_card_aay: "Ration card: yellow (AAY, Antyodaya)",
+  ration_card_phh: "Ration card: pink (priority household, BPL)",
+  bpl_certificate: "BPL certificate from the panchayat or village office",
+  income_certificate: "Income certificate",
+  other: "Other proof",
+} as const;
+export type BplProof = keyof typeof bplProofs;
+
+/** Status of an Advisory Board or BPL family registration. */
+export const requestStatuses: Record<string, { label: string; tone: Tone }> = {
+  submitted: { label: "New", tone: "info" },
+  under_review: { label: "Under review", tone: "info" },
+  approved: { label: "Approved", tone: "good" },
+  rejected: { label: "Not approved", tone: "bad" },
+};
 
 export const toneClass: Record<Tone, string> = {
   neutral: "bg-paper text-stone ring-line",

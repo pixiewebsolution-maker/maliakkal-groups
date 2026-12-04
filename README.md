@@ -78,5 +78,5 @@ Images never go through Vercel's on-demand image optimiser (the free plan caps i
 - Some photos are free Unsplash images. Replace them with your own photos when you have them.
 - The contact form opens WhatsApp or the visitor's email app with the message already written. To receive messages directly, connect a form service or an email API.
 - Donations, registration fees and shop orders are confirmed over WhatsApp for now. Connect a payment gateway and an order database when ready.
-- Check the contact details and the cheque payee name in `src/lib/site.ts`. The site uses one phone number for calls and WhatsApp: +91 73 73 831 831.
+- Check the contact details and the cheque payee name in `src/lib/site.ts`. The site uses one phone number for calls and WhatsApp: +91 73  73   831  831 (written with wide gaps, as on the brand card).
 - Have the privacy policy and terms (`/privacy`, `/terms`) checked before launch. They are adapted from the old site.

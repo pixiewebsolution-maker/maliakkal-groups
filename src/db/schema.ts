@@ -86,7 +86,26 @@ export const documentKindEnum = pgEnum("document_kind", [
   "lc_document",
   "tender_document",
   "other",
+  // BPL family registration: ration card or other proof of BPL status, and an ID proof.
+  "bpl_proof",
+  "id_proof",
 ]);
+
+/** Advisory Board and BPL family registrations: sent in by the public, then reviewed by an admin. */
+export const requestStatusEnum = pgEnum("request_status", ["submitted", "under_review", "approved", "rejected"]);
+
+export const advisorCategoryEnum = pgEnum("advisor_category", [
+  "legal",
+  "finance",
+  "business",
+  "agriculture",
+  "export_import",
+  "scientific_research",
+  "other",
+]);
+
+/** How a family shows it is below the poverty line. */
+export const bplProofEnum = pgEnum("bpl_proof", ["ration_card_aay", "ration_card_phh", "bpl_certificate", "income_certificate", "other"]);
 
 export const activityTypeEnum = pgEnum("activity_type", ["status_change", "contact", "note", "email"]);
 
@@ -327,6 +346,60 @@ export const payments = pgTable(
   (t) => [index("payments_application_idx").on(t.applicationId), index("payments_user_idx").on(t.userId)],
 );
 
+/** Registration for the Trust Advisory Board. No account needed. */
+export const advisorRegistrations = pgTable(
+  "advisor_registrations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationNo: text("registration_no").notNull().unique(),
+    name: text("name").notNull(),
+    phone: text("phone").notNull(),
+    email: text("email"),
+    category: advisorCategoryEnum("category").notNull(),
+    categoryOther: text("category_other"),
+    qualification: text("qualification").notNull(),
+    termsAccepted: boolean("terms_accepted").notNull().default(false),
+    status: requestStatusEnum("status").notNull().default("submitted"),
+    /** Only admins see this. */
+    adminNote: text("admin_note"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    reviewedBy: uuid("reviewed_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("advisor_registrations_status_idx").on(t.status, t.createdAt), index("advisor_registrations_phone_idx").on(t.phone)],
+);
+
+/** Registration of a family below the poverty line, for food and meals at ₹24. No account needed. */
+export const bplRegistrations = pgTable(
+  "bpl_registrations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    registrationNo: text("registration_no").notNull().unique(),
+    headName: text("head_name").notNull(),
+    phone: text("phone").notNull(),
+    email: text("email"),
+    address: text("address").notNull(),
+    district: text("district").notNull(),
+    state: text("state").notNull(),
+    pincode: text("pincode").notNull(),
+    familyMembers: integer("family_members").notNull(),
+    proofType: bplProofEnum("proof_type").notNull(),
+    proofNumber: text("proof_number"),
+    /** The participating church that helped them register, if any. */
+    churchName: text("church_name"),
+    notes: text("notes"),
+    declarationAccepted: boolean("declaration_accepted").notNull().default(false),
+    status: requestStatusEnum("status").notNull().default("submitted"),
+    adminNote: text("admin_note"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    reviewedBy: uuid("reviewed_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("bpl_registrations_status_idx").on(t.status, t.createdAt), index("bpl_registrations_phone_idx").on(t.phone)],
+);
+
 export const documents = pgTable(
   "documents",
   {
@@ -335,6 +408,8 @@ export const documents = pgTable(
     userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
     applicationId: uuid("application_id").references(() => applications.id, { onDelete: "cascade" }),
     tenderId: uuid("tender_id").references(() => tenders.id, { onDelete: "cascade" }),
+    advisorId: uuid("advisor_id").references(() => advisorRegistrations.id, { onDelete: "cascade" }),
+    bplId: uuid("bpl_id").references(() => bplRegistrations.id, { onDelete: "cascade" }),
     kind: documentKindEnum("kind").notNull(),
     label: text("label"),
     originalName: text("original_name").notNull(),
@@ -348,6 +423,8 @@ export const documents = pgTable(
     index("documents_user_idx").on(t.userId),
     index("documents_tender_idx").on(t.tenderId),
     index("documents_application_idx").on(t.applicationId),
+    index("documents_advisor_idx").on(t.advisorId),
+    index("documents_bpl_idx").on(t.bplId),
   ],
 );
 
@@ -411,8 +488,18 @@ export const paymentsRelations = relations(payments, ({ one }) => ({
   application: one(applications, { fields: [payments.applicationId], references: [applications.id] }),
 }));
 
+export const advisorRegistrationsRelations = relations(advisorRegistrations, ({ many }) => ({
+  documents: many(documents),
+}));
+
+export const bplRegistrationsRelations = relations(bplRegistrations, ({ many }) => ({
+  documents: many(documents),
+}));
+
 export const documentsRelations = relations(documents, ({ one }) => ({
   user: one(users, { fields: [documents.userId], references: [users.id] }),
+  advisor: one(advisorRegistrations, { fields: [documents.advisorId], references: [advisorRegistrations.id] }),
+  bpl: one(bplRegistrations, { fields: [documents.bplId], references: [bplRegistrations.id] }),
   tender: one(tenders, { fields: [documents.tenderId], references: [tenders.id] }),
   application: one(applications, { fields: [documents.applicationId], references: [applications.id] }),
 }));
@@ -424,3 +511,5 @@ export type Tender = typeof tenders.$inferSelect;
 export type Application = typeof applications.$inferSelect;
 export type DocumentRow = typeof documents.$inferSelect;
 export type Activity = typeof activities.$inferSelect;
+export type AdvisorRegistration = typeof advisorRegistrations.$inferSelect;
+export type BplRegistration = typeof bplRegistrations.$inferSelect;

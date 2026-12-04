@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { addNote, logContact, setApplicationStatus, setRegistrationStatus } from "@/lib/actions/admin";
+import { addNote, logContact, setApplicationStatus, setRegistrationStatus, setRequestStatus } from "@/lib/actions/admin";
 import { ChoiceGroup, FormMessage, SelectField, SubmitButton, TextArea } from "@/components/forms";
-import { applicationStatuses, contactChannels, registrationStatuses } from "@/lib/portal";
+import { applicationStatuses, contactChannels, registrationStatuses, requestStatuses } from "@/lib/portal";
 import type { FormState } from "@/lib/validation";
 
 function useResetOnSuccess(state: FormState) {
@@ -83,6 +83,28 @@ export function NoteForm({ userId }: { userId: string }) {
       <TextArea name="message" label="Internal note" hint="Only admins see notes." rows={2} error={state?.errors?.message} />
       <FormMessage state={state} />
       <SubmitButton pendingText="Saving…" variant="outline">Add note</SubmitButton>
+    </form>
+  );
+}
+
+/** Review an Advisory Board or BPL family registration. */
+export function RequestStatusForm({ kind, id, status, note, hasEmail }: { kind: "advisor" | "bpl"; id: string; status: string; note: string | null; hasEmail: boolean }) {
+  const [state, action] = useActionState(setRequestStatus, undefined);
+  const options = Object.entries(requestStatuses).map(([k, v]) => [k, v.label] as [string, string]);
+  return (
+    <form action={action} className="space-y-4">
+      <input type="hidden" name="kind" value={kind} />
+      <input type="hidden" name="id" value={id} />
+      <SelectField name="status" label="Status" options={options} defaultValue={status} key={status} />
+      <TextArea name="note" label="Internal note" hint="Only admins see this. For example, when you called and what was agreed." rows={3} defaultValue={note ?? ""} />
+      {hasEmail ? (
+        <label className="flex items-center gap-2.5">
+          <input type="checkbox" name="notify" defaultChecked className="h-4.5 w-4.5 accent-forest" />
+          <span className="text-forest">Email them when approved or not approved</span>
+        </label>
+      ) : null}
+      <FormMessage state={state} />
+      <SubmitButton pendingText="Saving…">Save</SubmitButton>
     </form>
   );
 }

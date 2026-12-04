@@ -39,7 +39,10 @@ export async function saveUpload(
     userId?: string | null;
     applicationId?: string | null;
     tenderId?: string | null;
-    uploadedBy: string;
+    advisorId?: string | null;
+    bplId?: string | null;
+    /** The signed-in user who uploaded it; null for public registration forms. */
+    uploadedBy: string | null;
     label?: string | null;
     imagesOnly?: boolean;
   },
@@ -50,7 +53,13 @@ export async function saveUpload(
   if (!type) throw new UploadError(`"${file.name}" is not a PDF, JPG, PNG or WebP file.`);
   if (meta.imagesOnly && type.mime === "application/pdf") throw new UploadError("Upload a photo (JPG, PNG or WebP).");
 
-  const owner = meta.tenderId ? `tenders/${meta.tenderId}` : `users/${meta.userId}`;
+  const owner = meta.tenderId
+    ? `tenders/${meta.tenderId}`
+    : meta.advisorId
+      ? `advisors/${meta.advisorId}`
+      : meta.bplId
+        ? `bpl/${meta.bplId}`
+        : `users/${meta.userId}`;
   const key = `${owner}/${randomUUID()}.${type.ext}`;
   await storage().put(key, buf, type.mime);
 
@@ -62,6 +71,8 @@ export async function saveUpload(
       userId: meta.userId ?? null,
       applicationId: meta.applicationId ?? null,
       tenderId: meta.tenderId ?? null,
+      advisorId: meta.advisorId ?? null,
+      bplId: meta.bplId ?? null,
       label: meta.label?.slice(0, 120) || null,
       originalName,
       storageKey: key,

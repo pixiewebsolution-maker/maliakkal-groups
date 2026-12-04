@@ -78,6 +78,9 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
     if (href === "/") return pathname === "/";
     const path = href.split("#")[0];
     if (href.includes("#")) return false;
+    // A page with its own menu item (such as Advisory Board under Tender Registration) doesn't also light up its parent.
+    const own = [...nav, ...moreLinks].some((l) => l.href !== href && l.href.startsWith(path + "/") && (pathname === l.href || pathname.startsWith(l.href + "/")));
+    if (own) return false;
     return pathname === path || pathname.startsWith(path + "/");
   };
   const moreActive = moreLinks.some((l) => !l.href.includes("#") && (pathname === l.href || pathname.startsWith(l.href + "/")));
@@ -142,7 +145,7 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
                 </button>
                 <div
                   id="more-menu"
-                  className={`absolute top-full right-0 mt-3 w-[19rem] origin-top-right before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-3 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
+                  className={`absolute top-full right-0 mt-3 w-[21.5rem] origin-top-right before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-3 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
                     moreOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-2 scale-[0.98] opacity-0"
                   }`}
                 >

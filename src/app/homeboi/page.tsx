@@ -6,7 +6,7 @@ import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "HOMEBOI",
-  description: "HomeBOI: iBOI products for the home, and iBOI food products and FMCG, through Janamithra outlets.",
+  description: "HomeBOI: iBOI products for the home, and iBOI food products and FMCG, ordered online or through participating churches.",
   alternates: { canonical: "/homeboi" },
 };
 
@@ -23,7 +23,7 @@ export default function HomeboiPage() {
         title="HOMEBOI"
         intro={
           <p>
-            iBOI products for every home, sold through Janamithra outlets and on order. Ranges change often, so ask
+            iBOI products for every home, ordered online or through participating local churches. Ranges change often, so ask
             us for the current list and prices.
           </p>
         }

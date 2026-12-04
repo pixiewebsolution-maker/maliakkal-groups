@@ -18,6 +18,12 @@ export const photo = (id: string) => `/images/site/photo-${id}.jpg`;
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const img = (src: string, _w?: number) => src;
 
+/**
+ * The phone number as printed on the brand card: "+91 73  73   831  831".
+ * Non-breaking spaces keep the wide gaps (browsers squash normal ones) and keep it on one line.
+ */
+const PHONE = "+91 73  73   831  831";
+
 export const site = {
   name: "Maliakkal Groups",
   shortName: "Maliakkal",
@@ -28,20 +34,25 @@ export const site = {
   /** Year shown as "Serving since". */
   founded: 2026,
   /** The only phone number on the site: calls and WhatsApp. */
-  phone: "+91 73 73 831 831",
+  phone: PHONE,
   phoneHref: "tel:+917373831831",
-  whatsapp: "+91 73 73 831 831",
+  whatsapp: PHONE,
   whatsappHref: "https://wa.me/917373831831",
-  email: "helpworldwide24@gmail.com",
+  email: "maliakkalgroup@gmail.com",
+  /** Office numbers shown in the footer. */
+  landline: "+91-480-2894974",
+  landlineHref: "tel:+914802894974",
+  mobile: "+91-9400594974",
+  mobileHref: "tel:+919400594974",
   /** The only address used anywhere on the site. */
   address: {
     lines: [
-      "12/R11, Maliakkal Building",
-      "Service Line, Near Anganwadi",
+      "12/611 Maliakkal Building",
+      "Parudeesa Line, Near Anganwadi",
       "Kuruvilassery Post, Mala 680732",
       "Thrissur District, Kerala, South India",
     ],
-    street: "12/R11, Maliakkal Building, Service Line, Near Anganwadi, Kuruvilassery Post",
+    street: "12/611 Maliakkal Building, Parudeesa Line, Near Anganwadi, Kuruvilassery Post",
     locality: "Mala",
     district: "Thrissur",
     region: "Kerala",
@@ -57,20 +68,35 @@ export const site = {
   payableAt: "Mala",
 };
 
+/** Contact for consultancy and administration, shown in the footer. */
+export const consultancy = {
+  name: "Pixie Webs LLP",
+  address: "Vidya Nagar, Vidya Nagar Colony, South Kalamassery, Kalamassery, Kochi, Keralam 682022",
+  landline: "0484 2274201",
+  landlineHref: "tel:+914842274201",
+};
+
 export const waLink = (text: string) =>
   `${site.whatsappHref}?text=${encodeURIComponent(text)}`;
 
 /** Main menu, in the same order as the old bossofindia.com menu. */
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/registration-portal", label: "Registration Portal" },
+  { href: "/registration-portal", label: "Tender Registration" },
+  { href: "/registration-portal/advisory-board", label: "Advisory Board" },
   { href: "/donate", label: "Payments & Donations" },
   { href: "/downloads", label: "Downloads" },
   { href: "/about", label: "About Us" },
 ];
 
 /** The "More" menu. */
-export const moreNav = [{ href: "/contact", label: "Contact Us" }];
+export const moreNav = [
+  { href: "/membership", label: "Membership & Share Investment" },
+  { href: "/projects/food", label: "Food and Foods" },
+  { href: "/fpos", label: "Farmer Producer Organisations (FPOs)" },
+  { href: "/registration-portal/bpl-family", label: "BPL Family Registration" },
+  { href: "/contact", label: "Contact Us" },
+];
 
 /** Small links in the footer's bottom bar. */
 export const legalNav = [
@@ -82,11 +108,13 @@ export const legalNav = [
 
 /** Pages that are not in the old menu; linked from the footer. */
 export const footerExtra = [
+  { href: "/membership", label: "Membership & Share Investment" },
+  { href: "/fpos", label: "Farmer Producer Organisations (FPOs)" },
   { href: "/tenders", label: "Tenders" },
   { href: "/divisions", label: "Our divisions" },
-  { href: "/projects", label: "Current projects" },
+  { href: "/projects", label: "Our projects" },
   { href: "/projects/food", label: "Food and Foods" },
-  { href: "/projects/e-generator", label: "iBOI E-Generator" },
+  { href: "/projects/e-generator", label: "E-Generator" },
   { href: "/refunds", label: "Shipping, cancellation and refunds" },
 ];
 
@@ -94,6 +122,8 @@ export type Division = {
   slug: string;
   name: string;
   badge: string;
+  /** Shown after the badge, for a division named after its head (Mala Johnson, DG, Maliakkal Foundation). */
+  org?: string;
   summary: string;
   body: string;
   points: string[];
@@ -103,11 +133,11 @@ export type Division = {
 
 export const divisions: Division[] = [
   {
-    slug: "food-agri-mall-24",
-    name: "Food & Agri Mall",
+    slug: "food-and-foods-24",
+    name: "Food and Foods",
     badge: "24",
-    summary: "Groceries and food for families, and seeds, inputs and a fair market for the farmers who grow it.",
-    body: "Food & Agri Mall 24 brings fresh produce, staples and packaged food to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
+    summary: "Food, ready to eat and drink, and Foods, ready to cook, for families at a fair price, and a fair market for the farmers who grow it.",
+    body: "Food and Foods 24 brings ready-to-eat meals and drinks, and fresh produce, staples and packaged food to cook at home, to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
     points: ["Quality-checked food, shipped from our warehouses", "Farm inputs, seedlings and the Wednesday Market", "AgriBOI FMCG supply chain", "Online ordering, 24×7 support"],
     image: photo("1488459716781-31db52582fe9"),
     alt: "A market stall stacked with fresh fruit and vegetables",
@@ -116,19 +146,20 @@ export const divisions: Division[] = [
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
     badge: "24",
-    summary: "The same fair price in every state, through Janamithra retail outlets.",
-    body: "One Nation One Price 24 means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Janamithra retail outlets carry the promise to towns across India.",
-    points: ["Janamithra retail outlets", "Registered vendors and FPOs", "One fair price across India"],
+    summary: "The same fair price in every state, online or through participating churches.",
+    body: "One Nation One Price 24 means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local church.",
+    points: ["Order online", "Or through participating local churches", "Registered vendors and FPOs", "One fair price across India"],
     image: photo("1542838132-92c53300491e"),
     alt: "Neatly arranged vegetables on the shelves of a grocery store",
   },
   {
     slug: "maliakkal-foundation",
-    name: "Maliakkal Foundation",
+    name: "Mala Johnson",
     badge: "DG",
-    summary: "Our charitable arm, serving the deserving community with drinking water, food and livelihood.",
-    body: "Led by Mala Johnson, Chairman of the Trust, the Foundation directs donations to where they are needed most. It is recognised and approved under Sections 12A and 80G of the Income Tax Act, 1961.",
-    points: ["Approved under 12A and 80G", "Drinking water and food for families", "Livelihood support for families"],
+    org: "Maliakkal Foundation",
+    summary: "Public charitable trust (under construction), serving the deserving community with drinking water, food and livelihood.",
+    body: "A public charitable trust, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation and Chairman of the Trust, it directs donations to where they are needed most.",
+    points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 for BPL families"],
     image: photo("1488521787991-ed7bbaae773c"),
     alt: "A group of smiling children posing together",
   },
@@ -137,7 +168,7 @@ export const divisions: Division[] = [
     name: "Maliakkal International Group",
     badge: "Pvt. Ltd",
     summary: "The company behind our trade and manufacturing in India and abroad.",
-    body: "Maliakkal International Group Pvt. Ltd runs manufacturing and supply, including AWG Water and the iBOI E-Generator, and works with vendors under supply agreements.",
+    body: "Maliakkal International Group Pvt. Ltd runs manufacturing and supply, including AWG Water and the E-Generator, and works with vendors under supply agreements.",
     points: ["Manufacturing and supply", "Water generators and E-Generators", "Supply agreements with vendors"],
     image: photo("1521791136064-7986c2920216"),
     alt: "Two people shaking hands across a table",
@@ -150,10 +181,10 @@ export const sectors = [
     name: "Power",
     web: "power.maliakkalgroup.com",
     kind: "Renewable energy",
-    text: "Solar power and the iBOI E-Generator, a silent battery generator that replaces diesel.",
+    text: "Solar and wind power, and the E‑Generator, a silent battery generator that replaces diesel.",
     href: "/projects/e-generator",
-    image: photo("1509391366360-2e959784a276"),
-    alt: "Rows of solar panels under a blue sky",
+    image: "/images/site/power-wind-solar.webp",
+    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
   },
   {
     name: "Water",
@@ -168,19 +199,19 @@ export const sectors = [
     name: "Food",
     web: "food.maliakkalgroup.com",
     kind: "Ready to eat and drink",
-    text: "Herbal immunity tea, herbal black coffee, pickle and dried fruit. Natural, with a 5-year shelf life.",
+    text: "Immunity herbal tea and herbal black coffee, made with more than 22 herbs and retort packed for a 5-year shelf life. Register online or through a participating church.",
     href: "/projects/food#ready-to-eat",
-    image: photo("1589778655375-3e622a9fc91c"),
-    alt: "A thali of rice, flatbread and small bowls of curries",
+    image: "/images/site/food-products.webp",
+    alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
   },
   {
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "Ready to cook",
-    text: "Vegetable and green jackfruit noodles, and dried vegetables. Natural, with a 5-year shelf life.",
+    text: "Noodles from 22 types of rice, dehydrated vegetables, pickles, fruit, rice, wheat, millets and grains. Register online or through a participating church.",
     href: "/projects/food#ready-to-cook",
-    image: photo("1586197103709-a0b1f31b76ff"),
-    alt: "Chopped onion, peppers, cabbage and herbs laid out on a wooden board",
+    image: "/images/site/foods-ready-to-cook-range.webp",
+    alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
   },
 ];
 
@@ -188,18 +219,18 @@ export const projects = [
   {
     slug: "food",
     name: "Food: ready to eat and drink",
-    short: "Herbal immunity tea, herbal black coffee, pickle and dried fruit. Fully organic, with a 5-year shelf life.",
+    short: "Immunity herbal tea and herbal black coffee, made with more than 22 herbs. Retort packed, with a 5-year shelf life.",
     href: "/projects/food#ready-to-eat",
-    image: photo("1589778655375-3e622a9fc91c"),
-    alt: "A thali of rice, flatbread and small bowls of curries",
+    image: "/images/site/food-products.webp",
+    alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
   },
   {
     slug: "foods",
     name: "Foods: ready to cook",
-    short: "Vegetable and green jackfruit noodles and dried vegetables. Natural and chemical-free.",
+    short: "Noodles from 22 types of rice, dehydrated vegetables, pickles, mixed fruits, rice, wheat, millets and grains. Chemical-free, with a 5-year shelf life.",
     href: "/projects/food#ready-to-cook",
-    image: photo("1586197103709-a0b1f31b76ff"),
-    alt: "Chopped onion, peppers, cabbage and herbs laid out on a wooden board",
+    image: "/images/site/foods-ready-to-cook-range.webp",
+    alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
   },
   {
     slug: "water",
@@ -220,7 +251,7 @@ export const projects = [
   },
   {
     slug: "e-generator",
-    name: "iBOI E-Generator",
+    name: "E-Generator",
     short: "A silent, battery-powered replacement for diesel generators, from 24 kWh to 124 kWh.",
     href: "/projects/e-generator",
     image: photo("1589276534126-adef63a95e05"),
@@ -232,7 +263,7 @@ export const projects = [
 export const productLines = [
   { name: "iBOI Fresh Water", text: "Fresh and alkaline drinking water made from the air and bottled locally.", href: "/projects/water" },
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
-  { name: "iBOI E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
+  { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken and Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
   { name: "Food and Foods", text: "Organic ready-to-eat and ready-to-cook food with a 5-year shelf life, ₹124 a pack.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
@@ -268,25 +299,27 @@ export const foodRange = {
   bplPrice: 24,
   shelfLife: "5 years",
   promises: [
-    "Fully organic",
-    "Herbs that build immunity",
-    "Natural and chemical-free",
-    "Shelf life of at least 5 years, thanks to retort packing",
+    "More than 22 herbs that build immunity",
+    "Retort packed: a shelf life of at least 5 years",
+    "Fully organic, natural and chemical-free",
     "One Nation One Price: the same price worldwide",
+    "₹24 a pack for registered BPL families",
   ],
   readyToEat: [
-    { name: "Immunity herbal tea", text: "21 immunity herbs, stevia, goat milk powder and natural tea: 24 ingredients in every cup." },
-    { name: "Herbal black coffee", text: "22 herbs, stevia and coffee powder made from jackfruit seeds." },
-    { name: "Vegetable pickle", text: "A pickle made from 24 dehydrated vegetables." },
-    { name: "Dried mixed fruits", text: "Dehydrated mixed fruits, including jackfruit." },
+    { name: "Immunity herbal tea", text: "21 immunity herbs, stevia, goat milk powder and natural tea: 24 items in total." },
+    { name: "Herbal black coffee", text: "22 herbs, stevia and jackfruit seed coffee powder: 24 items in total." },
   ],
   readyToCook: [
-    { name: "Vegetable and jackfruit noodles", text: "23 vegetables, rice and whole green jackfruit powder noodles." },
-    { name: "Dried vegetables", text: "Vegetables dehydrated naturally, without chemicals, ready to cook." },
+    { name: "Noodles", text: "Made from 22 types of rice and whole green jackfruit powder." },
+    { name: "Dehydrated vegetables", text: "24 vegetables, dehydrated naturally, with no chemicals." },
+    { name: "Pickles", text: "Made from dehydrated vegetables." },
+    { name: "Dehydrated mixed fruits", text: "Mixed fruits, including jackfruit, dehydrated naturally." },
+    { name: "Rice", text: "A blend of traditional rice varieties." },
+    { name: "Wheat, millets and grains", text: "Whole wheat, millets and assorted grains and pulses." },
   ],
 };
 
-/** The iBOI E-Generator. */
+/** The E-Generator. */
 export const eGenerator = {
   range: "24 kWh to 124 kWh",
   features: [
@@ -300,27 +333,34 @@ export const eGenerator = {
     "Portable design that works outdoors",
   ],
   facts: [
-    ["₹8 to ₹10", "running cost per unit, against ₹40 to ₹50 for diesel"],
     ["Over 90%", "round-trip efficiency"],
     ["15+ years", "lifespan, with replaceable batteries"],
     ["2 hours", "to charge from the grid"],
   ] as [string, string][],
 };
 
+/** Registrations other than tenders, each with its own form. */
 export const registrations = [
   {
     name: "Advisory Board",
     fee: "₹2,024",
     note: "Non-refundable registration fee",
     text: "Join the board that guides our projects and helps us reach the communities that need us.",
+    href: "/registration-portal/advisory-board",
+  },
+  {
+    name: "BPL family",
+    fee: "Free",
+    note: "Then ₹24 a meal or food pack, for life",
+    text: "For families below the poverty line. Register with your ration card or other proof, and we verify it.",
+    href: "/registration-portal/bpl-family",
   },
 ];
 
 /** Documents copied from the old site into public/assets. */
 export const downloads = [
-  { name: "Project Report for Janamithra Retail Outlets", format: "Word", size: "84 KB", file: "/assets/janamithra-retail-outlet-project-report.docx" },
   { name: "NCND agreement", format: "Word", size: "111 KB", file: "/assets/ncnd-agreement.docx", warn: true },
-  { name: "MOU template", format: "Word", size: "15 KB", file: "/assets/mou-template-janamithra.docx", warn: true },
+  { name: "MOU template", format: "Word", size: "15 KB", file: "/assets/mou-template.docx", warn: true },
   { name: "Dealer Authorisation Certificate template", format: "PDF", size: "234 KB", file: "/assets/authorized-dealer-certificate.pdf" },
   { name: "Duties and responsibilities of service providers", format: "PDF", size: "145 KB", file: "/assets/duties-and-responsibilities-service-provider.pdf" },
   { name: "AgriBOI FMCG project report (10 March 2023)", format: "PDF", size: "2.7 MB", file: "/assets/agriboi-fmcg-project-report-2023-03-10.pdf" },
@@ -333,12 +373,8 @@ export const bankDetailsFile = { file: "/assets/bank-details.pdf", size: "97 KB"
 
 export const homeFaqs = [
   {
-    q: "What is Maliakkal Groups?",
-    a: "Maliakkal Groups brings together Food & Agri Mall 24, One Nation One Price 24, the Maliakkal Foundation and Maliakkal International Group Pvt. Ltd. Together they run four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food, ready to eat and drink (food.maliakkalgroup.com), and Foods, ready to cook (foods.maliakkalgroup.com).",
-  },
-  {
-    q: "Are donations tax exempt?",
-    a: "Yes. The organisation is recognised and approved under Sections 12A and 80G of the Income Tax Act, 1961, so donations qualify for exemption under 80G.",
+    q: "What is Maliakkal International Group Pvt. Ltd?",
+    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food and Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food, ready to eat and drink (food.maliakkalgroup.com), and Foods, ready to cook (foods.maliakkalgroup.com).",
   },
   {
     q: "Can FPOs supply to Maliakkal Groups?",
@@ -350,7 +386,7 @@ export const homeFaqs = [
   },
   {
     q: "How can I reach you?",
-    a: "Call or WhatsApp +91 73 73 831 831, any time, or email helpworldwide24@gmail.com. The office is open Monday to Saturday, 8 AM to 8 PM.",
+    a: `Call or WhatsApp ${PHONE}, any time, or email maliakkalgroup@gmail.com. The office is open Monday to Saturday, 8 AM to 8 PM.`,
   },
 ];
 
@@ -361,7 +397,7 @@ export const productFaqs = [
   },
   {
     q: "How do BPL families register for ₹24 packs?",
-    a: "Message us on WhatsApp or call +91 73 73 831 831, and send valid documents such as your BPL ration card and an ID proof. Once we've checked them, every pack is ₹24.",
+    a: `Message us on WhatsApp or call ${PHONE}, and send valid documents such as your BPL ration card and an ID proof. Once we've checked them, every pack is ₹24.`,
   },
   {
     q: "How long does the food keep?",
@@ -376,12 +412,12 @@ export const productFaqs = [
     a: "Up to 1000 litres a day; smaller models make from 30 litres a day. The rated output is at 27°C and 80% humidity, and it is lower in cooler or drier air.",
   },
   {
-    q: "What is the iBOI E-Generator?",
+    q: "What is the E-Generator?",
     a: "A battery-powered generator that replaces a diesel generator. It runs silently with no emissions, takes over instantly in a power cut, and charges from the grid or from solar panels. It comes from 24 kWh to 124 kWh.",
   },
   {
     q: "How do I get a price?",
-    a: "Prices depend on the model and your site. Call or WhatsApp +91 73 73 831 831 or email helpworldwide24@gmail.com, and we'll send a quote.",
+    a: `Prices depend on the model and your site. Call or WhatsApp ${PHONE} or email maliakkalgroup@gmail.com, and we'll send a quote.`,
   },
 ];
 
@@ -401,7 +437,11 @@ export const moreFaqs = {
     },
     {
       q: "What can FPOs supply?",
-      a: "Our tenders are for edible products, such as rice, pulses, spices, vegetables, fruit and coconut oil, and for fuel and energy. Choose the products you supply in your registration.",
+      a: "Only food items, such as rice, wheat, millets, pulses, spices, vegetables, fruit and coconut oil. Choose 'Edible products' and the products you supply in your registration.",
+    },
+    {
+      q: "What price do you pay FPOs?",
+      a: "We buy food products at the production cost plus a 50% profit margin for the producer.",
     },
     {
       q: "We are a new FPO with no tender experience. Can we apply?",
@@ -409,7 +449,7 @@ export const moreFaqs = {
     },
     {
       q: "How are FPOs paid?",
-      a: "Purchase orders are paid by 100% inland letter of credit (LC). Each tender says whether an EMD or bank guarantee is needed, and how much.",
+      a: "Payment is secured through a Letter of Credit (LC): purchase orders are paid by 100% inland LC. Each tender says whether an EMD or bank guarantee is needed, and how much.",
     },
   ],
   payments: [
@@ -426,7 +466,7 @@ export const moreFaqs = {
   accounts: [
     {
       q: "How do I register for tenders?",
-      a: "Create an account on the Registration Portal, then complete your vendor registration: organisation or FPO details, team name, qualification and biodata, two referees, GST, and your documents. Submit it, and we contact you within 5 days by telephone, WhatsApp, email or post.",
+      a: "Create an account on the Tender Registration page, then complete your vendor registration: organisation or FPO details, team name, qualification and biodata, two referees, GST, and your documents. Submit it, and we contact you within 5 days by telephone, WhatsApp, email or post.",
     },
     {
       q: "What do your tenders ask for?",

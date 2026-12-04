@@ -9,12 +9,12 @@ import { listRegistrations, type RegistrationFilters } from "@/lib/server/admin-
 import { REPLY_DAYS, applicantTypes, formatDate, productCategories, registrationStatuses, type ApplicantType } from "@/lib/portal";
 import { FilterBar, FilterButtons, FilterSearch, FilterSelect } from "@/components/admin/Filters";
 
-export const metadata: Metadata = { title: "Registrations" };
+export const metadata: Metadata = { title: "Tender registrations" };
 
 export default function RegistrationsPage({ searchParams }: PageProps<"/admin/registrations">) {
   return (
     <>
-      <PageTitle title="Registrations" intro="Every vendor who has signed up. Open one to review it, change its status or record a contact." />
+      <PageTitle title="Tender registrations" intro="Every vendor who has signed up for tenders. Open one to review it, change its status or record a contact." />
       <Suspense fallback={<Loading />}>
         <Results searchParams={searchParams} />
       </Suspense>
