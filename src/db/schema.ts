@@ -58,6 +58,8 @@ export const registrationStatusEnum = pgEnum("registration_status", [
 export const tenderStatusEnum = pgEnum("tender_status", ["draft", "open", "closed", "awarded", "cancelled"]);
 
 export const applicationStatusEnum = pgEnum("application_status", [
+  // Filled in, waiting for the application fee to be paid online. Not yet sent to the team.
+  "payment_pending",
   "submitted",
   "under_review",
   "shortlisted",
@@ -300,6 +302,31 @@ export const applications = pgTable(
   ],
 );
 
+export const paymentStatusEnum = pgEnum("payment_status", ["created", "paid", "failed"]);
+
+/** Online payments through Razorpay. One per tender application fee. Amounts are in paise. */
+export const payments = pgTable(
+  "payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    applicationId: uuid("application_id").references(() => applications.id, { onDelete: "set null" }),
+    purpose: text("purpose").notNull(),
+    baseAmount: integer("base_amount").notNull(),
+    gstAmount: integer("gst_amount").notNull(),
+    amount: integer("amount").notNull(),
+    currency: text("currency").notNull().default("INR"),
+    status: paymentStatusEnum("status").notNull().default("created"),
+    razorpayOrderId: text("razorpay_order_id").notNull().unique(),
+    razorpayPaymentId: text("razorpay_payment_id"),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("payments_application_idx").on(t.applicationId), index("payments_user_idx").on(t.userId)],
+);
+
 export const documents = pgTable(
   "documents",
   {
@@ -376,6 +403,12 @@ export const applicationsRelations = relations(applications, ({ one, many }) => 
   tender: one(tenders, { fields: [applications.tenderId], references: [tenders.id] }),
   user: one(users, { fields: [applications.userId], references: [users.id] }),
   documents: many(documents),
+  payments: many(payments),
+}));
+
+export const paymentsRelations = relations(payments, ({ one }) => ({
+  user: one(users, { fields: [payments.userId], references: [users.id] }),
+  application: one(applications, { fields: [payments.applicationId], references: [applications.id] }),
 }));
 
 export const documentsRelations = relations(documents, ({ one }) => ({

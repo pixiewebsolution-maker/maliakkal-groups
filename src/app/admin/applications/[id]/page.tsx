@@ -8,7 +8,7 @@ import { DocumentList } from "@/components/portal/Documents";
 import { ActivityLog } from "@/components/admin/ActivityLog";
 import { ApplicationStatusForm, ContactForm } from "@/components/admin/AdminForms";
 import { getApplicationForAdmin } from "@/lib/server/admin-data";
-import { formatDateTime, formatRupees, productCategories, securityModes } from "@/lib/portal";
+import { formatDateTime, formatPaise, formatRupees, productCategories, securityModes } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Application" };
 
@@ -38,6 +38,14 @@ async function Detail({ params }: { params: PageProps<"/admin/applications/[id]"
     ["100% inland LC", app.acceptsInlandLc ? "Accepted" : "Not accepted"],
     ["Remarks", app.remarks ?? ""],
     ["Applied", formatDateTime(app.createdAt)],
+    [
+      "Application fee",
+      app.payments[0]
+        ? `${formatPaise(app.payments[0].amount)} paid ${app.payments[0].paidAt ? formatDateTime(app.payments[0].paidAt) : ""} · Razorpay ${app.payments[0].razorpayPaymentId}`
+        : app.status === "payment_pending"
+          ? "Not paid yet. The vendor hasn't finished applying."
+          : "Not paid (sent before online payment was switched on)",
+    ],
   ];
 
   return (

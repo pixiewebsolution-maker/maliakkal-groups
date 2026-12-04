@@ -6,6 +6,18 @@ export const MAX_UPLOAD_MB = 10;
 /** We promise to reply within this many days of a registration being submitted. */
 export const REPLY_DAYS = 5;
 
+/** Fee for each tender application, paid online through Razorpay. Amounts in paise. */
+export const APPLICATION_FEE = (() => {
+  const base = 2024_00;
+  const gstRate = 18;
+  const gst = Math.round((base * gstRate) / 100);
+  return { base, gstRate, gst, total: base + gst };
+})();
+
+/** ₹2,388.32 from paise. */
+export const formatPaise = (paise: number) =>
+  `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
 export const applicantTypes = {
   fpo: "Farmer Producer Organisation (FPO)",
   company: "Private or public limited company",
@@ -71,6 +83,7 @@ export const tenderStatuses: Record<string, { label: string; tone: Tone }> = {
 };
 
 export const applicationStatuses: Record<string, { label: string; tone: Tone }> = {
+  payment_pending: { label: "Awaiting payment", tone: "warn" },
   submitted: { label: "Submitted", tone: "info" },
   under_review: { label: "Under review", tone: "info" },
   shortlisted: { label: "Shortlisted", tone: "good" },

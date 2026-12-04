@@ -4,9 +4,9 @@ import { useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttr
 import { useFormStatus } from "react-dom";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import type { FormState } from "@/lib/validation";
+import { inputClass } from "@/lib/ui";
 
-export const inputClass =
-  "mt-2 w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink placeholder:text-stone/60 focus:border-leaf focus:outline-none focus-visible:outline-2 focus-visible:outline-leaf aria-[invalid=true]:border-saffron-2";
+export { inputClass };
 
 export function FieldError({ id, msg }: { id: string; msg?: string }) {
   return msg ? (
@@ -16,40 +16,61 @@ export function FieldError({ id, msg }: { id: string; msg?: string }) {
   ) : null;
 }
 
-type Common = { name: string; label: ReactNode; hint?: ReactNode; error?: string; optional?: boolean; className?: string };
+type Common = {
+  name: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: string;
+  optional?: boolean;
+  className?: string;
+  /** Classes for the input itself, for example "uppercase" for GSTIN. */
+  inputClassName?: string;
+};
 
-function Label({ label, optional, hint }: { label: ReactNode; optional?: boolean; hint?: ReactNode }) {
+/*
+ * Every field is laid out the same way: label, then the input, then any hint and error
+ * underneath. Labels are one line, so inputs side by side always line up, whether or not
+ * a field has a hint.
+ */
+function Label({ label, optional }: { label: ReactNode; optional?: boolean }) {
   return (
-    <>
-      <span className="font-semibold text-forest">
-        {label}
-        {optional ? <span className="font-normal text-stone"> (optional)</span> : null}
-      </span>
-      {hint ? <span className="mt-0.5 block text-sm text-stone">{hint}</span> : null}
-    </>
+    <span className="block font-semibold text-forest">
+      {label}
+      {optional ? <span className="font-normal text-stone"> (optional)</span> : null}
+    </span>
   );
 }
 
-const describe = (name: string, error?: string) => ({
+function Hint({ name, hint }: { name: string; hint?: ReactNode }) {
+  return hint ? (
+    <span id={`hint-${name}`} className="mt-1.5 block text-sm text-stone">
+      {hint}
+    </span>
+  ) : null;
+}
+
+const describe = (name: string, error?: string, hint?: ReactNode) => ({
   "aria-invalid": error ? true : undefined,
-  "aria-describedby": error ? `err-${name}` : undefined,
+  "aria-describedby": [hint ? `hint-${name}` : "", error ? `err-${name}` : ""].filter(Boolean).join(" ") || undefined,
 });
 
-export function TextField({ name, label, hint, error, optional, className = "", ...rest }: Common & InputHTMLAttributes<HTMLInputElement>) {
+export function TextField({ name, label, hint, error, optional, className = "", inputClassName = "", ...rest }: Common & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className={`block ${className}`}>
-      <Label label={label} optional={optional} hint={hint} />
-      <input name={name} className={inputClass} {...describe(name, error)} {...rest} />
+      <Label label={label} optional={optional} />
+      <input name={name} className={`${inputClass} ${inputClassName}`} {...describe(name, error, hint)} {...rest} />
+      <Hint name={name} hint={hint} />
       <FieldError id={`err-${name}`} msg={error} />
     </label>
   );
 }
 
-export function TextArea({ name, label, hint, error, optional, className = "", ...rest }: Common & TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ name, label, hint, error, optional, className = "", inputClassName = "", ...rest }: Common & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <label className={`block ${className}`}>
-      <Label label={label} optional={optional} hint={hint} />
-      <textarea name={name} rows={4} className={`${inputClass} resize-y`} {...describe(name, error)} {...rest} />
+      <Label label={label} optional={optional} />
+      <textarea name={name} rows={4} className={`${inputClass} resize-y ${inputClassName}`} {...describe(name, error, hint)} {...rest} />
+      <Hint name={name} hint={hint} />
       <FieldError id={`err-${name}`} msg={error} />
     </label>
   );
@@ -62,14 +83,15 @@ export function SelectField({
   error,
   optional,
   className = "",
+  inputClassName = "",
   options,
   placeholder = "Choose…",
   ...rest
 }: Common & SelectHTMLAttributes<HTMLSelectElement> & { options: [string, string][]; placeholder?: string }) {
   return (
     <label className={`block ${className}`}>
-      <Label label={label} optional={optional} hint={hint} />
-      <select name={name} className={inputClass} {...describe(name, error)} {...rest}>
+      <Label label={label} optional={optional} />
+      <select name={name} className={`${inputClass} ${inputClassName}`} {...describe(name, error, hint)} {...rest}>
         <option value="">{placeholder}</option>
         {options.map(([v, l]) => (
           <option key={v} value={v}>
@@ -77,6 +99,7 @@ export function SelectField({
           </option>
         ))}
       </select>
+      <Hint name={name} hint={hint} />
       <FieldError id={`err-${name}`} msg={error} />
     </label>
   );
@@ -102,10 +125,11 @@ export function ChoiceGroup({
 }) {
   const selected = Array.isArray(defaultValue) ? defaultValue : defaultValue ? [defaultValue] : [];
   return (
-    <fieldset className={className} {...describe(name, error)}>
+    <fieldset className={className} {...describe(name, error, hint)}>
       <legend>
-        <Label label={label} optional={optional} hint={hint} />
+        <Label label={label} optional={optional} />
       </legend>
+      <Hint name={name} hint={hint} />
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map(([v, l]) => (
           <label
@@ -133,14 +157,14 @@ export function PasswordField({ name, label, hint, error, autoComplete }: Common
   const [show, setShow] = useState(false);
   return (
     <label className="block">
-      <Label label={label} hint={hint} />
+      <Label label={label} />
       <span className="relative block">
         <input
           name={name}
           type={show ? "text" : "password"}
           autoComplete={autoComplete}
           className={`${inputClass} pr-12`}
-          {...describe(name, error)}
+          {...describe(name, error, hint)}
         />
         <button
           type="button"
@@ -151,6 +175,7 @@ export function PasswordField({ name, label, hint, error, autoComplete }: Common
           {show ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
         </button>
       </span>
+      <Hint name={name} hint={hint} />
       <FieldError id={`err-${name}`} msg={error} />
     </label>
   );

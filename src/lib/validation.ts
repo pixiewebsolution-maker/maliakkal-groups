@@ -19,7 +19,7 @@ export function formToObject(form: FormData, multi: string[] = []) {
 
 /** Field errors keyed by field name, as useActionState state. */
 export type FieldErrors = Record<string, string>;
-export type FormState = { ok?: boolean; message?: string; errors?: FieldErrors; values?: Record<string, unknown> } | undefined;
+export type FormState = { ok?: boolean; message?: string; code?: string; errors?: FieldErrors; values?: Record<string, unknown> } | undefined;
 
 export function zodErrors(err: z.ZodError): FieldErrors {
   const out: FieldErrors = {};

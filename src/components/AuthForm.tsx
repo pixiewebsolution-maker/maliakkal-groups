@@ -23,7 +23,17 @@ export function LoginForm() {
           Forgot your password?
         </Link>
       </div>
-      <FormMessage state={state} />
+      {state?.code === "bad_login" ? (
+        <p role="status" aria-live="polite" className="rounded-2xl border border-saffron/30 bg-saffron/10 px-5 py-4 text-forest">
+          You entered an incorrect email or password. Please try again or{" "}
+          <Link href="/forgot-password" className={link}>
+            reset your password
+          </Link>
+          .
+        </p>
+      ) : (
+        <FormMessage state={state} />
+      )}
       <SubmitButton pendingText="Logging in…" className="w-full py-3.5 text-lg">
         Log in
       </SubmitButton>

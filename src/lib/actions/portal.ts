@@ -4,7 +4,9 @@ import { and, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
-import { activities, applications, documents, profiles, referees, tenders } from "@/db/schema";
+import { activities, applications, documents, payments, profiles, referees, tenders } from "@/db/schema";
+import { announceApplication, markPaymentPaid } from "@/lib/server/application-fee";
+import { RazorpayError, createOrder, razorpayEnabled, razorpayKeyId, verifyPaymentSignature } from "@/lib/server/razorpay";
 import { requireUser } from "@/lib/server/auth";
 import { canApply, canEditRegistration, isTenderOpen, opensLater } from "@/lib/server/data";
 import { sendMail, siteUrl } from "@/lib/server/mail";
@@ -13,10 +15,10 @@ import { rateLimit } from "@/lib/server/rate-limit";
 import { storage } from "@/lib/server/storage";
 import { UploadError, isFile, saveUpload } from "@/lib/server/uploads";
 import {
+  APPLICATION_FEE,
   REPLY_DAYS,
   contactWays,
   documentKinds,
-  formatRupees,
   profileDocumentKinds,
   requiredDocuments,
   type DocumentKind,
@@ -282,6 +284,8 @@ export async function applyToTender(_prev: FormState, form: FormData): Promise<F
     };
   }
 
+  // With online payment switched on, the application waits for the fee before it goes to the team.
+  const needsFee = razorpayEnabled();
   const applicationNo = await nextNumber("BID");
   const [app] = await db
     .insert(applications)
@@ -289,6 +293,7 @@ export async function applyToTender(_prev: FormState, form: FormData): Promise<F
       applicationNo,
       tenderId,
       userId: user.id,
+      status: needsFee ? "payment_pending" : "submitted",
       productCategory: v.productCategory,
       productOffered: v.productOffered,
       quotedAmount: v.quotedAmount?.toFixed(2) ?? null,
@@ -321,27 +326,9 @@ export async function applyToTender(_prev: FormState, form: FormData): Promise<F
     throw err;
   }
 
-  await db.insert(activities).values({
-    userId: user.id,
-    applicationId: app.id,
-    actorId: user.id,
-    type: "status_change",
-    message: `Applied for tender ${tender.referenceNo} (application ${applicationNo}).`,
-    visibleToApplicant: true,
-  });
-  await sendMail({
-    to: user.email,
-    subject: `Application received: ${applicationNo} for ${tender.referenceNo}`,
-    text: `Hello ${user.name},\n\nWe've received your application ${applicationNo} for tender ${tender.referenceNo}, ${tender.title}.\n\nTime to finish: ${v.completionDays} days. ${v.securityMode === "bg" ? "Bank guarantee" : "EMD"}${v.securityAmount ? ` of ${formatRupees(v.securityAmount)}` : ""}.\nPayment terms: purchase order with 100% inland LC.\n\nOur team will contact you within ${REPLY_DAYS} days.\n${siteUrl()}/portal/applications/${app.id}`,
-  });
-  if (process.env.ADMIN_NOTIFY_EMAIL) {
-    await sendMail({
-      to: process.env.ADMIN_NOTIFY_EMAIL,
-      subject: `New application ${applicationNo} for ${tender.referenceNo}`,
-      text: `${user.name} applied for ${tender.referenceNo}, ${tender.title}.\n${siteUrl()}/admin/applications/${app.id}`,
-    });
-  }
   revalidatePath("/portal", "layout");
+  if (needsFee) redirect(`/portal/applications/${app.id}?pay=1`);
+  await announceApplication(app.id);
   redirect(`/portal/applications/${app.id}?new=1`);
 }
 
@@ -352,7 +339,7 @@ export async function withdrawApplication(form: FormData) {
   const [app] = await db
     .update(applications)
     .set({ status: "withdrawn" })
-    .where(and(eq(applications.id, id), eq(applications.userId, user.id), eq(applications.status, "submitted")))
+    .where(and(eq(applications.id, id), eq(applications.userId, user.id), inArray(applications.status, ["submitted", "payment_pending"])))
     .returning({ id: applications.id, applicationNo: applications.applicationNo });
   if (app) {
     await db.insert(activities).values({
@@ -365,4 +352,75 @@ export async function withdrawApplication(form: FormData) {
     });
   }
   revalidatePath("/portal", "layout");
+}
+
+export type PaymentStart =
+  | { ok: true; keyId: string; orderId: string; amount: number; description: string; name: string; email: string; phone: string }
+  | { ok: false; message: string };
+
+/** Opens a Razorpay order for an application's fee (or reuses the open one). */
+export async function startApplicationPayment(applicationId: string): Promise<PaymentStart> {
+  const user = await requireUser("/portal/applications");
+  if (!razorpayEnabled()) return { ok: false, message: "Online payment is not available yet." };
+  if (!/^[0-9a-f-]{36}$/i.test(applicationId)) return { ok: false, message: "This application could not be found." };
+
+  const limit = await rateLimit(`pay:${user.id}`, 20, 60 * 60);
+  if (!limit.ok) return { ok: false, message: `Too many attempts. Try again in ${limit.retryInMinutes} minutes.` };
+
+  const [row] = await db
+    .select({ app: applications, tender: tenders })
+    .from(applications)
+    .innerJoin(tenders, eq(tenders.id, applications.tenderId))
+    .where(and(eq(applications.id, applicationId), eq(applications.userId, user.id)));
+  if (!row) return { ok: false, message: "This application could not be found." };
+  if (row.app.status !== "payment_pending") return { ok: false, message: "This application fee has already been paid." };
+  if (!isTenderOpen(row.tender)) return { ok: false, message: "This tender has closed, so the fee can no longer be paid." };
+
+  const fee = APPLICATION_FEE;
+  const base = { keyId: razorpayKeyId(), amount: fee.total, description: `Application fee: ${row.tender.referenceNo}`, name: user.name, email: user.email, phone: user.phone ?? "" };
+
+  // Reuse an unpaid order for the same amount, so a second click doesn't create another.
+  const open = await db.query.payments.findFirst({
+    where: and(eq(payments.applicationId, applicationId), eq(payments.status, "created"), eq(payments.amount, fee.total)),
+  });
+  if (open) return { ok: true, orderId: open.razorpayOrderId, ...base };
+
+  try {
+    const order = await createOrder({
+      amount: fee.total,
+      receipt: row.app.applicationNo,
+      notes: { application: row.app.applicationNo, tender: row.tender.referenceNo, user: user.email },
+    });
+    await db.insert(payments).values({
+      userId: user.id,
+      applicationId,
+      purpose: "tender_application",
+      baseAmount: fee.base,
+      gstAmount: fee.gst,
+      amount: fee.total,
+      razorpayOrderId: order.id,
+    });
+    return { ok: true, orderId: order.id, ...base };
+  } catch (err) {
+    if (err instanceof RazorpayError) return { ok: false, message: "The payment could not be started. Please try again in a few minutes." };
+    throw err;
+  }
+}
+
+/** Called by the checkout after a successful payment. The signature proves it came from Razorpay. */
+export async function confirmApplicationPayment(input: { orderId: string; paymentId: string; signature: string }) {
+  const user = await requireUser("/portal/applications");
+  const { orderId, paymentId, signature } = input ?? {};
+  if (![orderId, paymentId, signature].every((x) => typeof x === "string" && x.length > 0 && x.length < 200)) {
+    return { ok: false as const, message: "The payment details were incomplete." };
+  }
+  const payment = await db.query.payments.findFirst({ where: and(eq(payments.razorpayOrderId, orderId), eq(payments.userId, user.id)) });
+  if (!payment) return { ok: false as const, message: "This payment could not be found." };
+  if (!verifyPaymentSignature(orderId, paymentId, signature)) {
+    console.error("[razorpay] signature mismatch for order", orderId);
+    return { ok: false as const, message: "We couldn't confirm this payment. If money was taken, call us and we'll sort it out." };
+  }
+  await markPaymentPaid(orderId, paymentId);
+  revalidatePath("/portal", "layout");
+  return { ok: true as const, applicationId: payment.applicationId };
 }

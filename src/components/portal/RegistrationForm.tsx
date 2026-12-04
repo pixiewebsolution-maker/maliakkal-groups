@@ -76,8 +76,8 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
         {type === "fpo" ? (
           <TextField name="fpoMemberCount" label="Farmer members" type="number" min={1} inputMode="numeric" defaultValue={s("fpoMemberCount")} error={e.fpoMemberCount} />
         ) : null}
-        <TextField name="gstNumber" label="GSTIN" hint="15 characters. Upload the GST certificate below." optional defaultValue={s("gstNumber")} error={e.gstNumber} className="uppercase" maxLength={15} />
-        <TextField name="panNumber" label="PAN" optional defaultValue={s("panNumber")} error={e.panNumber} className="uppercase" maxLength={10} />
+        <TextField name="gstNumber" label="GSTIN" hint="15 characters. Upload the GST certificate below." optional defaultValue={s("gstNumber")} error={e.gstNumber} inputClassName="uppercase" maxLength={15} />
+        <TextField name="panNumber" label="PAN" optional defaultValue={s("panNumber")} error={e.panNumber} inputClassName="uppercase" maxLength={10} />
       </Section>
 
       <Section id="contact" title="Contact" intro={`Once you submit, we reply within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`}>
@@ -191,7 +191,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
       <Section id="bank" title="Bank account" intro="Used to return your EMD. Optional now; we ask for it before any purchase order.">
         <TextField name="bankAccountName" label="Account holder name" optional defaultValue={s("bankAccountName")} error={e.bankAccountName} />
         <TextField name="bankName" label="Bank and branch" optional defaultValue={s("bankName")} error={e.bankName} />
-        <TextField name="bankIfsc" label="IFSC" optional maxLength={11} defaultValue={s("bankIfsc")} error={e.bankIfsc} className="uppercase" />
+        <TextField name="bankIfsc" label="IFSC" optional maxLength={11} defaultValue={s("bankIfsc")} error={e.bankIfsc} inputClassName="uppercase" />
       </Section>
 
       {[1, 2].map((n) => (

@@ -7,7 +7,7 @@ import { FileText } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { getMyTenderState, getPublicTender, canApply } from "@/lib/server/data";
-import { formatBytes, formatDate, formatDateTime, formatRupees, productCategories } from "@/lib/portal";
+import { APPLICATION_FEE, formatBytes, formatDate, formatDateTime, formatPaise, formatRupees, productCategories } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Tender" };
 
@@ -105,11 +105,14 @@ async function Detail({ params }: { params: PageProps<"/tenders/[ref]">["params"
 async function ApplyBox({ tenderId, refNo, open, opensOn }: { tenderId: string; refNo: string; open: boolean; opensOn: string | null }) {
   const s = await getMyTenderState(tenderId);
   if (s.signedIn && s.application) {
+    const unpaid = s.application.status === "payment_pending";
     return (
       <>
-        <p className="text-lg font-semibold">You&apos;ve applied: {s.application.applicationNo}</p>
+        <p className="text-lg font-semibold">
+          {unpaid ? `Your application ${s.application.applicationNo} is saved. Pay the fee to send it.` : `You've applied: ${s.application.applicationNo}`}
+        </p>
         <ButtonLink href={`/portal/applications/${s.application.id}`} variant="light" className="mt-4">
-          View your application
+          {unpaid ? "Pay the fee" : "View your application"}
         </ButtonLink>
       </>
     );
@@ -144,6 +147,7 @@ async function ApplyBox({ tenderId, refNo, open, opensOn }: { tenderId: string; 
   return (
     <>
       <p className="text-lg font-semibold">You can apply for this tender.</p>
+      <p className="mt-1 text-paper/80">Application fee: {formatPaise(APPLICATION_FEE.base)} + {APPLICATION_FEE.gstRate}% GST ({formatPaise(APPLICATION_FEE.total)}), paid online.</p>
       <ButtonLink href={`/tenders/${refNo}/apply`} variant="light" className="mt-4">
         Apply now
       </ButtonLink>

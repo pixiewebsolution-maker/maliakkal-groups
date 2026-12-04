@@ -172,6 +172,32 @@ Keep `MAIL_FROM` as helpworldwide24@gmail.com, the one email address the site us
 
 ---
 
+## Razorpay (tender application fee)
+
+Each tender application costs ₹2,024 + 18% GST (₹2,388.32), paid online. Until the keys are set,
+vendors can apply without paying, and the apply form says online payment is coming soon.
+
+1. In the Razorpay Dashboard, go to **Account & Settings → API keys** and generate a key.
+   Start with **Test mode** keys (`rzp_test_…`) to try it, then switch to **Live mode** keys.
+2. Go to **Webhooks → Add new webhook**:
+   - URL: `https://www.maliakkalgroup.com/api/razorpay/webhook`
+   - A secret you make up (`openssl rand -hex 24` makes one)
+   - Events: `payment.captured` and `order.paid`
+3. On the server, put the three values in `.env`:
+   ```bash
+   RAZORPAY_KEY_ID=rzp_test_...
+   RAZORPAY_KEY_SECRET=...
+   RAZORPAY_WEBHOOK_SECRET=the secret from step 2
+   ```
+4. Restart the site: `docker compose up -d --force-recreate app`.
+
+How it works: the vendor fills in the application and presses **Continue to payment**. The application is
+saved as **Awaiting payment** and the Razorpay window opens. When the payment succeeds, the site checks
+Razorpay's signature, marks the application **Submitted**, and emails the vendor and the admin. The webhook
+does the same if the vendor closes the browser straight after paying. Payments show on each application in Admin.
+
+---
+
 ## Checklist before announcing the portal
 
 - [ ] `https://www.maliakkalgroup.com/api/health` shows `{"ok":true}`

@@ -99,7 +99,7 @@ export async function getMyApplication(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const app = await db.query.applications.findFirst({
     where: and(eq(applications.id, id), eq(applications.userId, user.id)),
-    with: { tender: true, documents: true },
+    with: { tender: true, documents: true, payments: { where: (p, { eq }) => eq(p.status, "paid") } },
   });
   return app ?? null;
 }

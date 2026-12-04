@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Loading, PageTitle } from "@/components/portal/Shell";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { Table, td } from "@/components/admin/Table";
-import { inputClass } from "@/components/forms";
+import { FilterBar, FilterButtons, FilterSearch, FilterSelect } from "@/components/admin/Filters";
 import { listApplications } from "@/lib/server/admin-data";
 import { applicationStatuses, formatDate, formatRupees } from "@/lib/portal";
 
@@ -29,28 +29,14 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/appli
   const rows = await listApplications(f);
   return (
     <>
-      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] [&>*]:min-w-0">
+      <FilterBar>
         {f.tenderId ? <input type="hidden" name="tender" value={f.tenderId} /> : null}
-        <label>
-          <span className="sr-only">Search</span>
-          <input name="q" defaultValue={f.q} placeholder="Application number, applicant or tender reference" className={`${inputClass} mt-0`} />
-        </label>
-        <label>
-          <span className="sr-only">Status</span>
-          <select name="status" defaultValue={f.status ?? ""} className={`${inputClass} mt-0`}>
-            <option value="">Any status</option>
-            {Object.entries(applicationStatuses).map(([k, s]) => (
-              <option key={k} value={k}>{s.label}</option>
-            ))}
-          </select>
-        </label>
-        <div className="flex gap-2">
-          <button type="submit" className="rounded-full bg-forest px-5 py-3 font-semibold text-paper hover:bg-leaf">Filter</button>
-          <Link href="/admin/applications" className="rounded-full px-4 py-3 font-semibold text-forest hover:bg-forest/8">Clear</Link>
-        </div>
-      </form>
+        <FilterSearch placeholder="Application number, applicant or tender reference" defaultValue={f.q} />
+        <FilterSelect name="status" label="Status" any="Any status" options={Object.entries(applicationStatuses).map(([k, v]) => [k, v.label])} defaultValue={f.status} />
+        <FilterButtons clearHref="/admin/applications" className="xl:col-span-3" />
+      </FilterBar>
       {rows.length ? (
-        <Table caption="Applications" head={["Applicant", "Tender", "Quote", "Time to finish", "Applied", "Status"]} minWidth="56rem">
+        <Table caption="Applications" head={["Applicant", "Tender", "Quote", "Time to finish", "Applied", "Status"]} minWidth="46rem">
           {rows.map((a) => (
             <tr key={a.id}>
               <td className={td}>

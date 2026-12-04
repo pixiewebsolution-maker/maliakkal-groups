@@ -7,6 +7,7 @@ import { Loading } from "@/components/portal/Shell";
 import { requireUser } from "@/lib/server/auth";
 import { canApply, getMyTenderState, getPublicTender } from "@/lib/server/data";
 import { formatDateTime } from "@/lib/portal";
+import { razorpayEnabled } from "@/lib/server/razorpay";
 
 export const metadata: Metadata = { title: "Apply for tender", robots: { index: false } };
 
@@ -41,7 +42,7 @@ async function Apply({ params }: { params: PageProps<"/tenders/[ref]/apply">["pa
         {t.referenceNo}. Applications close {formatDateTime(t.closingDate)}. You can apply once per tender.
       </p>
       <div className="mt-8 max-w-4xl">
-        <ApplyForm tenderId={t.id} category={t.category} emdAmount={t.emdAmount} bgPercent={t.bgPercent} completionDays={t.completionDays} />
+        <ApplyForm tenderId={t.id} category={t.category} emdAmount={t.emdAmount} bgPercent={t.bgPercent} completionDays={t.completionDays} feeOnline={razorpayEnabled()} />
       </div>
     </>
   );

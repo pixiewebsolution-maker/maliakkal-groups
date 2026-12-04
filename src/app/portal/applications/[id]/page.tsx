@@ -6,9 +6,12 @@ import { CheckCircle2 } from "lucide-react";
 import { Card, Loading, PageTitle } from "@/components/portal/Shell";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { DocumentList } from "@/components/portal/Documents";
-import { getMyApplication } from "@/lib/server/data";
+import { FeeBreakdown, PayFee } from "@/components/portal/PayFee";
+import { getMyApplication, isTenderOpen } from "@/lib/server/data";
+import { razorpayEnabled } from "@/lib/server/razorpay";
+import { site } from "@/lib/site";
 import { withdrawApplication } from "@/lib/actions/portal";
-import { REPLY_DAYS, formatDate, formatDateTime, formatRupees, productCategories, securityModes } from "@/lib/portal";
+import { REPLY_DAYS, formatDate, formatDateTime, formatPaise, formatRupees, productCategories, securityModes } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Application" };
 
@@ -25,6 +28,8 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/portal/applicat
   const app = await getMyApplication(id);
   if (!app) notFound();
   const t = app.tender;
+  const paid = app.payments[0];
+  const awaitingFee = app.status === "payment_pending";
   const rows: [string, string][] = [
     ["Product type", productCategories[app.productCategory]],
     ["Product offered", app.productOffered],
@@ -34,6 +39,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/portal/applicat
     ["Reference", [app.securityReference, app.securityBank].filter(Boolean).join(", ") || "Not given"],
     ["Payment terms", "Purchase order with 100% inland LC: accepted"],
     ["Remarks", app.remarks ?? ""],
+    ["Application fee", paid ? `${formatPaise(paid.amount)} paid${paid.paidAt ? ` on ${formatDate(paid.paidAt)}` : ""} (payment ${paid.razorpayPaymentId})` : ""],
   ];
 
   return (
@@ -50,6 +56,28 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/portal/applicat
             We&apos;ll contact you within {REPLY_DAYS} days. We&apos;ve emailed you a copy.
           </p>
         </div>
+      ) : null}
+
+      {awaitingFee ? (
+        <Card className="mb-6 ring-2 ring-saffron/40">
+          <h2 className="display text-3xl text-forest">{sp.pay ? "Saved. One step left" : "Pay the application fee"}</h2>
+          <p className="mt-2 max-w-[60ch] text-stone">
+            Your application is saved but not yet sent. Pay the application fee online and it goes straight to our team.
+          </p>
+          <div className="mt-5">
+            <FeeBreakdown />
+          </div>
+          <div className="mt-6">
+            {!isTenderOpen(t) ? (
+              <p className="text-forest">This tender has closed, so the fee can no longer be paid. Call {site.phone} if you need help.</p>
+            ) : razorpayEnabled() ? (
+              <PayFee applicationId={app.id} />
+            ) : (
+              <p className="text-forest">Online payment is not available right now. Call or WhatsApp {site.phone} and we&apos;ll help you pay.</p>
+            )}
+          </div>
+          <p className="mt-4 text-sm text-stone">Secure payment by Razorpay: UPI, cards, net banking or wallets.</p>
+        </Card>
       ) : null}
 
       {app.reviewNote ? (
@@ -83,11 +111,11 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/portal/applicat
         </div>
       </Card>
 
-      {app.status === "submitted" ? (
+      {app.status === "submitted" || awaitingFee ? (
         <form action={withdrawApplication} className="mt-6">
           <input type="hidden" name="id" value={app.id} />
           <button type="submit" className="rounded-full border-2 border-red-700 px-5 py-2.5 font-semibold text-red-800 hover:bg-red-700 hover:text-white">
-            Withdraw this application
+            {awaitingFee ? "Cancel this application" : "Withdraw this application"}
           </button>
         </form>
       ) : null}

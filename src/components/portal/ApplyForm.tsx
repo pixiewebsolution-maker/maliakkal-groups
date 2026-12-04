@@ -4,7 +4,7 @@ import { useActionState, useState, startTransition, type FormEvent } from "react
 import { LoaderCircle } from "lucide-react";
 import { applyToTender } from "@/lib/actions/portal";
 import { ChoiceGroup, FieldError, FormMessage, SelectField, TextArea, TextField, inputClass } from "@/components/forms";
-import { MAX_UPLOAD_MB, productCategories, securityModes } from "@/lib/portal";
+import { APPLICATION_FEE, MAX_UPLOAD_MB, formatPaise, productCategories, securityModes } from "@/lib/portal";
 
 type Props = {
   tenderId: string;
@@ -12,11 +12,13 @@ type Props = {
   emdAmount: string | null;
   bgPercent: string | null;
   completionDays: number | null;
+  /** Online payment of the application fee is switched on. */
+  feeOnline: boolean;
 };
 
 const fileClass = `${inputClass} file:mr-4 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-paper`;
 
-export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completionDays }: Props) {
+export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completionDays, feeOnline }: Props) {
   const [state, action, pending] = useActionState(applyToTender, undefined);
   const v = (state?.values ?? {}) as Record<string, string | undefined>;
   const e = state?.errors ?? {};
@@ -31,6 +33,16 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-6">
       <input type="hidden" name="tenderId" value={tenderId} />
+      <div className="rounded-[1.5rem] bg-water p-5 text-forest md:px-8">
+        <p className="font-semibold">
+          Application fee: {formatPaise(APPLICATION_FEE.base)} + {APPLICATION_FEE.gstRate}% GST = {formatPaise(APPLICATION_FEE.total)}
+        </p>
+        <p className="mt-1 text-sm">
+          {feeOnline
+            ? "After you send this form, you pay the fee online by UPI, card or net banking. Your application goes to our team once it's paid."
+            : "Online payment of the fee is coming soon. For now you can send your application without paying."}
+        </p>
+      </div>
       <FormMessage state={state} />
 
       <section className="grid gap-5 rounded-[1.5rem] border border-line bg-paper-2 p-6 md:grid-cols-2 md:p-8">
@@ -129,7 +141,7 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
         className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-lg font-semibold text-paper hover:bg-leaf disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : null}
-        {pending ? "Sending your application…" : "Send application"}
+        {pending ? (feeOnline ? "Saving your application…" : "Sending your application…") : feeOnline ? "Continue to payment" : "Send application"}
       </button>
       <FormMessage state={state} />
     </form>

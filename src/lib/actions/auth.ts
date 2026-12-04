@@ -65,7 +65,8 @@ export async function logIn(_prev: FormState, form: FormData): Promise<FormState
 
   const user = await findByEmail(email);
   const ok = await verifyPassword(password, user?.passwordHash ?? (await dummyHash()));
-  if (!user || !ok) return { message: "The email or password is not right.", values: { email } };
+  // The same message whether or not the account exists, so nobody can find out who is registered.
+  if (!user || !ok) return { message: "You entered an incorrect email or password.", code: "bad_login", values: { email } };
   if (user.disabled) return { message: `This account is disabled. Call ${site.phone} for help.`, values: { email } };
 
   await clearRateLimit(`login:${email}`);

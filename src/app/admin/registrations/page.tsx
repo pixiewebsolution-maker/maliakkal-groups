@@ -7,7 +7,7 @@ import { StatusBadge } from "@/components/portal/StatusBadge";
 import { Table, td } from "@/components/admin/Table";
 import { listRegistrations, type RegistrationFilters } from "@/lib/server/admin-data";
 import { REPLY_DAYS, applicantTypes, formatDate, productCategories, registrationStatuses, type ApplicantType } from "@/lib/portal";
-import { inputClass } from "@/components/forms";
+import { FilterBar, FilterButtons, FilterSearch, FilterSelect } from "@/components/admin/Filters";
 
 export const metadata: Metadata = { title: "Registrations" };
 
@@ -32,43 +32,13 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/regis
 
   return (
     <>
-      <form method="get" className="mb-6 grid gap-3 rounded-[1.5rem] border border-line bg-paper-2 p-5 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_auto] [&>*]:min-w-0">
-        <label>
-          <span className="sr-only">Search</span>
-          <input name="q" defaultValue={f.q} placeholder="Name, organisation, phone, GSTIN, number, district" className={`${inputClass} mt-0`} />
-        </label>
-        <label>
-          <span className="sr-only">Status</span>
-          <select name="status" defaultValue={f.status ?? ""} className={`${inputClass} mt-0`}>
-            <option value="">Any status</option>
-            {Object.entries(registrationStatuses).map(([k, s]) => (
-              <option key={k} value={k}>{s.label}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="sr-only">Type</span>
-          <select name="type" defaultValue={f.type ?? ""} className={`${inputClass} mt-0`}>
-            <option value="">Any type</option>
-            {Object.entries(applicantTypes).map(([k, l]) => (
-              <option key={k} value={k}>{l}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="sr-only">Products</span>
-          <select name="category" defaultValue={f.category ?? ""} className={`${inputClass} mt-0`}>
-            <option value="">Any products</option>
-            {Object.entries(productCategories).map(([k, l]) => (
-              <option key={k} value={k}>{l}</option>
-            ))}
-          </select>
-        </label>
-        <div className="flex gap-2">
-          <button type="submit" className="rounded-full bg-forest px-5 py-3 font-semibold text-paper hover:bg-leaf">Filter</button>
-          <Link href="/admin/registrations" className="rounded-full px-4 py-3 font-semibold text-forest hover:bg-forest/8">Clear</Link>
-        </div>
-      </form>
+      <FilterBar>
+        <FilterSearch placeholder="Name, organisation, phone, GSTIN, registration number or district" defaultValue={f.q} />
+        <FilterSelect name="status" label="Status" any="Any status" options={Object.entries(registrationStatuses).map(([k, v]) => [k, v.label])} defaultValue={f.status} />
+        <FilterSelect name="type" label="Type of applicant" any="Any type" options={Object.entries(applicantTypes)} defaultValue={f.type} />
+        <FilterSelect name="category" label="Products" any="Any products" options={Object.entries(productCategories)} defaultValue={f.category} />
+        <FilterButtons clearHref="/admin/registrations" />
+      </FilterBar>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-stone">
@@ -81,7 +51,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/regis
       </div>
 
       {rows.length ? (
-        <Table caption="Registrations" head={["Applicant", "Type", "Products", "Location", "Submitted", "Status"]} minWidth="56rem">
+        <Table caption="Registrations" head={["Applicant", "Type", "Products", "Location", "Submitted", "Status"]} minWidth="46rem">
           {rows.map((r) => {
             const late = r.replyOverdue;
             return (

@@ -173,7 +173,12 @@ export async function getApplicationForAdmin(id: string) {
   if (!uuidOk(id)) return null;
   const app = await db.query.applications.findFirst({
     where: eq(applications.id, id),
-    with: { tender: true, user: { columns: { id: true, name: true, email: true, phone: true } }, documents: true },
+    with: {
+      tender: true,
+      user: { columns: { id: true, name: true, email: true, phone: true } },
+      documents: true,
+      payments: { where: (p, { eq }) => eq(p.status, "paid") },
+    },
   });
   if (!app) return null;
   const [profile, log] = await Promise.all([

@@ -41,7 +41,7 @@ export function RegistrationStatusForm({ userId, status }: { userId: string; sta
 export function ApplicationStatusForm({ id, status }: { id: string; status: string }) {
   const [state, action] = useActionState(setApplicationStatus, undefined);
   const options = Object.entries(applicationStatuses)
-    .filter(([k]) => k !== "withdrawn")
+    .filter(([k]) => k !== "withdrawn" && k !== "payment_pending")
     .map(([k, v]) => [k, v.label] as [string, string]);
   return (
     <form action={action} className="space-y-4">
