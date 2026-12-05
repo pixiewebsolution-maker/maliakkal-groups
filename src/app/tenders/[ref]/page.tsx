@@ -7,7 +7,7 @@ import { FileText } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { getMyTenderState, getPublicTender, canApply } from "@/lib/server/data";
-import { APPLICATION_FEE, formatBytes, formatDate, formatDateTime, formatPaise, formatRupees, productCategories } from "@/lib/portal";
+import { APPLICATION_FEE, formatBytes, formatDate, formatDateTime, formatPaise, formatRupees, productCategories, trackFor, type ProductCategory } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Tender" };
 
@@ -94,7 +94,7 @@ async function Detail({ params }: { params: PageProps<"/tenders/[ref]">["params"
         </div>
         <div className="rounded-[1.5rem] bg-forest p-6 text-paper">
           <Suspense fallback={<p>Checking your account…</p>}>
-            <ApplyBox tenderId={t.id} refNo={t.referenceNo} open={open} opensOn={notYet ? formatDateTime(t.openingDate) : null} />
+            <ApplyBox tenderId={t.id} refNo={t.referenceNo} category={t.category} open={open} opensOn={notYet ? formatDateTime(t.openingDate) : null} />
           </Suspense>
         </div>
       </aside>
@@ -102,7 +102,7 @@ async function Detail({ params }: { params: PageProps<"/tenders/[ref]">["params"
   );
 }
 
-async function ApplyBox({ tenderId, refNo, open, opensOn }: { tenderId: string; refNo: string; open: boolean; opensOn: string | null }) {
+async function ApplyBox({ tenderId, refNo, category, open, opensOn }: { tenderId: string; refNo: string; category: ProductCategory; open: boolean; opensOn: string | null }) {
   const s = await getMyTenderState(tenderId);
   if (s.signedIn && s.application) {
     const unpaid = s.application.status === "payment_pending";
@@ -148,6 +148,13 @@ async function ApplyBox({ tenderId, refNo, open, opensOn }: { tenderId: string; 
     <>
       <p className="text-lg font-semibold">You can apply for this tender.</p>
       <p className="mt-1 text-paper/80">Application fee: {formatPaise(APPLICATION_FEE.base)} + {APPLICATION_FEE.gstRate}% GST ({formatPaise(APPLICATION_FEE.total)}), paid online.</p>
+      <p className="mt-2 text-paper/80">
+        Read the{" "}
+        <Link href={`${trackFor(category).href}#terms`} className="font-semibold text-paper underline decoration-lime underline-offset-4">
+          terms for {trackFor(category).short}
+        </Link>{" "}
+        before you apply.
+      </p>
       <ButtonLink href={`/tenders/${refNo}/apply`} variant="light" className="mt-4">
         Apply now
       </ButtonLink>

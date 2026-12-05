@@ -157,7 +157,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
           name="productCategories"
           type="checkbox"
           label="Products"
-          hint="Our tenders are for edible products, and for fuel and energy."
+          hint="FPO tenders are for food items. Other tenders are for electricity and water."
           options={Object.entries(productCategories)}
           defaultValue={a("productCategories")}
           error={e.productCategories}

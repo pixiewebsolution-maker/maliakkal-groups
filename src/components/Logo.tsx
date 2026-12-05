@@ -2,15 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * The Maliakkal brand card is the logo. Its master is assets/images/brand-card.png
- * (the original logo, assets/brand/original-logo.png, with the white around it cut away);
+ * The Maliakkal brand card is the logo. Its master is assets/images/brand-logo.png
+ * (the logo, assets/brand/logo.jpg, with the white around it cut away);
  * scripts/optimize-images.mjs builds the sizes the site serves.
  */
 export const brandCard = {
-  src: "/images/brand-card.png",
-  width: 1357,
-  height: 889,
-  alt: "Maliakkal Groups brand card: Food Mall 24, One Nation One Price 24, Agri Mall 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd, with the phone number +91 73 73 831 831, maliakkalgroup.com and helpworldwide24@gmail.com",
+  src: "/images/brand-logo.png",
+  width: 1295,
+  height: 790,
+  alt: "Maliakkal Groups brand card: One Nation One Price 24, Agri Mall 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd around an orange cross, with the phone number +91 73 73 831 831, maliakkalgroup.com and helpworldwide24@gmail.com",
 };
 
 /** The brand card at any size. Set the size with className, for example "w-full h-auto". */

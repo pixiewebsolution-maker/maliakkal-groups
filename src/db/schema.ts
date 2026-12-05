@@ -42,7 +42,7 @@ export const applicantTypeEnum = pgEnum("applicant_type", [
 export const experienceEnum = pgEnum("tender_experience", ["fresher", "experienced"]);
 
 /** "Any eatable product or current fuel energy". */
-export const productCategoryEnum = pgEnum("product_category", ["edible", "fuel_energy"]);
+export const productCategoryEnum = pgEnum("product_category", ["edible", "fuel_energy", "water"]);
 
 export const contactChannelEnum = pgEnum("contact_channel", ["phone", "whatsapp", "email", "post"]);
 

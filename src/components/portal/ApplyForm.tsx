@@ -4,7 +4,7 @@ import { useActionState, useState, startTransition, type FormEvent } from "react
 import { LoaderCircle } from "lucide-react";
 import { applyToTender } from "@/lib/actions/portal";
 import { ChoiceGroup, FieldError, FormMessage, SelectField, TextArea, TextField, inputClass } from "@/components/forms";
-import { APPLICATION_FEE, MAX_UPLOAD_MB, formatPaise, productCategories, securityModes } from "@/lib/portal";
+import { APPLICATION_FEE, MAX_UPLOAD_MB, formatPaise, productCategories, securityModes, trackFor, type ProductCategory } from "@/lib/portal";
 
 type Props = {
   tenderId: string;
@@ -22,6 +22,7 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
   const [state, action, pending] = useActionState(applyToTender, undefined);
   const v = (state?.values ?? {}) as Record<string, string | undefined>;
   const e = state?.errors ?? {};
+  const terms = trackFor(category as ProductCategory);
   const [mode, setMode] = useState(v.securityMode ?? (emdAmount ? "emd" : ""));
 
   function onSubmit(ev: FormEvent<HTMLFormElement>) {
@@ -125,11 +126,26 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
           <input type="file" name="supporting" multiple accept="application/pdf,image/jpeg,image/png,image/webp" className={fileClass} />
         </label>
         <TextArea name="remarks" label="Anything else we should know" optional rows={3} defaultValue={v.remarks} error={e.remarks} />
+        {"benefits" in terms ? (
+          <div className="rounded-[1.25rem] bg-water p-5 text-forest">
+            <h3 className="font-semibold">FPO tender: benefits and conditions</h3>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5">
+              {terms.benefits.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <label className="flex items-start gap-3">
           <input type="checkbox" name="declaration" className="mt-1 h-5 w-5 shrink-0 accent-forest" aria-invalid={e.declaration ? true : undefined} />
           <span className="text-forest">
             I confirm this offer is true, and I will supply as described within the time I have given if the tender is
-            awarded to me.
+            awarded to me. I have read and agree to the{" "}
+            {"benefits" in terms ? "benefits and conditions above, and the " : null}
+            <a href={`${terms.href}#terms`} target="_blank" rel="noopener" className="font-semibold underline decoration-leaf underline-offset-4">
+              terms and conditions for {terms.short}
+            </a>
+            .
           </span>
         </label>
         <FieldError id="err-declaration" msg={e.declaration} />

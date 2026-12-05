@@ -114,6 +114,8 @@ export const footerExtra = [
   { href: "/divisions", label: "Our divisions" },
   { href: "/projects", label: "Our projects" },
   { href: "/projects/food", label: "Food and Foods" },
+  { href: "/projects/power", label: "Power" },
+  { href: "/projects/water", label: "Water" },
   { href: "/projects/e-generator", label: "E-Generator" },
   { href: "/refunds", label: "Shipping, cancellation and refunds" },
 ];
@@ -175,31 +177,13 @@ export const divisions: Division[] = [
   },
 ];
 
-/** The four ventures the group works in. */
+/** The four main projects: Food, Foods, Power and Water. */
 export const sectors = [
-  {
-    name: "Power",
-    web: "power.maliakkalgroup.com",
-    kind: "Renewable energy",
-    text: "Solar and wind power, and the E‑Generator, a silent battery generator that replaces diesel.",
-    href: "/projects/e-generator",
-    image: "/images/site/power-wind-solar.webp",
-    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
-  },
-  {
-    name: "Water",
-    web: "water.maliakkalgroup.com",
-    kind: "AWG Water",
-    text: "Safe drinking water from the atmosphere, 1000 litres a day, with no well or pipeline.",
-    href: "/projects/water",
-    image: photo("1522841147685-ec3230fd52f9"),
-    alt: "Drops of condensed water on a glass pane",
-  },
   {
     name: "Food",
     web: "food.maliakkalgroup.com",
     kind: "Ready to eat and drink",
-    text: "Immunity herbal tea and herbal black coffee, made with more than 22 herbs and retort packed for a 5-year shelf life. Register online or through a participating church.",
+    text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee, noodles, pickle and dried fruits. Retort packed to keep for years.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
     alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
@@ -208,10 +192,29 @@ export const sectors = [
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "Ready to cook",
-    text: "Noodles from 22 types of rice, dehydrated vegetables, pickles, fruit, rice, wheat, millets and grains. Register online or through a participating church.",
+    text: "Dehydrated millets, rice, wheat, vegetables and fruits, made by FPOs and retort packed. Register online or through a participating church.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
     alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
+  },
+  {
+    name: "Power",
+    web: "power.maliakkalgroup.com",
+    kind: "Clean energy",
+    text: "Clean power from wind and sun. Invest through shares, donate, or see the project projections.",
+    href: "/projects/power",
+    image: "/images/site/power-wind-solar.webp",
+    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
+  },
+  {
+    name: "Water",
+    web: "water.maliakkalgroup.com",
+    kind: "Fresh and alkaline water from air",
+    text: "Safe drinking water made from the air, up to 1000 litres a day, with no well or pipeline.",
+    href: "/projects/water",
+    image: "/images/site/water-generator.jpg",
+    fit: "contain",
+    alt: "Three AWG Water machines: 1000, 500 and 100 litres a day",
   },
 ];
 
@@ -219,7 +222,7 @@ export const projects = [
   {
     slug: "food",
     name: "Food: ready to eat and drink",
-    short: "Immunity herbal tea and herbal black coffee, made with more than 22 herbs. Retort packed, with a 5-year shelf life.",
+    short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee, noodles, pickle and dried fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
     alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
@@ -227,10 +230,18 @@ export const projects = [
   {
     slug: "foods",
     name: "Foods: ready to cook",
-    short: "Noodles from 22 types of rice, dehydrated vegetables, pickles, mixed fruits, rice, wheat, millets and grains. Chemical-free, with a 5-year shelf life.",
+    short: "Dehydrated millets, rice, wheat, vegetables and fruits, made by FPOs and retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
     alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
+  },
+  {
+    slug: "power",
+    name: "Power",
+    short: "Clean power from wind and sun. Invest through shares, donate, or see the project projections.",
+    href: "/projects/power",
+    image: "/images/site/power-wind-solar.webp",
+    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
   },
   {
     slug: "water",
@@ -254,9 +265,17 @@ export const projects = [
     name: "E-Generator",
     short: "A silent, battery-powered replacement for diesel generators, from 24 kWh to 124 kWh.",
     href: "/projects/e-generator",
-    image: photo("1589276534126-adef63a95e05"),
-    alt: "Solar panels in a field beside battery storage units",
+    image: "/images/site/power-wind-solar.webp",
+    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
   },
+];
+
+/** Who runs the projects. */
+export const projectTeam: [string, string][] = [
+  ["Project coordination", "FPOs worldwide"],
+  ["Management and supervision", "Group 4S"],
+  ["Administration and consultation", "Pixie Webs"],
+  ["Sales and charity distribution points", "Churches worldwide"],
 ];
 
 /** Products, services and projects offered under the iBOI™ brand. */
@@ -265,10 +284,10 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken and Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food and Foods", text: "Organic ready-to-eat and ready-to-cook food with a 5-year shelf life, ₹124 a pack.", href: "/projects/food" },
+  { name: "Food and Foods", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro and Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
-  { name: "iBOI Power", text: "Renewable energy projects: solar and wind.", href: "/projects/e-generator" },
+  { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
 ];
 
 /** AWG Water: atmospheric water generators, for the home page and the water project page. */
@@ -291,32 +310,83 @@ export const waterGenerator = {
   ],
 };
 
-/** Food (ready to eat and drink) and Foods (ready to cook). Prices are per pack. */
+/**
+ * Food (ready to eat and drink): five products at ₹24 each, sold together in a bucket.
+ * Foods (ready to cook): dehydrated millets, rice, wheat, vegetables and fruits.
+ */
 export const foodRange = {
+  /** The package: five products and the bucket. */
   price: 124,
+  itemPrice: 24,
   basePrice: 120,
   packing: 4,
   bplPrice: 24,
   shelfLife: "5 years",
   promises: [
     "More than 22 herbs that build immunity",
-    "Retort packed: a shelf life of at least 5 years",
+    "Retort packed to keep for years, with no preservatives",
     "Fully organic, natural and chemical-free",
     "One Nation One Price: the same price worldwide",
-    "₹24 a pack for registered BPL families",
+    "₹24 for the whole package for registered BPL families",
   ],
   readyToEat: [
-    { name: "Immunity herbal tea", text: "21 immunity herbs, stevia, goat milk powder and natural tea: 24 items in total." },
-    { name: "Herbal black coffee", text: "22 herbs, stevia and jackfruit seed coffee powder: 24 items in total." },
+    {
+      name: "Herbal immunity tea",
+      text: "21 herbs, stevia, goat milk powder and natural tea.",
+      points: ["A blend of 21 herbs", "Stevia, a natural herbal sweetener", "Goat milk powder", "Natural tea powder", "24 ingredients in all", "Planned shelf life: at least 5 years"],
+    },
+    {
+      name: "Herbal black coffee",
+      text: "22 herbs, stevia and jackfruit seed coffee powder.",
+      points: ["22 herbs", "Stevia, a natural herbal sweetener", "Jackfruit seed coffee powder", "24 ingredients in all"],
+    },
+    {
+      name: "Noodles",
+      text: "23 kinds of rice, including bamboo rice, with green jackfruit powder.",
+      points: ["23 kinds of rice, including bamboo rice", "Blended with green jackfruit powder", "A little stevia", "Made by FPOs", "Retort packed"],
+    },
+    {
+      name: "Pickle",
+      text: "24 dehydrated vegetables, with pepper instead of chilli.",
+      points: ["24 dehydrated vegetables", "No chilli powder", "Pepper powder instead of chilli", "Planned shelf life: 25 years"],
+    },
+    {
+      name: "Dehydrated mixed fruits",
+      text: "24 dehydrated fruits, including jackfruit.",
+      points: ["24 dehydrated fruits", "Jackfruit in every mix", "Processed and packed to approved quality standards"],
+    },
   ],
   readyToCook: [
-    { name: "Noodles", text: "Made from 22 types of rice and whole green jackfruit powder." },
-    { name: "Dehydrated vegetables", text: "24 vegetables, dehydrated naturally, with no chemicals." },
-    { name: "Pickles", text: "Made from dehydrated vegetables." },
-    { name: "Dehydrated mixed fruits", text: "Mixed fruits, including jackfruit, dehydrated naturally." },
-    { name: "Rice", text: "A blend of traditional rice varieties." },
-    { name: "Wheat, millets and grains", text: "Whole wheat, millets and assorted grains and pulses." },
+    { name: "Millets", text: "Dehydrated and retort packed, ready to cook." },
+    { name: "Rice", text: "Dehydrated and retort packed, ready to cook." },
+    { name: "Wheat", text: "Dehydrated and retort packed, ready to cook." },
+    { name: "Vegetables", text: "Dehydrated naturally, with no chemicals." },
+    { name: "Fruits", text: "Dehydrated naturally, with no chemicals." },
   ],
+};
+
+/** What registered BPL families get, and the rules. */
+export const bplBenefits = [
+  "The full Food package for ₹24",
+  "Registration is needed to get this price",
+  "Send valid BPL documents when you register",
+  "Packages are given based on the number of family members registered",
+];
+
+/** Retort packaging: why the food keeps, and how to make it with hot water. */
+export const retort = {
+  what: "Retort packing seals food in a pouch, then cooks it inside the sealed pouch at a high temperature. This kills germs, so the food stays safe and fresh for years without a fridge and without preservatives.",
+  benefits: [
+    ["Keeps for years", "At least 5 years for most products, and up to 25 years for the pickle."],
+    ["No preservatives", "Heat inside the sealed pouch keeps the food safe, not chemicals."],
+    ["No fridge needed", "Store it at room temperature, at home or on the move."],
+    ["Taste and goodness", "The food is sealed in, so it keeps its taste and nutrition."],
+    ["Light and strong", "Easy to carry, store and send anywhere in the world."],
+  ] as [string, string][],
+  prepare: [
+    ["Ready to eat and drink", "Put the unopened pack in hot water for a few minutes to warm it. Open it, and it's ready."],
+    ["Ready to cook", "Open the pack, add hot water as shown on the pack, cover, and wait until it is soft."],
+  ] as [string, string][],
 };
 
 /** The E-Generator. */
@@ -351,7 +421,7 @@ export const registrations = [
   {
     name: "BPL family",
     fee: "Free",
-    note: "Then ₹24 a meal or food pack, for life",
+    note: "Then ₹24 for the full Food package, for life",
     text: "For families below the poverty line. Register with your ration card or other proof, and we verify it.",
     href: "/registration-portal/bpl-family",
   },
@@ -378,7 +448,7 @@ export const homeFaqs = [
   },
   {
     q: "Can FPOs supply to Maliakkal Groups?",
-    a: "Yes. Farmer Producer Organisations are welcome. Register on the tender portal as an FPO, upload your FPO registration certificate, and apply for open tenders for edible products, or fuel and energy. We contact every applicant within 5 days.",
+    a: "Yes. Farmer Producer Organisations are welcome. Register on the tender portal as an FPO, upload your FPO registration certificate, and apply for open FPO tenders for food items. We contact every applicant within 5 days.",
   },
   {
     q: "Can I use the documents in the downloads list?",
@@ -392,16 +462,16 @@ export const homeFaqs = [
 
 export const productFaqs = [
   {
-    q: "How much do Food and Foods packs cost?",
-    a: "₹124 a pack (₹120 plus ₹4 for packing), the same price everywhere: One Nation One Price. Families below the poverty line pay ₹24 a pack once they register with valid documents.",
+    q: "How much does the Food package cost?",
+    a: "Each of the five products is ₹24, so all five cost ₹120. With ₹4 for the bucket, the package is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
   },
   {
-    q: "How do BPL families register for ₹24 packs?",
-    a: `Message us on WhatsApp or call ${PHONE}, and send valid documents such as your BPL ration card and an ID proof. Once we've checked them, every pack is ₹24.`,
+    q: "How do BPL families get the package for ₹24?",
+    a: `Register your family online or through a participating church, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
   },
   {
     q: "How long does the food keep?",
-    a: "At least 5 years. The food is retort packed, and the vegetables and fruits are dehydrated naturally, with no chemicals.",
+    a: "At least 5 years for most products, and up to 25 years for the pickle (planned shelf lives). The food is retort packed: sealed in a pouch and heat-treated, so it needs no preservatives and no fridge.",
   },
   {
     q: "How does AWG Water make water?",
@@ -470,7 +540,7 @@ export const moreFaqs = {
     },
     {
       q: "What do your tenders ask for?",
-      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). We buy edible products, and fuel and energy.",
+      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are two kinds: tenders for FPOs (food items only) and tenders for others (electricity and water), each with its own terms.",
     },
     {
       q: "I'm new to tenders. Can I still apply?",

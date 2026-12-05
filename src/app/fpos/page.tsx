@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { moreFaqs, site, waLink } from "@/lib/site";
 import { MAX_UPLOAD_MB, REPLY_DAYS } from "@/lib/portal";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
+import { TenderTracks } from "@/components/TenderTracks";
 
 export const metadata: Metadata = {
   title: "Farmer Producer Organisations (FPOs)",
@@ -106,6 +107,8 @@ export default function FposPage() {
       </section>
 
       <KisanKiJawan />
+
+      <TenderTracks />
 
       <section className="bg-paper-2">
         <div className="container-x py-20 md:py-28">

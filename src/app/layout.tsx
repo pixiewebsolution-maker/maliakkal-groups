@@ -61,7 +61,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/images/opt/brand-card-640.webp`,
+  logo: `${site.url}/images/opt/brand-logo-640.webp`,
   email: site.email,
   telephone: "+917373831831",
   foundingDate: String(site.founded),

@@ -126,7 +126,7 @@ export const profileSchema = z.object({
   tendersWon: intIn(0, 100000, "Enter a number.").optional(),
   experienceDetails: optText(3000),
 
-  productCategories: z.array(z.enum(Object.keys(productCategories) as [keyof typeof productCategories])).max(2),
+  productCategories: z.array(z.enum(Object.keys(productCategories) as [keyof typeof productCategories])).max(Object.keys(productCategories).length),
   productDetails: optText(2000),
   canFurnishEmdBg: yesNo.optional(),
   acceptsInlandLc: yesNo.optional(),

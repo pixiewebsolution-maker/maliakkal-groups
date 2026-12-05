@@ -13,7 +13,7 @@ import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/
 export const metadata: Metadata = {
   title: "Tender registration portal",
   description:
-    "Register as a vendor with Maliakkal Groups and apply for tenders for edible products, and fuel and energy. FPOs, companies, firms and individuals welcome.",
+    "Register as a vendor with Maliakkal Groups and apply for tenders for food from FPOs, and for electricity and water. FPOs, companies, firms and individuals welcome.",
   alternates: { canonical: "/registration-portal" },
 };
 
@@ -40,7 +40,7 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy edible products, and fuel and energy, from Farmer Producer Organisations (FPOs), farmers' groups and registered vendors. Register once online, then apply for any open tender."
+        intro="We buy food items from Farmer Producer Organisations (FPOs), and electricity and water projects from other registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >

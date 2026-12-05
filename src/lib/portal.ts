@@ -33,7 +33,8 @@ export type ApplicantType = keyof typeof applicantTypes;
 
 export const productCategories = {
   edible: "Edible products (food and farm produce)",
-  fuel_energy: "Fuel and energy",
+  fuel_energy: "Electricity and energy",
+  water: "Water",
 } as const;
 export type ProductCategory = keyof typeof productCategories;
 
@@ -202,3 +203,92 @@ export const formatRupees = (v: string | number | null | undefined) =>
   v === null || v === undefined || v === "" ? "" : `₹${Number(v).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
 export const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+
+/* ------------------------------------------------------------ tender types */
+
+const FEE_TEXT = "₹2,024 + 18% GST (₹2,388.32)";
+
+/**
+ * The two kinds of tender, each with its own page and its own terms and conditions.
+ * A tender's category decides which terms apply when someone applies.
+ */
+export const tenderTracks = {
+  fpo: {
+    key: "fpo",
+    name: "Tender for FPOs",
+    short: "FPO tenders",
+    sub: "Food items from Farmer Producer Organisations",
+    href: "/tenders/fpo",
+    categories: ["edible"] as ProductCategory[],
+    intro:
+      "For Farmer Producer Organisations (FPOs) and farmers' groups who grow or make food. We pay a fair price, and payment is secured by a Letter of Credit.",
+    points: [
+      ["Fair price", "Production cost + 50% profit margin"],
+      ["Food items only", "Grains, pulses, vegetables, fruits, spices, herbs and other food"],
+      ["Safe payment", "Paid through a Letter of Credit (LC) from our bank"],
+      ["New FPOs welcome", "GST is optional"],
+      ["Free help", "Organic pesticides, technology, machinery and fertilisers, free when you produce under our supervision"],
+    ] as [string, string][],
+    /** Shown on the FPO page and in the FPO tender application form. */
+    benefits: [
+      "If you produce under our supervision and control, we give you the organic pesticides, technology, machinery and fertilisers you need, free of charge, on approved requests.",
+      "We buy your products at the agreed production cost plus a 50% profit margin.",
+      "Anyone who wants to take part in the projects can buy shares worth from 1.24 paise to ₹1.24 lakh, once the share structure is confirmed.",
+      "If you don't have a project yet, we will offer you a suitable one.",
+      "Food and Foods are the projects running now.",
+      "Every manufacturing unit is watched by CCTV cameras.",
+      "Taking or using water from streams or other water sources without permission is not allowed.",
+    ],
+    terms: [
+      ["Who can apply", "Registered Farmer Producer Organisations (FPOs) and farmers' groups, including new FPOs. GST registration is optional."],
+      ["What you can supply", "Only food items, such as grains, pulses, vegetables, fruits, spices and herbs. Other goods are not bought through FPO tenders."],
+      ["Price", "We pay your production cost plus a 50% profit margin. Give your production cost with your offer. Our team may ask how it was worked out."],
+      ["Quality", "Produce must match the quality, quantity and packing in the tender. We prefer natural and organic produce, free from harmful chemicals. Each lot may be tested before we accept it, and a lot that fails can be returned."],
+      ["Payment", "Payment is made against our purchase order through a 100% inland Letter of Credit (LC) from our bank."],
+      ["Application fee", `Registering as a vendor is free. Each tender application costs ${FEE_TEXT}, paid online. The fee is not refunded.`],
+      ["EMD or bank guarantee", "If a tender asks for an EMD or a bank guarantee, give it as stated in that tender."],
+      ["Delivery", "Deliver to the place and within the time stated in the tender and the purchase order."],
+      ["Supervision and CCTV", "Production is carried out under our approved supervision and quality control. Every manufacturing unit is watched by CCTV cameras."],
+      ["Water sources", "Taking or using water from streams or other water sources without permission is not allowed."],
+      ["True information", "Every detail and document you give must be true. A false detail can lead to your application or order being cancelled."],
+      ["Our decision", `We reply to every application within ${REPLY_DAYS} days. Maliakkal Groups may accept or reject any application.`],
+      ["Each tender's own terms", "Each tender notice and purchase order can add its own terms. Where they differ from these, the tender notice and purchase order apply."],
+    ] as [string, string][],
+  },
+  others: {
+    key: "others",
+    name: "Tender for Others",
+    short: "electricity and water tenders",
+    sub: "Electricity and Water",
+    href: "/tenders/electricity-and-water",
+    categories: ["fuel_energy", "water"] as ProductCategory[],
+    intro:
+      "For companies, firms, contractors and makers who supply or install electricity and water projects, such as solar and wind power, battery generators and machines that make drinking water from air.",
+    points: [
+      ["Electricity", "Solar, wind, battery generators and energy storage"],
+      ["Water", "Drinking water machines, purification and bottling"],
+      ["Safe payment", "Purchase order with a 100% inland Letter of Credit (LC)"],
+      ["Clear terms", "EMD or bank guarantee and time to finish in every tender"],
+    ] as [string, string][],
+    terms: [
+      ["Who can apply", "Companies, firms, contractors, makers and individuals registered as vendors, who supply or install electricity or water products and projects."],
+      ["GST and PAN", "You need a valid GST registration and PAN to apply."],
+      ["What the work covers", "Each tender says what is needed: supply, installation, testing, training, maintenance, or all of these."],
+      ["Price", "Quote a firm price that includes taxes, transport and installation, unless the tender says otherwise. Your price must stay valid for the time stated in the tender."],
+      ["Standards and safety", "Equipment must meet the Indian standards and safety rules that apply to it. Drinking water must meet the Indian standard for drinking water (IS 10500)."],
+      ["Warranty and service", "State the warranty and after-sales service you give with your offer."],
+      ["EMD or bank guarantee", "Give the EMD or bank guarantee stated in the tender. It is returned to applicants who are not selected."],
+      ["Payment", "Payment is made against our purchase order through a 100% inland Letter of Credit (LC) from our bank."],
+      ["Application fee", `Registering as a vendor is free. Each tender application costs ${FEE_TEXT}, paid online. The fee is not refunded.`],
+      ["Time to finish", "Finish the work within the time stated in the tender and the purchase order. A delay can lead to the order being cancelled."],
+      ["True information", "Every detail and document you give must be true. A false detail can lead to your application or order being cancelled."],
+      ["Our decision", `We reply to every application within ${REPLY_DAYS} days. Maliakkal Groups may accept or reject any application.`],
+      ["Each tender's own terms", "Each tender notice and purchase order can add its own terms. Where they differ from these, the tender notice and purchase order apply."],
+    ] as [string, string][],
+  },
+} as const;
+
+export type TenderTrack = (typeof tenderTracks)[keyof typeof tenderTracks];
+
+/** Which terms apply to a tender in this category. */
+export const trackFor = (category: ProductCategory): TenderTrack => (category === "edible" ? tenderTracks.fpo : tenderTracks.others);

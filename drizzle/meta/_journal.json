@@ -29,6 +29,13 @@
       "when": 1796357916217,
       "tag": "0003_advisory_and_bpl",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796447631493,
+      "tag": "0004_water_category",
+      "breakpoints": true
     }
   ]
 }

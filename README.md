@@ -48,13 +48,13 @@ The first request runs the database migrations and creates the admin account.
 
 ## Logo
 
-The logo is the Maliakkal brand card. The original file is `assets/brand/reworked-logo.webp`. `assets/images/brand-card.png` is the same card, cropped, with the white outside the card made transparent, and `npm run images` builds the sizes the site uses.
+The logo is the Maliakkal brand card. The original file is `assets/brand/logo.jpg`. `assets/images/brand-logo.png` is the same card, cropped, with the white outside the card made transparent, and `npm run images` builds the sizes the site uses.
 
 - `src/components/Logo.tsx` shows it in the header, footer, home page hero and 404 page.
 - The favicon and Apple touch icon (`src/app/icon.svg`, `src/app/apple-icon.png`) use the orange cross from the card. The card's text can't be read at icon size.
 - The social sharing image (`src/app/opengraph-image.png`) is the card on the site's sage background.
 
-To update the logo, replace `assets/brand/reworked-logo.webp`, cut it out again into `assets/images/brand-card.png`, then run `npm run images`.
+To update the logo, replace `assets/brand/logo.jpg`, cut it out again into `assets/images/brand-logo.png` (give it a new file name, so browsers don't keep showing the old one for a week), then run `npm run images`.
 
 ## Products, search and languages
 

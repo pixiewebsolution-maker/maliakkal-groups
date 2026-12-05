@@ -69,7 +69,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/regis
                   {r.applicantType ? applicantTypes[r.applicantType as ApplicantType] : "—"}
                   {r.experience ? <span className="block text-stone">{r.experience === "fresher" ? "Fresher" : "Experienced"}</span> : null}
                 </td>
-                <td className={`${td} text-sm`}>{r.productCategories.map((c) => (c === "edible" ? "Edible" : "Fuel and energy")).join(", ") || "—"}</td>
+                <td className={`${td} text-sm`}>{r.productCategories.map((c) => productCategories[c]).join(", ") || "—"}</td>
                 <td className={`${td} text-sm`}>{[r.district, r.state].filter(Boolean).join(", ") || "—"}</td>
                 <td className={`${td} text-sm`}>
                   {r.submittedAt ? formatDate(r.submittedAt) : "—"}

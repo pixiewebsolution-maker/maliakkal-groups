@@ -138,8 +138,8 @@ export function BplForm() {
   if (state?.ok && state.message) {
     return (
       <Done title="Family registered" number={state.message}>
-        Our team will check your documents and call you within {REPLY_DAYS} days. Once your family is verified, every
-        meal or food pack is ₹24.
+        Our team will check your documents and call you within {REPLY_DAYS} days. Once your family is verified, you can
+        buy the full Food package for ₹24.
       </Done>
     );
   }

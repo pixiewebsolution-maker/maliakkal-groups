@@ -4,7 +4,7 @@ import { REPLY_DAYS } from "@/lib/portal";
 
 const benefits = [
   "Register as a vendor once, with your documents",
-  "Apply for open tenders for food and fuel or energy",
+  "Apply for open tenders for food, electricity and water",
   "Follow every application and message in one place",
   `Hear back from our team within ${REPLY_DAYS} days`,
 ];
