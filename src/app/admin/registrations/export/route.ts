@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     category: sp.get("category") || undefined,
     overdue: sp.get("overdue") || undefined,
   });
-  const head = ["Registration no", "Status", "Name", "Email", "Phone", "Organisation", "Team", "Type", "Products", "Experience", "GSTIN", "District", "State", "Signed up", "Submitted", "First contacted"];
+  const head = ["Registration no", "Status", "Name", "Email", "Phone", "Organisation", "Team", "Type", "Products", "Experience", "GSTIN", "State", "District", "Panchayat", "Signed up", "Submitted", "First contacted"];
   const lines = rows.map((r) =>
     [
       r.registrationNo,
@@ -38,8 +38,9 @@ export async function GET(request: Request) {
       r.productCategories.join(" + "),
       r.experience,
       r.gstNumber,
-      r.district,
       r.state,
+      r.district,
+      r.panchayat,
       r.createdAt,
       r.submittedAt,
       r.firstContactedAt,

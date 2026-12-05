@@ -33,7 +33,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/regis
   return (
     <>
       <FilterBar>
-        <FilterSearch placeholder="Name, organisation, phone, GSTIN, registration number or district" defaultValue={f.q} />
+        <FilterSearch placeholder="Name, organisation, phone, GSTIN, registration number, district or panchayat" defaultValue={f.q} />
         <FilterSelect name="status" label="Status" any="Any status" options={Object.entries(registrationStatuses).map(([k, v]) => [k, v.label])} defaultValue={f.status} />
         <FilterSelect name="type" label="Type of applicant" any="Any type" options={Object.entries(applicantTypes)} defaultValue={f.type} />
         <FilterSelect name="category" label="Products" any="Any products" options={Object.entries(productCategories)} defaultValue={f.category} />

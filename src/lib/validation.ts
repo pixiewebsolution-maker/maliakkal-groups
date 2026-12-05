@@ -107,6 +107,7 @@ export const profileSchema = z.object({
   city: optText(100),
   district: optText(100),
   state: optText(100),
+  panchayat: optText(100),
   pincode: z
     .string()
     .refine((v) => /^[1-9]\d{5}$/.test(v), "Enter a 6-digit PIN code.")
@@ -171,12 +172,14 @@ export function missingForSubmit(v: ProfileInput): FieldErrors {
   if (v.applicantType === "fpo") need("fpoMemberCount", "Enter the number of farmer members.");
   if (v.applicantType === "fpo" || v.applicantType === "company" || v.applicantType === "llp" || v.applicantType === "cooperative")
     need("registrationNumber", "Enter your registration number.");
+  need("gstNumber", "Enter your GSTIN.");
   need("contactPerson", "Enter the contact person's name.");
   need("phone", "Enter a phone number.");
   need("addressLine1", "Enter your postal address.");
   need("city", "Enter your town or city.");
-  need("district", "Enter your district.");
   need("state", "Enter your state.");
+  need("district", "Enter your district.");
+  need("panchayat", "Enter your panchayat, or your municipality or corporation.");
   need("pincode", "Enter your PIN code.");
   need("qualification", "Choose your highest qualification.");
   need("biodata", "Write a short biodata.");

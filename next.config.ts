@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
   // Send links from the old bossofindia.com pages to their new homes.
   async redirects() {
     return [
+      // The "Others" tender page now covers more than electricity and water.
+      { source: "/tenders/electricity-and-water", destination: "/tenders/others", permanent: true },
       { source: "/water-project/:id*", destination: "/projects/water", permanent: true },
       { source: "/iboi-water-filter-plant/:id*", destination: "/projects/water", permanent: true },
       { source: "/iwater-filter-boss-of-india/:id*", destination: "/projects/water", permanent: true },

@@ -28,6 +28,7 @@ export function profileToValues(p: Profile | null, refs: Referee[], fallback: { 
     city: str(p?.city),
     district: str(p?.district),
     state: str(p?.state),
+    panchayat: str(p?.panchayat),
     pincode: str(p?.pincode),
     dateOfBirth: str(p?.dateOfBirth),
     qualification: str(p?.qualification),

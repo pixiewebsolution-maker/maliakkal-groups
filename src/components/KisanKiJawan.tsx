@@ -1,13 +1,15 @@
 import { ButtonLink } from "./Button";
 import { waLink } from "@/lib/site";
 
-/** The team behind Kissan Ki Jawan, from the country down to every panchayat. */
-const roles: [string, string, string][] = [
-  ["1", "Country head", "Leads Kissan Ki Jawan across India."],
-  ["Every state", "State heads", "One head for each state."],
-  ["800", "District heads", "One head for each district."],
-  ["2 lakh", "Panchayat Jawans", "Around 2 lakh Jawans, one for each of 2 lakh panchayats."],
+/** The team behind Kissan Ki Jawan, from each country down to every panchayat. No head counts, by request. */
+const roles: [string, string][] = [
+  ["Country heads", "Lead Kissan Ki Jawan in each country."],
+  ["State heads", "One head for each state."],
+  ["District heads", "One head for each district."],
+  ["Panchayat Jawans", "Jawans who work with the farmers in every panchayat."],
 ];
+
+const about = "Standing with retired military personnel and Farmer Producer Organisations (FPO) worldwide.";
 
 const joinText = "Hello, I would like to join Kissan Ki Jawan.";
 
@@ -25,8 +27,7 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
               Kissan Ki Jawan
             </h2>
             <p className="mt-3 max-w-[60ch] text-lg text-forest">
-              Standing with every farmer and FPO. We need around 2 lakh Jawans for 2 lakh panchayats, with 800 district
-              heads, state heads and a country head.
+              {about}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -43,17 +44,13 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
       <div className="container-x py-20 md:py-24">
         <h2 data-reveal className="display text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-saffron">Kissan Ki Jawan</h2>
         <p data-reveal className="mt-5 max-w-[60ch] text-lg text-paper/85">
-          Standing with every farmer and Farmer Producer Organisation, in every panchayat in India. We are building the
-          team now.
+          {about} We are building the team now.
         </p>
         <dl data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {roles.map(([n, role, d]) => (
+          {roles.map(([role, d]) => (
             <div key={role} className="flex flex-col-reverse justify-end gap-2 rounded-[1.5rem] bg-paper/8 p-6 ring-1 ring-paper/15">
               <dd className="text-paper/85">{d}</dd>
-              <dt>
-                <span className="display block text-5xl text-lime">{n}</span>
-                <span className="mt-1 block text-lg font-semibold">{role}</span>
-              </dt>
+              <dt className="display text-3xl text-lime">{role}</dt>
             </div>
           ))}
         </dl>

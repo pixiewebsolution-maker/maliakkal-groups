@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/Button";
 import { waLink, waterGenerator } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Fresh and Alkaline Water Project from Air",
+  title: "Fresh & Alkaline Water Project from Air",
   description:
     "Drinking water made from the atmosphere with AWG Water machines, 1000 litres a day, bottled locally.",
   alternates: { canonical: "/projects/water" },
@@ -30,16 +30,51 @@ export default function WaterProjectPage() {
   return (
     <>
       <PageHero
-        title="Fresh and Alkaline Water Project from Air"
+        title="Fresh & Alkaline Water Project from Air"
         intro="In many crowded places, drinking water still comes from wells that are no longer safe, or from river and pond water treated with chlorine. Our AWG Water machines make safe drinking water from the atmosphere instead, and the project bottles it locally, bringing safe water and steady work to the same communities."
-        image="/images/site/water-splash.jpg"
-        alt="Clear water splashing against a blue background"
+        image={waterGenerator.image}
+        alt={waterGenerator.alt}
       >
-        <ButtonLink href="#generator">See AWG Water</ButtonLink>
+        <ButtonLink href="#technology">How it works</ButtonLink>
+        <ButtonLink href="#generator" variant="outline">See AWG Water</ButtonLink>
         <ButtonLink href={waLink("Hello, I would like to know more about AWG Water.")} variant="outline">
           Ask on WhatsApp
         </ButtonLink>
       </PageHero>
+
+      <section id="technology" className="scroll-mt-28 bg-forest text-paper">
+        <div className="container-x py-20 md:py-28">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+            <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)]">Atmospheric water generation</h2>
+            <p data-reveal className="max-w-[52ch] text-lg text-paper/80">
+              The air always holds water as invisible vapour. Our AWG Water machines turn that vapour into safe drinking
+              water, so a village needs no well, river or pipeline, only electricity.
+            </p>
+          </div>
+          <ol data-reveal-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {waterGenerator.technology.map(([t, d], i) => (
+              <li key={t} className="rounded-[1.5rem] bg-paper/8 p-6 ring-1 ring-paper/15">
+                <span className="display text-5xl text-lime">{i + 1}</span>
+                <h3 className="mt-3 text-xl font-semibold">{t}</h3>
+                <p className="mt-2 text-paper/80">{d}</p>
+              </li>
+            ))}
+          </ol>
+          <dl data-reveal-stagger className="mt-12 grid gap-6 border-t border-paper/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Up to 1000 litres", "of drinking water a day"],
+              ["20 to 45°C", "working temperature"],
+              ["Above 20%", "air humidity needed"],
+              ["No water source", "only electricity"],
+            ].map(([v, l]) => (
+              <div key={l} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-paper/70">{l}</dt>
+                <dd className="display text-3xl text-lime">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <section className="bg-water">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
@@ -69,16 +104,7 @@ export default function WaterProjectPage() {
       </section>
 
       <section className="container-x pb-20 md:pb-28">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div data-reveal="zoom" className="shadow-card relative mx-auto aspect-square w-full max-w-[30rem] overflow-hidden rounded-[2rem]">
-            <Image
-              src="/images/site/alkaline-water-poster.jpg"
-              alt="Poster for Best Healthy Water, alkaline ionised water"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+        <div className="rounded-[2rem] bg-paper-2 p-8 md:p-12">
           <div>
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">The market</h2>
             <p data-reveal className="mt-6 max-w-[54ch] text-lg text-stone">
@@ -153,26 +179,6 @@ export default function WaterProjectPage() {
             Rated at 27°C and 80% relative humidity. Works from 20 to 45°C with humidity above 20%; output is lower in
             cooler or drier air.
           </p>
-        </div>
-      </section>
-
-      <section className="bg-water">
-        <div className="container-x py-20 md:py-28">
-          <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Why safe water matters</h2>
-          <p data-reveal className="mt-5 max-w-[56ch] text-lg text-stone">
-            Most of the human body is water, so the water we drink shapes our health. These guides from the project
-            explain why.
-          </p>
-          <div data-reveal-stagger className="mt-10 grid gap-6 lg:grid-cols-2">
-            <figure className="shadow-card overflow-hidden rounded-[1.5rem] bg-paper-2">
-              <Image src="/images/site/why-water.jpg" alt="Infographic: how much of the brain, lungs, skin, bones and kidneys is water" width={1800} height={1013} sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full" />
-              <figcaption className="p-5 font-semibold text-forest">How much of our body is water</figcaption>
-            </figure>
-            <figure className="shadow-card overflow-hidden rounded-[1.5rem] bg-paper-2">
-              <Image src="/images/site/alkaline-benefits.jpg" alt="Infographic: health benefits of drinking alkaline water" width={1800} height={1013} sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full" />
-              <figcaption className="p-5 font-semibold text-forest">Health benefits of alkaline water</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 

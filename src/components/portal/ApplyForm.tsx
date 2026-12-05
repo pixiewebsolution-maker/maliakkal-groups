@@ -128,7 +128,7 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
         <TextArea name="remarks" label="Anything else we should know" optional rows={3} defaultValue={v.remarks} error={e.remarks} />
         {"benefits" in terms ? (
           <div className="rounded-[1.25rem] bg-water p-5 text-forest">
-            <h3 className="font-semibold">FPO tender: benefits and conditions</h3>
+            <h3 className="font-semibold">FPO tender: benefits &amp; conditions</h3>
             <ul className="mt-3 list-disc space-y-1.5 pl-5">
               {terms.benefits.map((b) => (
                 <li key={b}>{b}</li>

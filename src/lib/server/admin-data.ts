@@ -51,6 +51,7 @@ export async function listRegistrations(f: RegistrationFilters) {
         ilike(profiles.registrationNo, q),
         ilike(profiles.gstNumber, q),
         ilike(profiles.district, q),
+        ilike(profiles.panchayat, q),
       )!,
     );
   }
@@ -67,6 +68,7 @@ export async function listRegistrations(f: RegistrationFilters) {
       organisationName: profiles.organisationName,
       teamName: profiles.teamName,
       district: profiles.district,
+      panchayat: profiles.panchayat,
       state: profiles.state,
       productCategories: profiles.productCategories,
       experience: profiles.experience,

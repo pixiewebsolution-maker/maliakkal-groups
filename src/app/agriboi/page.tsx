@@ -8,13 +8,13 @@ import { waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "AGRIBOI",
   description:
-    "AgriBOI: iBOI agro and organic farming, the AgriBOI FMCG supply chain and the Wednesday Market, through Food and Foods 24.",
+    "AgriBOI: iBOI agro and organic farming, the AgriBOI FMCG supply chain and the Wednesday Market, through Food & Foods 24.",
   alternates: { canonical: "/agriboi" },
 };
 
 const points = [
   "Organic crop cultivation and traditional farming practices",
-  "Farm inputs and seedlings through Food and Foods 24",
+  "Farm inputs and seedlings through Food & Foods 24",
   "The AgriBOI FMCG supply chain, from farm to shop",
   "The Wednesday Market for local produce",
 ];
@@ -24,7 +24,7 @@ export default function AgriboiPage() {
     <>
       <PageHero
         title="AGRIBOI"
-        intro="iBOI Agro and Organic Farming. We help farmers grow organically, reach buyers directly through Food and Foods 24 and the Wednesday Market, and keep more of the price for the people who grow our food."
+        intro="iBOI Agro and Organic Farming. We help farmers grow organically, reach buyers directly through Food & Foods 24 and the Wednesday Market, and keep more of the price for the people who grow our food."
         image="/images/site/agriculture-tea.jpg"
         alt="Rows of green crops on a farm"
       >
@@ -32,7 +32,7 @@ export default function AgriboiPage() {
           Ask about AgriBOI
         </ButtonLink>
         <ButtonLink href="/divisions#food-and-foods-24" variant="outline">
-          About Food and Foods 24
+          About Food & Foods 24
         </ButtonLink>
       </PageHero>
 

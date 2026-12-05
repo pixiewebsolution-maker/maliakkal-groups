@@ -17,7 +17,7 @@ const OUT = "public/images/opt";
 const WIDTHS = [256, 384, 640, 828, 1080, 1280, 1920];
 
 // Images with small text (posters, infographics, product shots) get a higher quality.
-const SHARP_TEXT = new Set(["brand-logo", "food-products", "why-water", "alkaline-benefits", "alkaline-water-poster", "water-filter-plant", "iboi-fresh-chicken", "registration"]);
+const SHARP_TEXT = new Set(["brand-logo", "food-bucket", "awg-machine-1000l", "e-generator-set", "food-products", "why-water", "alkaline-benefits", "alkaline-water-poster", "water-filter-plant", "iboi-fresh-chicken", "registration"]);
 
 // Photos that need their own settings. The water-drops texture is all fine detail, which
 // compresses badly, and it is only ever shown as a small 4:3 card.

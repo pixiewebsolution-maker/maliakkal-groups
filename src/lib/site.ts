@@ -19,10 +19,10 @@ export const photo = (id: string) => `/images/site/photo-${id}.jpg`;
 export const img = (src: string, _w?: number) => src;
 
 /**
- * The phone number as printed on the brand card: "+91 73  73   831  831".
+ * The phone number, spaced the same everywhere: "+91  73 73    831 831".
  * Non-breaking spaces keep the wide gaps (browsers squash normal ones) and keep it on one line.
  */
-const PHONE = "+91 73  73   831  831";
+const PHONE = "+91  73 73    831 831";
 
 export const site = {
   name: "Maliakkal Groups",
@@ -71,7 +71,7 @@ export const site = {
 /** Contact for consultancy and administration, shown in the footer. */
 export const consultancy = {
   name: "Pixie Webs LLP",
-  address: "Vidya Nagar, Vidya Nagar Colony, South Kalamassery, Kalamassery, Kochi, Keralam 682022",
+  address: "Vidya Nagar, Vidya Nagar Colony, Kalamassery, Kochi, Keralam 682022, India",
   landline: "0484 2274201",
   landlineHref: "tel:+914842274201",
 };
@@ -91,9 +91,9 @@ export const nav = [
 
 /** The "More" menu. */
 export const moreNav = [
-  { href: "/membership", label: "Membership & Share Investment" },
-  { href: "/projects/food", label: "Food and Foods" },
-  { href: "/fpos", label: "Farmer Producer Organisations (FPOs)" },
+  { href: "/membership", label: "Membership Includes Share Investment" },
+  { href: "/projects/food", label: "Food & Foods" },
+  { href: "/fpos", label: "FPO (Farmer Producer Organisations)" },
   { href: "/registration-portal/bpl-family", label: "BPL Family Registration" },
   { href: "/contact", label: "Contact Us" },
 ];
@@ -108,22 +108,21 @@ export const legalNav = [
 
 /** Pages that are not in the old menu; linked from the footer. */
 export const footerExtra = [
-  { href: "/membership", label: "Membership & Share Investment" },
-  { href: "/fpos", label: "Farmer Producer Organisations (FPOs)" },
+  { href: "/fpos", label: "FPO (Farmer Producer Organisations)" },
   { href: "/tenders", label: "Tenders" },
   { href: "/divisions", label: "Our divisions" },
   { href: "/projects", label: "Our projects" },
-  { href: "/projects/food", label: "Food and Foods" },
+  { href: "/projects/food", label: "Food & Foods" },
   { href: "/projects/power", label: "Power" },
   { href: "/projects/water", label: "Water" },
   { href: "/projects/e-generator", label: "E-Generator" },
-  { href: "/refunds", label: "Shipping, cancellation and refunds" },
+  { href: "/refunds", label: "Shipping, cancellation & refunds" },
 ];
 
 export type Division = {
   slug: string;
   name: string;
-  badge: string;
+  badge?: string;
   /** Shown after the badge, for a division named after its head (Mala Johnson, DG, Maliakkal Foundation). */
   org?: string;
   summary: string;
@@ -136,10 +135,9 @@ export type Division = {
 export const divisions: Division[] = [
   {
     slug: "food-and-foods-24",
-    name: "Food and Foods",
-    badge: "24",
+    name: "Food & Foods",
     summary: "Food, ready to eat and drink, and Foods, ready to cook, for families at a fair price, and a fair market for the farmers who grow it.",
-    body: "Food and Foods 24 brings ready-to-eat meals and drinks, and fresh produce, staples and packaged food to cook at home, to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
+    body: "Food & Foods brings ready-to-eat meals and drinks, and fresh produce, staples and packaged food to cook at home, to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
     points: ["Quality-checked food, shipped from our warehouses", "Farm inputs, seedlings and the Wednesday Market", "AgriBOI FMCG supply chain", "Online ordering, 24×7 support"],
     image: photo("1488459716781-31db52582fe9"),
     alt: "A market stall stacked with fresh fruit and vegetables",
@@ -147,10 +145,9 @@ export const divisions: Division[] = [
   {
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
-    badge: "24",
-    summary: "The same fair price in every state, online or through participating churches.",
-    body: "One Nation One Price 24 means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local church.",
-    points: ["Order online", "Or through participating local churches", "Registered vendors and FPOs", "One fair price across India"],
+    summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food & Foods.",
+    body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local church.",
+    points: ["Order online", "Or through participating local churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
     image: photo("1542838132-92c53300491e"),
     alt: "Neatly arranged vegetables on the shelves of a grocery store",
   },
@@ -182,8 +179,8 @@ export const sectors = [
   {
     name: "Food",
     web: "food.maliakkalgroup.com",
-    kind: "Ready to eat and drink",
-    text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee, noodles, pickle and dried fruits. Retort packed to keep for years.",
+    kind: "Ready to eat & drink",
+    text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
     alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
@@ -192,7 +189,7 @@ export const sectors = [
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "Ready to cook",
-    text: "Dehydrated millets, rice, wheat, vegetables and fruits, made by FPOs and retort packed. Register online or through a participating church.",
+    text: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
     alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
@@ -221,8 +218,8 @@ export const sectors = [
 export const projects = [
   {
     slug: "food",
-    name: "Food: ready to eat and drink",
-    short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee, noodles, pickle and dried fruits. Retort packed.",
+    name: "Food: ready to eat & drink",
+    short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
     alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
@@ -230,7 +227,7 @@ export const projects = [
   {
     slug: "foods",
     name: "Foods: ready to cook",
-    short: "Dehydrated millets, rice, wheat, vegetables and fruits, made by FPOs and retort packed.",
+    short: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
     alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
@@ -245,11 +242,11 @@ export const projects = [
   },
   {
     slug: "water",
-    name: "Fresh and Alkaline Water Project from Air",
+    name: "Fresh & Alkaline Water Project from Air",
     short: "Drinking water made from the moisture in the air, bottled locally by the families who run it.",
     href: "/projects/water",
-    image: "/images/site/water-splash.jpg",
-    alt: "Clear water splashing against a blue background",
+    image: "/images/site/awg-machine-1000l.png",
+    alt: "An AWG Water machine that makes up to 1000 litres of drinking water a day from the air",
   },
   {
     slug: "water-generator",
@@ -265,17 +262,82 @@ export const projects = [
     name: "E-Generator",
     short: "A silent, battery-powered replacement for diesel generators, from 24 kWh to 124 kWh.",
     href: "/projects/e-generator",
-    image: "/images/site/power-wind-solar.webp",
-    alt: "A row of small vertical wind turbines under a frame of solar panels on a rooftop",
+    image: "/images/site/e-generator-set.png",
+    fit: "contain",
+    alt: "An E Gen generator set: a blue and white cabinet with a control panel and power sockets",
   },
 ];
 
-/** Who runs the projects. */
-export const projectTeam: [string, string][] = [
-  ["Project coordination", "FPOs worldwide"],
-  ["Management and supervision", "Group 4S"],
-  ["Administration and consultation", "Pixie Webs"],
-  ["Sales and charity distribution points", "Churches worldwide"],
+/** Share investment, shown on the home page, the membership page and the Power page. */
+export const shares = {
+  value: "1.24 paise to ₹1.24 lakh",
+  text: "The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share.",
+  facts: [
+    ["Proposed share value", "1.24 paise to ₹1.24 lakh per share"],
+    ["Who can invest", "Individuals aged 24 and above"],
+    ["Annual profit share", "Up to 45%, subject to actual profits"],
+    ["How to pay", "Cheque or digital payment"],
+  ] as [string, string][],
+  interestText: "Hello, I am interested in share investment with Maliakkal Groups. Please send me the details.",
+};
+
+/** The nine management divisions, shown at the bottom of every page. */
+export const managementDivisions = {
+  title: "Our Nine Management Divisions",
+  intro:
+    "Our operations are structured across nine divisions, working together to ensure effective management, sustainable development and public welfare.",
+  items: [
+    ["Food", "Ready-to-eat food and ready-to-drink beverages."],
+    ["Foods", "Ready-to-cook food products."],
+    ["Power", "Renewable energy solutions."],
+    ["Water", "Production of clean, alkaline drinking water from air."],
+    ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination."],
+    ["Group 4S (Retired Military Personnel)", "Management, supervision, monitoring and security."],
+    ["Pixie Webs", "Administration & consultancy."],
+    ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating churches."],
+    ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors."],
+  ] as [string, string][],
+};
+
+/** Who runs the projects: each partner's role and responsibilities. */
+export const projectTeam: { org: string; role: string; duties: string[] }[] = [
+  {
+    org: "Farmer Producer Organisations (FPO) worldwide",
+    role: "Project management and coordination",
+    duties: [
+      "Produce Food & Foods, and coordinate production in their area",
+      "Disclose production costs transparently, with the documents to support them",
+      "Keep to quality, hygiene and food safety rules in CCTV-monitored units",
+      "Deliver on time, to the quantity and packing in each tender",
+    ],
+  },
+  {
+    org: "Group 4S",
+    role: "Management and supervision",
+    duties: [
+      "Supervise production units and quality control",
+      "Check raw materials, water sources, production and packing",
+      "Supervise BPL registrations at participating churches",
+    ],
+  },
+  {
+    org: "Pixie Webs",
+    role: "Administration and consultation",
+    duties: [
+      "Run the website, the tender portal and online registrations",
+      "Handle vendor, FPO and BPL family records",
+      "Give consultation and technical support on request",
+    ],
+  },
+  {
+    org: "Churches worldwide",
+    role: "Charity distribution points",
+    duties: [
+      "Act as distribution points for Food & Foods",
+      "Give Food packages to registered BPL families",
+      "Help people who can't register online",
+    ],
+  },
 ];
 
 /** Products, services and projects offered under the iBOI™ brand. */
@@ -283,16 +345,25 @@ export const productLines = [
   { name: "iBOI Fresh Water", text: "Fresh and alkaline drinking water made from the air and bottled locally.", href: "/projects/water" },
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
-  { name: "iBOI Fresh Chicken and Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food and Foods", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
+  { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
+  { name: "Food & Foods", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
-  { name: "iBOI Agro and Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
+  { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
 ];
 
 /** AWG Water: atmospheric water generators, for the home page and the water project page. */
 export const waterGenerator = {
   name: "AWG Water",
+  image: "/images/site/awg-machine-1000l.png",
+  alt: "An AWG Water machine that makes up to 1000 litres of drinking water a day from the air",
+  /** How atmospheric water generation works, in plain steps. */
+  technology: [
+    ["Draws in air", "A fan pulls in the air around the machine and filters out dust."],
+    ["Cools the air", "The air passes over a cold surface, and its moisture turns into water, like dew on a cold glass."],
+    ["Collects the water", "The water drips into a clean tank inside the machine."],
+    ["Treats the water", "The water is filtered and treated so it is safe to drink. Smaller models have treatment built in."],
+  ] as [string, string][],
   features: [
     "Needs no water source",
     "Safe drinking water from the atmosphere",
@@ -315,40 +386,67 @@ export const waterGenerator = {
  * Foods (ready to cook): dehydrated millets, rice, wheat, vegetables and fruits.
  */
 export const foodRange = {
+  /** The bucket the Food & Foods packs are given out in. */
+  bucket: { image: "/images/site/food-bucket.webp", alt: "The Food & Foods bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus and the Bible verse Matthew 11:28" },
   /** The package: five products and the bucket. */
   price: 124,
   itemPrice: 24,
   basePrice: 120,
   packing: 4,
   bplPrice: 24,
-  shelfLife: "5 years",
+  /** Proposed, depending on the product and the validated preservation process. */
+  shelfLife: { min: 5, max: 25, text: "Proposed shelf life: a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process." },
   promises: [
     "More than 22 herbs that build immunity",
-    "Retort packed to keep for years, with no preservatives",
+    "Retort packed, with a proposed shelf life of 5 to 25 years",
     "Fully organic, natural and chemical-free",
     "One Nation One Price: the same price worldwide",
     "₹24 for the whole package for registered BPL families",
   ],
+  /** Herbal immunity tea: every ingredient and its share of the blend. Adds up to 100%. */
+  teaIngredients: [
+    ["Tulsi", 12],
+    ["Ginger", 8],
+    ["Amla", 8],
+    ["Lemongrass", 8],
+    ["Cinnamon", 6],
+    ["Turmeric", 5],
+    ["Licorice Root", 5],
+    ["Moringa Leaves", 5],
+    ["Hibiscus", 5],
+    ["Orange Peel", 5],
+    ["Black Pepper", 3],
+    ["Green Tea", 5],
+    ["Cardamom", 3],
+    ["Cloves", 2],
+    ["Fennel Seeds", 3],
+    ["Coriander Seeds", 3],
+    ["Ashwagandha Root", 3],
+    ["Neem Leaves", 2],
+    ["Brahmi", 2],
+    ["Rose Petals", 3],
+    ["Black Cumin (Kalonji)", 4],
+  ] as [string, number][],
   readyToEat: [
     {
       name: "Herbal immunity tea",
-      text: "21 herbs, stevia, goat milk powder and natural tea.",
-      points: ["A blend of 21 herbs", "Stevia, a natural herbal sweetener", "Goat milk powder", "Natural tea powder", "24 ingredients in all", "Planned shelf life: at least 5 years"],
+      text: "A blend of 21 herbs and spices, led by tulsi, ginger, amla and lemongrass.",
+      points: ["21 herbs and spices", "Tulsi, ginger, amla and lemongrass", "With green tea", "Full ingredients below"],
     },
     {
-      name: "Herbal black coffee",
+      name: "Herbal black coffee (made from dried jackfruit seeds)",
       text: "22 herbs, stevia and jackfruit seed coffee powder.",
       points: ["22 herbs", "Stevia, a natural herbal sweetener", "Jackfruit seed coffee powder", "24 ingredients in all"],
     },
     {
       name: "Noodles",
       text: "23 kinds of rice, including bamboo rice, with green jackfruit powder.",
-      points: ["23 kinds of rice, including bamboo rice", "Blended with green jackfruit powder", "A little stevia", "Made by FPOs", "Retort packed"],
+      points: ["23 kinds of rice, including bamboo rice", "Blended with green jackfruit powder", "A little stevia", "Made by FPO (Farmer Producer Organisations)", "Retort packed"],
     },
     {
       name: "Pickle",
       text: "24 dehydrated vegetables, with pepper instead of chilli.",
-      points: ["24 dehydrated vegetables", "No chilli powder", "Pepper powder instead of chilli", "Planned shelf life: 25 years"],
+      points: ["24 dehydrated vegetables", "No chilli powder", "Pepper powder instead of chilli"],
     },
     {
       name: "Dehydrated mixed fruits",
@@ -356,6 +454,14 @@ export const foodRange = {
       points: ["24 dehydrated fruits", "Jackfruit in every mix", "Processed and packed to approved quality standards"],
     },
   ],
+  /** Foods (ready to cook): the same for every product. */
+  foodsDescription: "Millets, rice, wheat, vegetables and fruits produced by Farmer Producer Organisations (FPO). All products are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
+  foodsDetails: [
+    ["Price per product", "₹24"],
+    ["Net weight per product", "100 grams"],
+    ["Product type", "Ready to cook"],
+    ["Packaging", "Retort packaging"],
+  ] as [string, string][],
   readyToCook: [
     { name: "Millets", text: "Dehydrated and retort packed, ready to cook." },
     { name: "Rice", text: "Dehydrated and retort packed, ready to cook." },
@@ -377,20 +483,22 @@ export const bplBenefits = [
 export const retort = {
   what: "Retort packing seals food in a pouch, then cooks it inside the sealed pouch at a high temperature. This kills germs, so the food stays safe and fresh for years without a fridge and without preservatives.",
   benefits: [
-    ["Keeps for years", "At least 5 years for most products, and up to 25 years for the pickle."],
+    ["Keeps for years", "A proposed shelf life of a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process."],
     ["No preservatives", "Heat inside the sealed pouch keeps the food safe, not chemicals."],
     ["No fridge needed", "Store it at room temperature, at home or on the move."],
     ["Taste and goodness", "The food is sealed in, so it keeps its taste and nutrition."],
     ["Light and strong", "Easy to carry, store and send anywhere in the world."],
   ] as [string, string][],
   prepare: [
-    ["Ready to eat and drink", "Put the unopened pack in hot water for a few minutes to warm it. Open it, and it's ready."],
+    ["Ready to eat & drink", "Put the unopened pack in hot water for a few minutes to warm it. Open it, and it's ready."],
     ["Ready to cook", "Open the pack, add hot water as shown on the pack, cover, and wait until it is soft."],
   ] as [string, string][],
 };
 
 /** The E-Generator. */
 export const eGenerator = {
+  image: "/images/site/e-generator-set.png",
+  alt: "An E Gen generator set: a blue and white cabinet with a control panel and power sockets",
   range: "24 kWh to 124 kWh",
   features: [
     "Pure sine wave power, safe for sensitive equipment",
@@ -420,9 +528,9 @@ export const registrations = [
   },
   {
     name: "BPL family",
-    fee: "Free",
-    note: "Then ₹24 for the full Food package, for life",
-    text: "For families below the poverty line. Register with your ration card or other proof, and we verify it.",
+    fee: "₹24",
+    note: "For the full Food package, for life, once your documents are verified",
+    text: "For families below the poverty line. Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.",
     href: "/registration-portal/bpl-family",
   },
 ];
@@ -444,10 +552,10 @@ export const bankDetailsFile = { file: "/assets/bank-details.pdf", size: "97 KB"
 export const homeFaqs = [
   {
     q: "What is Maliakkal International Group Pvt. Ltd?",
-    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food and Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food, ready to eat and drink (food.maliakkalgroup.com), and Foods, ready to cook (foods.maliakkalgroup.com).",
+    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food, ready to eat and drink (food.maliakkalgroup.com), and Foods, ready to cook (foods.maliakkalgroup.com).",
   },
   {
-    q: "Can FPOs supply to Maliakkal Groups?",
+    q: "Can FPO (Farmer Producer Organisations) supply to Maliakkal Groups?",
     a: "Yes. Farmer Producer Organisations are welcome. Register on the tender portal as an FPO, upload your FPO registration certificate, and apply for open FPO tenders for food items. We contact every applicant within 5 days.",
   },
   {
@@ -467,11 +575,11 @@ export const productFaqs = [
   },
   {
     q: "How do BPL families get the package for ₹24?",
-    a: `Register your family online or through a participating church, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
+    a: `Register your family online or through a participating local church under the supervision of our authorised Group 4 Security representatives, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
   },
   {
     q: "How long does the food keep?",
-    a: "At least 5 years for most products, and up to 25 years for the pickle (planned shelf lives). The food is retort packed: sealed in a pouch and heat-treated, so it needs no preservatives and no fridge.",
+    a: "The proposed shelf life is a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process. The food is retort packed: sealed in a pouch and heat-treated, so it needs no preservatives and no fridge.",
   },
   {
     q: "How does AWG Water make water?",
@@ -499,27 +607,23 @@ export const moreFaqs = {
     },
     {
       q: "What does an FPO need to register?",
-      a: "Your FPO's name, registration number and number of farmer members; a team name and contact person; the contact person's photo, qualification and biodata; two referees; and your FPO registration certificate. Add your GST certificate and PAN if you have them, and bank details for EMD refunds.",
+      a: "Your FPO's name, registration number and number of farmer members; a team name and contact person; the contact person's photo, qualification and biodata; two referees; and your FPO registration certificate. Add your GST certificate, PAN, and bank details for EMD refunds.",
     },
     {
-      q: "Can an FPO register without a GSTIN?",
-      a: "Yes, GST is optional when you register. If a tender needs a GSTIN, it says so under 'Who can apply'.",
+      q: "What can FPO (Farmer Producer Organisations) supply?",
+      a: "Our five Food products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food, and raw materials for Foods (millets, rice, wheat, vegetables and fruits) through the Foods raw materials tender. Choose them under 'What you supply' in your registration.",
     },
     {
-      q: "What can FPOs supply?",
-      a: "Only food items, such as rice, wheat, millets, pulses, spices, vegetables, fruit and coconut oil. Choose 'Edible products' and the products you supply in your registration.",
-    },
-    {
-      q: "What price do you pay FPOs?",
-      a: "We buy food products at the production cost plus a 50% profit margin for the producer.",
+      q: "What price do you pay FPO (Farmer Producer Organisations)?",
+      a: "We will provide the verified production cost plus a 50% profit margin.",
     },
     {
       q: "We are a new FPO with no tender experience. Can we apply?",
-      a: "Yes. Choose 'Fresher' in your registration. We review every registration, and new FPOs are welcome.",
+      a: "Yes. Choose 'Fresher' in your registration. We review every registration, and new FPO (Farmer Producer Organisations) are welcome.",
     },
     {
-      q: "How are FPOs paid?",
-      a: "Payment is secured through a Letter of Credit (LC): purchase orders are paid by 100% inland LC. Each tender says whether an EMD or bank guarantee is needed, and how much.",
+      q: "How are FPO (Farmer Producer Organisations) paid?",
+      a: "100% payment is secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms. Each tender says whether an EMD or bank guarantee is needed, and how much.",
     },
   ],
   payments: [
@@ -540,11 +644,11 @@ export const moreFaqs = {
     },
     {
       q: "What do your tenders ask for?",
-      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are two kinds: tenders for FPOs (food items only) and tenders for others (electricity and water), each with its own terms.",
+      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are three kinds, each with its own terms: tenders for FPO (Farmer Producer Organisations) for our five Food products, tenders for Foods raw materials, and tenders for others, such as electricity, water, land, vehicles and machinery.",
     },
     {
       q: "I'm new to tenders. Can I still apply?",
-      a: "Yes. Choose 'Fresher' in your registration. Freshers and experienced vendors, FPOs, companies, firms and individuals can all register.",
+      a: "Yes. Choose 'Fresher' in your registration. Freshers and experienced vendors, FPO (Farmer Producer Organisations), companies, firms and individuals can all register.",
     },
   ],
 };

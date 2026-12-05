@@ -1,55 +1,47 @@
 import { Check } from "lucide-react";
 import { ButtonLink } from "./Button";
-import { tenderTracks } from "@/lib/portal";
+import { tenderTracks, type TenderTrack } from "@/lib/portal";
 
-/** The two kinds of tender side by side, each linking to its own page and terms. */
+const looks: Record<TenderTrack["key"], { card: string; title: string; sub: string; tick: string; text: string; dark: boolean }> = {
+  fpo: { card: "bg-forest text-paper", title: "text-lime", sub: "text-paper", tick: "text-lime", text: "text-paper/80", dark: true },
+  foods: { card: "bg-paper-2 text-forest ring-1 ring-line", title: "text-forest", sub: "text-saffron-2", tick: "text-leaf", text: "text-stone", dark: false },
+  others: { card: "bg-water text-forest", title: "text-forest", sub: "text-leaf", tick: "text-leaf", text: "text-stone", dark: false },
+};
+
+/** The three kinds of tender: the two food tenders side by side, then the wide "Others" card. Each links to its own page and terms. */
 export function TenderTracks({ className = "" }: { className?: string }) {
-  const { fpo, others } = tenderTracks;
   return (
     <section aria-labelledby="tender-tracks" className={className}>
       <div className="container-x py-16 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Tenders</h2>
-          <p className="max-w-[46ch] text-stone">Two kinds of tender. Each has its own terms and conditions.</p>
+          <p className="max-w-[46ch] text-stone">Three kinds of tender. Each has its own terms and conditions.</p>
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <article className="flex flex-col rounded-[2rem] bg-forest p-7 text-paper md:p-10">
-            <h3 className="display text-[clamp(2rem,3.6vw,3rem)] leading-none text-lime">{fpo.name}</h3>
-            <p className="mt-2 text-lg font-semibold">{fpo.sub}</p>
-            <ul className="mt-6 space-y-2.5">
-              {fpo.points.map(([t, d]) => (
-                <li key={t} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
-                  <span>
-                    <strong className="font-semibold">{t}:</strong> <span className="text-paper/80">{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <ButtonLink href={fpo.href} variant="light">See FPO tenders</ButtonLink>
-              <ButtonLink href={`${fpo.href}#terms`} variant="outline-light">Terms and conditions</ButtonLink>
-            </div>
-          </article>
-
-          <article className="flex flex-col rounded-[2rem] bg-water p-7 text-forest md:p-10">
-            <h3 className="display text-[clamp(2rem,3.6vw,3rem)] leading-none">{others.name}</h3>
-            <p className="mt-2 text-lg font-semibold text-leaf">{others.sub}</p>
-            <ul className="mt-6 space-y-2.5">
-              {others.points.map(([t, d]) => (
-                <li key={t} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                  <span>
-                    <strong className="font-semibold">{t}:</strong> <span className="text-stone">{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <ButtonLink href={others.href}>See electricity and water tenders</ButtonLink>
-              <ButtonLink href={`${others.href}#terms`} variant="outline">Terms and conditions</ButtonLink>
-            </div>
-          </article>
+          {Object.values(tenderTracks).map((t) => {
+            const l = looks[t.key];
+            const wide = t.key === "others";
+            return (
+              <article key={t.key} className={`flex flex-col rounded-[2rem] p-7 md:p-10 ${wide ? "lg:col-span-2" : ""} ${l.card}`}>
+                <p className={`font-semibold ${l.sub}`}>{t.sub}</p>
+                <h3 className={`display mt-2 text-[clamp(2rem,3.2vw,2.8rem)] leading-none ${l.title}`}>{t.name}</h3>
+                <ul className={`mt-6 ${wide ? "grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3" : "space-y-3"}`}>
+                  {t.points.map(([p, d]) => (
+                    <li key={p} className="flex gap-2.5">
+                      <Check className={`mt-1 h-4 w-4 shrink-0 ${l.tick}`} aria-hidden />
+                      <span>
+                        <strong className="font-semibold">{p}:</strong> <span className={l.text}>{d}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
+                  <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions</ButtonLink>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

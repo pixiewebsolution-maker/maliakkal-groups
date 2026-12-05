@@ -73,6 +73,7 @@ export async function saveRegistration(_prev: FormState, form: FormData): Promis
     city: v.city ?? null,
     district: v.district ?? null,
     state: v.state ?? null,
+    panchayat: v.panchayat ?? null,
     pincode: v.pincode ?? null,
     dateOfBirth: v.dateOfBirth ?? null,
     qualification: v.qualification ?? null,

@@ -36,6 +36,13 @@
       "when": 1796447631493,
       "tag": "0004_water_category",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796465303383,
+      "tag": "0005_tender_types_and_panchayat",
+      "breakpoints": true
     }
   ]
 }

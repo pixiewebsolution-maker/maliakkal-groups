@@ -1,43 +1,44 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { moreFaqs, site, waLink } from "@/lib/site";
-import { MAX_UPLOAD_MB, REPLY_DAYS } from "@/lib/portal";
+import { MAX_UPLOAD_MB, REPLY_DAYS, foodProducts, tenderTracks } from "@/lib/portal";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 
 export const metadata: Metadata = {
-  title: "Farmer Producer Organisations (FPOs)",
+  title: "FPO (Farmer Producer Organisations)",
   description:
-    "FPOs are at the heart of Maliakkal Groups. We buy food products from Farmer Producer Organisations at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC).",
+    "FPO (Farmer Producer Organisations) are at the heart of Maliakkal Groups. We buy food products from Farmer Producer Organisations at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC).",
   alternates: { canonical: "/fpos" },
 };
 
-/** How we buy from FPOs. */
+/** How we buy from FPO (Farmer Producer Organisations). */
 const terms: [string, string, string][] = [
-  ["Cost + 50%", "Product procurement", "We buy food products at the production cost plus a 50% profit margin for the producer."],
-  ["Food only", "Eligible products", "We buy only food items from FPOs."],
-  ["LC", "Payment security", "Every purchase is paid securely through a Letter of Credit (LC)."],
+  ["Cost + 50%", "Fair price", "We will provide the verified production cost plus a 50% profit margin."],
+  ["Food", "Eligible products", "Our five Food products, ready to eat and drink. Raw materials for Foods have their own tender."],
+  ["LC", "Secure payment", "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms."],
 ];
 
 const why: [string, string][] = [
-  ["Sell straight to us", "No middlemen between your farmers and our Food and Foods range, so more of the price stays with the people who grow it."],
+  ["Sell straight to us", "No middlemen between your farmers and our Food & Foods range, so more of the price stays with the people who grow it."],
   ["One Nation One Price", "We sell at the same fair price in every state, so we buy steadily from farmers' groups across India."],
   ["A fair margin", "The production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."],
-  ["New FPOs welcome", "No tender experience needed: choose 'Fresher' when you register. GST is optional when you register."],
+  ["New FPO (Farmer Producer Organisations) welcome", "No tender experience needed: choose 'Fresher' when you register."],
   ["Help to grow organically", "Through AgriBOI: organic farming practices, farm inputs and seedlings, and the Wednesday Market for local produce."],
   ["A reply within 5 days", `We review every FPO registration and contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
 ];
 
-const supply = ["Rice and other grains", "Wheat and millets", "Pulses", "Spices", "Vegetables and fruit", "Jackfruit", "Coconut oil", "Herbs"];
+const supply = [...foodProducts, "Raw materials for Foods: millets, rice, wheat, vegetables and fruits"];
 
 const steps: [string, string][] = [
   ["Create an account", "With your name, mobile number and email."],
   ["Register your FPO", "Choose 'Farmer Producer Organisation (FPO)' as your type. Add your FPO's registration number, number of farmer members, team and contact person."],
-  ["Upload your documents", `Your FPO registration certificate, the contact person's photo and biodata, and GST and PAN if you have them. PDF, JPG or PNG, up to ${MAX_UPLOAD_MB} MB each.`],
+  ["Upload your documents", `Your FPO registration certificate, the contact person's photo and biodata, your GST certificate and PAN. PDF, JPG or PNG, up to ${MAX_UPLOAD_MB} MB each.`],
   ["Apply for open tenders", "Give your offer and time to finish. Each tender says if an EMD or bank guarantee is needed."],
 ];
 
@@ -46,7 +47,7 @@ export default function FposPage() {
     <>
       <PageHero
         title="Farmer Producer Organisations"
-        intro="FPOs are at the heart of our work. We buy food straight from farmers' groups for Food and Foods, at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."
+        intro="FPO (Farmer Producer Organisations) are at the heart of our work. We buy food straight from farmers' groups for Food & Foods, at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."
         image="/images/site/foods-ready-to-cook-range.webp"
         alt="Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices"
       >
@@ -55,7 +56,7 @@ export default function FposPage() {
       </PageHero>
 
       <section className="container-x pb-16 md:pb-20">
-        <h2 className="sr-only">How we buy from FPOs</h2>
+        <h2 className="sr-only">How we buy from FPO (Farmer Producer Organisations)</h2>
         <dl data-reveal-stagger className="grid gap-4 md:grid-cols-3">
           {terms.map(([v, t, d]) => (
             <div key={t} className="flex flex-col-reverse justify-end gap-2 rounded-[1.5rem] border border-line bg-paper-2 p-7">
@@ -71,7 +72,7 @@ export default function FposPage() {
 
       <section className="bg-forest text-paper">
         <div className="container-x py-20 md:py-28">
-          <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)]">Why FPOs work with us</h2>
+          <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)]">Why FPO (Farmer Producer Organisations) work with us</h2>
           <ul data-reveal-stagger className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
             {why.map(([t, d]) => (
               <li key={t}>
@@ -90,10 +91,13 @@ export default function FposPage() {
             <Image src="/images/site/agriculture-tea.jpg" alt="Rows of green crops on a farm" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
-            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">What FPOs can supply</h2>
+            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">What FPO (Farmer Producer Organisations) can supply</h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
-              Only food items. Choose &lsquo;Edible products&rsquo; and what your members grow or make when you register,
-              and we&apos;ll tell you when a matching tender opens.
+              Our five Food products, through the{" "}
+              <Link href={tenderTracks.fpo.href} className="font-semibold underline decoration-leaf underline-offset-4">FPO tender for Food</Link>
+              , and raw materials for Foods, through the{" "}
+              <Link href={tenderTracks.foods.href} className="font-semibold underline decoration-leaf underline-offset-4">Foods raw materials tender</Link>
+              . Choose them under &lsquo;What you supply&rsquo; when you register, and we&apos;ll tell you when a matching tender opens.
             </p>
             <ul data-reveal-stagger className="mt-8 flex flex-wrap gap-2">
               {supply.map((s) => (

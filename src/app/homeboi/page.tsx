@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const ranges = [
   { t: "iBOI Home", d: "Products for the home." },
   { t: "iBOI Food Products and FMCG", d: "Everyday food and household goods at fair prices." },
-  { t: "iBOI Fresh Chicken and Meat", d: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking." },
+  { t: "iBOI Fresh Chicken & Meat", d: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking." },
 ];
 
 export default function HomeboiPage() {

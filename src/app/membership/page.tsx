@@ -5,9 +5,9 @@ import { ButtonLink } from "@/components/Button";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Membership & Share Investment",
+  title: "Membership Includes Share Investment",
   description:
-    "Individuals aged 24 and above can become members of Maliakkal Groups by buying shares of ₹1,24,000 each. Up to 45% annual profit share, subject to actual profits.",
+    "Individuals aged 24 and above can become members of Maliakkal Groups by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share. Up to 45% annual profit share, subject to actual profits.",
   alternates: { canonical: "/membership" },
 };
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const facts: [string, string, string][] = [
   ["Eligibility", "24+", "Individuals aged 24 years and above can become members."],
   ["Membership", "Shares", "Instead of a membership fee, members buy shares."],
-  ["Share value", "₹1.24 lakh", "₹1,24,000 per share."],
+  ["Proposed share value", "1.24 paise to ₹1.24 lakh", "Per share."],
   ["Shareholders", "1,24,000", "Up to 1,24,000 individuals can invest, with no limit on the number of shares each person buys."],
   ["Payment methods", "Cheque or digital", "Pay by cheque or by digital payment."],
   ["Annual profit share", "Up to 45%", "Subject to actual profits."],
@@ -26,7 +26,7 @@ export default function MembershipPage() {
   return (
     <>
       <SimpleHero
-        title="Membership & Share Investment"
+        title="Membership Includes Share Investment"
         intro="Become a member of Maliakkal Groups by buying shares, and share in the profits of the work that brings fair food, water and power to the people who need them most."
       />
 
@@ -60,7 +60,7 @@ export default function MembershipPage() {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <ButtonLink href={waLink("Hello, I would like to know more about Membership & Share Investment.")} variant="light">
+            <ButtonLink href={waLink("Hello, I would like to know more about membership and share investment.")} variant="light">
               Ask on WhatsApp
             </ButtonLink>
             <ButtonLink href={site.phoneHref} variant="outline-light">Call us</ButtonLink>

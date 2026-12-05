@@ -9,7 +9,7 @@ import { REPLY_DAYS, tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
   title: "Tenders",
-  description: "Open tenders from Maliakkal Groups for food from FPOs, and for electricity and water. Register as a vendor and apply online.",
+  description: "Open tenders from Maliakkal Groups: Food from FPO (Farmer Producer Organisations), raw materials for Foods, and electricity, water, land, vehicles, machinery and more. Register as a vendor and apply online.",
   alternates: { canonical: "/tenders" },
 };
 
@@ -19,22 +19,25 @@ export default function TendersPage() {
       <section className="container-x pt-10 pb-10 md:pt-16">
         <h1 className="rise display max-w-[16ch] text-[clamp(3rem,8vw,6rem)] text-forest">Tenders</h1>
         <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">
-          We buy food items from Farmer Producer Organisations (FPOs), and electricity and water projects from other registered vendors.
-          Purchase orders are paid by 100% inland letter of credit (LC). Register once, then apply for any open
+          We buy our five Food products from FPO (Farmer Producer Organisations), raw materials for Foods from farmers
+          and suppliers, and everything else our projects need, such as electricity, water, land, vehicles and machinery,
+          from other registered vendors. Purchase orders are paid by 100% inland letter of credit (LC). Register once, then apply for any open
           tender. We reply to every application within {REPLY_DAYS} days.
         </p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
           <VendorButtons page="tenders" />
         </div>
         <p className="rise-2 mt-6 text-stone">
-          Each kind of tender has its own terms:{" "}
-          <Link href={tenderTracks.fpo.href} className="font-semibold text-forest underline decoration-leaf underline-offset-4">{tenderTracks.fpo.name}</Link>
-          {" "}and{" "}
-          <Link href={tenderTracks.others.href} className="font-semibold text-forest underline decoration-leaf underline-offset-4">
-            {tenderTracks.others.name} ({tenderTracks.others.sub})
-          </Link>
-          .
+          Each kind of tender has its own page and terms:
         </p>
+        <ul className="rise-2 mt-2 space-y-1 text-stone">
+          {Object.values(tenderTracks).map((t) => (
+            <li key={t.key}>
+              <Link href={t.href} className="font-semibold text-forest underline decoration-leaf underline-offset-4">{t.name}</Link>
+              {" "}({t.sub})
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="container-x pb-20">

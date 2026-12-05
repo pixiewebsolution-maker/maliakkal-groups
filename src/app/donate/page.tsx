@@ -43,7 +43,7 @@ export default function DonatePage() {
             </p>
             <div className="rise-2 mt-8 flex flex-wrap gap-3">
               <ButtonLink href={waLink("Hello, I would like to make a donation. Please send me the payment link.")} variant="donate" className="px-8 py-4 text-lg">
-                Donate now for Food and Foods for deserving poor families
+                Donate now for Food & Foods for deserving poor families
               </ButtonLink>
               <ButtonLink href="#bank" variant="outline-light" className="px-8 py-4 text-lg">
                 Pay by bank or cheque

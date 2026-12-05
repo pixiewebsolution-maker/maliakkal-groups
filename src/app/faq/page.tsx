@@ -7,7 +7,7 @@ import { productFaqs, homeFaqs, moreFaqs, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Questions and answers",
   description:
-    "Answers about Maliakkal Groups, donations, registrations, food, AWG Water, the E-Generator, tenders and FPOs.",
+    "Answers about Maliakkal Groups, donations, registrations, food, AWG Water, the E-Generator, tenders and FPO (Farmer Producer Organisations).",
   alternates: { canonical: "/faq" },
 };
 
@@ -16,14 +16,14 @@ const groups = [
   { id: "payments", title: "Payments and fees", items: moreFaqs.payments },
   { id: "products", title: "Food, water and power", items: productFaqs },
   { id: "accounts", title: "Tenders and the portal", items: moreFaqs.accounts },
-  { id: "fpos", title: "Farmer Producer Organisations (FPOs)", items: moreFaqs.fpos },
+  { id: "fpos", title: "FPO (Farmer Producer Organisations)", items: moreFaqs.fpos },
 ];
 
 export default function FaqPage() {
   return (
     <>
       <SimpleHero
-        title="Questions and answers"
+        title="Questions & answers"
         intro={<p>Short answers to the questions we hear most. If yours is not here, ask us on WhatsApp.</p>}
       >
         <ButtonLink href={site.whatsappHref}>Ask on WhatsApp</ButtonLink>

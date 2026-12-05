@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { ChartLine, HandCoins, HeartHandshake } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
-import { site, waLink } from "@/lib/site";
+import { eGenerator, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Power project",
@@ -31,8 +31,8 @@ export default function PowerPage() {
             <HandCoins className="h-8 w-8 text-lime" aria-hidden />
             <h2 className="display mt-4 text-4xl">Investor shares</h2>
             <p className="mt-3 text-paper/80">
-              Take part in the Power project by buying shares. The share terms are being finalised, so tell us you&apos;re
-              interested and we&apos;ll contact you as soon as they&apos;re ready.
+              Take part in the Power project by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share. The share terms
+              are being finalised, so tell us you&apos;re interested and we&apos;ll contact you as soon as they&apos;re ready.
             </p>
             <div className="mt-auto flex flex-wrap gap-3 pt-8">
               <ButtonLink href={waLink("Hello, I am interested in investor shares in the Power project.")} variant="light">
@@ -71,12 +71,28 @@ export default function PowerPage() {
           </article>
         </div>
 
+        <article id="e-generator" className="shadow-card mt-6 grid scroll-mt-28 overflow-hidden rounded-[2rem] bg-paper-2 lg:grid-cols-[1fr_1.1fr]">
+          <div className="relative aspect-[4/3] bg-white">
+            <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain p-6" />
+          </div>
+          <div className="flex flex-col justify-center p-7 md:p-12">
+            <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">E-Generator</h2>
+            <p className="mt-1 text-lg font-semibold text-leaf">{eGenerator.range} available</p>
+            <p className="mt-4 max-w-[52ch] text-lg text-stone">
+              A silent, battery-powered generator that replaces diesel. It takes over the moment the power goes, makes no
+              fumes or noise, and charges from the grid or from solar panels.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/projects/e-generator">See the E-Generator</ButtonLink>
+              <ButtonLink href={waLink("Hello, I would like a quote for the E-Generator.")} variant="outline">
+                Ask for a quote
+              </ButtonLink>
+            </div>
+          </div>
+        </article>
+
         <p className="mt-10 max-w-[60ch] text-stone">
-          Looking for a generator?{" "}
-          <Link href="/projects/e-generator" className="font-semibold text-forest underline decoration-leaf underline-offset-4">
-            See the E-Generator
-          </Link>
-          , our silent battery generator that replaces diesel. Questions? Call or WhatsApp{" "}
+          Questions? Call or WhatsApp{" "}
           <a href={site.phoneHref} className="font-semibold whitespace-nowrap text-forest underline decoration-leaf underline-offset-4">
             {site.phone}
           </a>

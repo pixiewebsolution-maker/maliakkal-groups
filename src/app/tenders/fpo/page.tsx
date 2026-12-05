@@ -3,8 +3,9 @@ import { TenderTrackPage } from "@/components/TenderTrackPage";
 import { tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
-  title: "Tender for FPOs",
-  description: "Tenders for food items from Farmer Producer Organisations (FPOs): production cost + 50% profit margin, paid by Letter of Credit. Terms and conditions.",
+  title: "Tender for FPO (Farmer Producer Organisation): Food",
+  description:
+    "Tenders for FPO (Farmer Producer Organisations) to make our five Food products, ready to eat and drink: verified production cost plus a 50% profit margin, paid through an Inland Letter of Credit. Terms and conditions.",
   alternates: { canonical: tenderTracks.fpo.href },
 };
 

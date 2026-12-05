@@ -25,7 +25,7 @@ const yn = (v: boolean | null) => (v === null ? null : v ? "Yes" : "No");
 
 /** Read-only view of a registration, for the vendor after submitting and for admins. */
 export function RegistrationSummary({ profile: p, referees }: { profile: Profile; referees: Referee[] }) {
-  const address = [p.addressLine1, p.addressLine2, p.city, p.district, p.state, p.pincode].filter(Boolean).join(", ");
+  const address = [p.addressLine1, p.addressLine2, p.city, p.pincode].filter(Boolean).join(", ");
   return (
     <div className="space-y-5">
       <Group
@@ -51,6 +51,9 @@ export function RegistrationSummary({ profile: p, referees }: { profile: Profile
           ["WhatsApp", p.whatsapp],
           ["Alternate phone", p.alternatePhone],
           ["Address", address],
+          ["State", p.state],
+          ["District", p.district],
+          ["Panchayat", p.panchayat],
           ["Contact by", p.preferredContact.map((c) => contactChannels[c]).join(", ")],
         ]}
       />

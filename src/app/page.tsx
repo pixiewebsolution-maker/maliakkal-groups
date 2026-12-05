@@ -8,23 +8,16 @@ import { Marquee } from "@/components/Marquee";
 import { CountUp } from "@/components/CountUp";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
-import { divisions, eGenerator, foodRange, homeFaqs, photo, projectTeam, registrations, sectors, site, waLink, waterGenerator, img } from "@/lib/site";
+import { ProjectTeam } from "@/components/ProjectTeam";
+import { PhoneBig } from "@/components/PhoneBig";
+import { divisions, eGenerator, foodRange, homeFaqs, photo, registrations, sectors, shares, site, waLink, waterGenerator, img } from "@/lib/site";
 
 const tenderRegistration = {
   name: "Tender registration",
-  fee: "Free",
-  note: "Then ₹2,024 + 18% GST for each tender you apply for",
-  text: "For Farmer Producer Organisations (FPOs), farmers' groups and vendors who supply food items, or electricity and water.",
+  fee: "₹2,024 + GST",
+  note: "For each tender you apply for, paid online (₹2,388.32 with 18% GST)",
+  text: "For FPO (Farmer Producer Organisations), farmers' groups and vendors who supply Food products, raw materials for Foods, or electricity, water, land, vehicles, machinery and other needs.",
   href: "/registration-portal",
-};
-
-const membership = {
-  name: "Membership",
-  fee: "₹1,24,000",
-  note: "a share. Application forms open soon",
-  text: "Individuals aged 24 and above can become members by buying shares, with up to 45% annual profit share, subject to actual profits.",
-  href: "/membership",
-  cta: "Learn more",
 };
 
 export default function Home() {
@@ -34,30 +27,26 @@ export default function Home() {
       <section className="container-x grid items-center gap-10 pt-8 pb-14 md:pt-12 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-10 lg:pb-24">
         <div>
           <h1 className="rise display text-[clamp(2.9rem,5.4vw,5.4rem)] text-balance text-forest">
-            Food, Foods, Water and Power for poor families
+            Food &amp; Foods, Power &amp; Water for public
           </h1>
-          <p className="rise-1 mt-6 max-w-[48ch] text-lg text-stone">
-            Food is ready to eat and drink. Foods is ready to cook. We also make clean drinking water and power. A poor
-            family gets the full Food package for just ₹24. Everyone else pays one fair price.
+          <p className="rise-1 mt-6 max-w-[50ch] text-lg text-stone">
+            Food is ready to eat and drink. Foods is ready to cook. We also make clean, alkaline drinking water from the
+            air, and power. Our aim is one complete meal for everyone, especially poor families, who get the full Food
+            package for just ₹24.
           </p>
           <div className="rise-2 mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href="/divisions">See what we do</ButtonLink>
-            <ButtonLink href="/donate" variant="donate">Donate</ButtonLink>
+            <ButtonLink
+              href={waLink("Hello, I would like to buy Food packages and donate them to families in need.")}
+              variant="donate"
+            >
+              Purchase &amp; Donate Food &amp; Foods
+            </ButtonLink>
           </div>
-          <p className="rise-2 mt-3 max-w-[48ch] text-sm text-stone">
-            Every donation buys Food or Foods for poor families.
+          <p className="rise-2 mt-3 max-w-[50ch] text-sm text-stone">
+            Buy Food packages and give them to families in need yourself.
           </p>
-          <div className="rise-3 mt-8 grid gap-2 border-t border-line pt-6 text-[0.98rem] sm:grid-cols-2 sm:gap-6">
-            <Link href="/registration-portal/bpl-family" className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-              Is your family poor? Register for ₹24 Food
-            </Link>
-            <p className="text-stone">
-              Call or WhatsApp{" "}
-              <a href={site.phoneHref} className="font-semibold whitespace-nowrap text-forest underline decoration-leaf decoration-2 underline-offset-4">
-                {site.phone}
-              </a>
-            </p>
-          </div>
+          <PhoneBig className="rise-3 mt-8 border-t border-line pt-6" />
         </div>
         <div className="rise-2 relative mx-auto w-full max-w-[40rem]">
           <div aria-hidden className="absolute inset-x-[8%] top-[12%] bottom-0 -z-10 rounded-[2rem] bg-leaf/15 blur-2xl" />
@@ -71,7 +60,7 @@ export default function Home() {
 
       <Marquee
         label="Our divisions"
-        items={["Food and Foods 24", "One Nation One Price 24", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
+        items={["Food & Foods", "One Nation One Price", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
       />
 
       {/* Who we are */}
@@ -83,30 +72,23 @@ export default function Home() {
           <div className="flex flex-col justify-center">
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Who we are</h2>
             <p data-reveal className="mt-6 max-w-[60ch] text-lg">
-              We are committed to building a healthier, more equitable world by producing and delivering natural,
-              organic food products free from harmful chemicals. Through our <strong className="text-forest">One Nation, One Price</strong>{" "}
-              initiative, we aim to make quality food accessible to everyone at a uniform price, both across India
-              and internationally.
+              We make natural, organic food with no harmful chemicals. With{" "}
+              <strong className="text-forest">One Nation, One Price</strong>, good food costs the same for everyone, in
+              India and abroad.
             </p>
             <p data-reveal className="mt-4 max-w-[60ch] text-stone">
-              Our mission extends beyond food production and distribution. We are dedicated to supporting economically
-              disadvantaged families, including those below the poverty line (BPL), by providing essential food
-              supplies and nutritious meals. Through our ₹24 initiative, eligible families can receive a meal or
-              essential food products for just ₹24. This support is intended to continue throughout their lifetime,
-              subject to the submission and verification of the necessary eligibility documents.
+              We help poor families, including BPL families, with food that builds immunity and good health. Once their
+              documents are checked, this help continues for life.
             </p>
             <p data-reveal className="mt-4 max-w-[60ch] text-stone">
-              We believe that access to healthy and affordable food should not be limited by financial circumstances
-              or technological barriers. Individuals who are unable to register online can access our services
-              through participating local churches, ensuring that our initiative reaches those who need it most.
+              Charity is at the heart of our work. We want everyone to have healthy food they can afford. You can also
+              join us by buying shares.
             </p>
             <p data-reveal className="mt-4 max-w-[60ch] text-stone">
-              Our operations are managed and coordinated by the Group 4S team, working towards a sustainable,
-              inclusive and hunger-free society.
+              Can&apos;t register online? A participating local church will help you. Our work is managed by the Group 4S
+              team, for a fair and hunger-free society.
             </p>
-            <p data-reveal className="display mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">
-              One Nation. One Price. Healthy Food for All.
-            </p>
+            <p data-reveal className="display mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Nation. One Price.</p>
             <dl data-reveal-stagger className="mt-10 grid grid-cols-3 gap-x-8 gap-y-6 border-t border-line pt-8">
               {[
                 [String(site.founded), "Serving since"],
@@ -126,44 +108,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Food and Foods */}
+      {/* Food & Foods */}
       <section className="container-x py-20 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 data-reveal className="display max-w-[12ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Food and Foods</h2>
-          <p className="max-w-[48ch] text-stone">
-            Made with more than 22 herbs that build immunity, and retort packed to keep for years with no
-            preservatives. Fully organic and chemical-free.{" "}
-            <Link href="/projects/food#retort" className="font-semibold text-forest underline decoration-leaf underline-offset-4">
+          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
+          <div className="max-w-[50ch] text-lg text-stone md:text-xl">
+            <p>
+              Food &amp; Foods are packed with <strong className="text-forest">retort technology</strong>: each pack is
+              sealed, then heated inside the seal to kill germs, so the food stays safe without preservatives or a fridge.
+            </p>
+            <p className="mt-3">
+              They are made with more than 22 herbs that build immunity, and are fully organic and chemical-free.
+            </p>
+            <p className="mt-3 font-semibold text-forest">{foodRange.shelfLife.text}</p>
+            <Link href="/projects/food#retort" className="mt-3 inline-block font-semibold text-forest underline decoration-leaf underline-offset-4">
               How retort packing works
             </Link>
-          </p>
+          </div>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
-            { name: "Food", kind: "Ready to eat and drink", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "Five products at ₹24 each, sold together in a bucket for ₹124. Retort packed to keep for years, at the same price worldwide." },
-            { name: "Foods", kind: "Ready to cook", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Made by FPOs. Dehydrated, then retort packed. Just add hot water to cook." },
+            { name: "Food", kind: "Ready to eat & drink", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹24 each, ₹124 for the bucket, at the same price worldwide." },
+            { name: "Foods", kind: "Ready to cook", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Produced by Farmer Producer Organisations (FPO). Dehydrated and retort packed. ₹24 for each 100 g product." },
           ].map((r) => (
             <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
               <div className="relative aspect-[3/2]">
                 <Image src={r.image} alt={r.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-7 md:p-9">
-                <h3 className="display text-4xl text-forest">{r.name}</h3>
-                <p className="mt-1 font-semibold text-leaf">{r.kind}</p>
-                <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <h3 className="display text-5xl text-forest">{r.name}</h3>
+                <p className="mt-1 text-lg font-semibold text-leaf">{r.kind}</p>
+                <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {r.items.map((i) => (
-                    <li key={i.name} className="flex gap-2.5">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                    <li key={i.name} className="flex gap-3">
+                      <Check className="mt-1.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />
                       <span>
-                        <span className="block font-semibold text-forest">{i.name}</span>
-                        <span className="text-sm text-stone">{i.text}</span>
+                        <span className="block text-lg font-semibold text-forest">{i.name}</span>
+                        <span className="text-stone">{i.text}</span>
                       </span>
                     </li>
                   ))}
                 </ul>
-                {r.note ? <p className="mt-6 rounded-[1.25rem] bg-lime/25 p-4 text-forest">{r.note}</p> : null}
+                {r.note ? <p className="mt-6 rounded-[1.25rem] bg-lime/25 p-5 text-lg text-forest">{r.note}</p> : null}
                 <div className="mt-auto pt-7">
-                  <Link href={r.href} className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
+                  <Link href={r.href} className="text-lg font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
                     More about {r.name}
                   </Link>
                 </div>
@@ -171,19 +159,29 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div data-reveal className="mt-6 grid gap-6 rounded-[2rem] bg-forest p-7 text-paper md:p-9 lg:grid-cols-[auto_auto_1fr] lg:items-center lg:gap-12">
-          <p>
-            <span className="display block text-5xl text-lime">₹{foodRange.price}</span>
-            <span className="text-paper/75">the full package: five products at ₹24 each, plus ₹4 for the bucket</span>
-          </p>
-          <p>
-            <span className="display block text-5xl text-lime">₹{foodRange.bplPrice}</span>
-            <span className="text-paper/75">the full package for registered BPL families</span>
-          </p>
-          <div className="lg:justify-self-end">
-            <p className="max-w-[40ch] text-paper/80">Register online or through a participating local church.</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <ButtonLink href="/projects/food" variant="light">See Food and Foods</ButtonLink>
+        <div data-reveal className="mt-6 grid overflow-hidden rounded-[2rem] bg-forest text-lg text-paper md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+          <div className="relative aspect-[1122/1402] md:aspect-auto md:min-h-full">
+            <Image src={foodRange.bucket.image} alt={foodRange.bucket.alt} fill sizes="(min-width: 768px) 38vw, 100vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col justify-center p-7 md:p-10">
+            <h3 className="display text-[clamp(2rem,3.4vw,3rem)] text-lime">One bucket, one meal</h3>
+            <p className="mt-3 max-w-[48ch] text-paper/85">
+              Food &amp; Foods are given out in this bucket. It contains five varieties of packed food, sufficient for{" "}
+              <strong className="text-paper">a single meal</strong>.
+            </p>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+              <p>
+                <span className="display block text-6xl text-lime">₹{foodRange.price}</span>
+                <span className="text-paper/80">the full Food package: five products at ₹24 each, plus ₹4 for the bucket</span>
+              </p>
+              <p>
+                <span className="display block text-6xl text-lime">₹{foodRange.bplPrice}</span>
+                <span className="text-paper/80">the full Food package for registered BPL families</span>
+              </p>
+            </div>
+            <p className="mt-6 max-w-[52ch] text-paper/85">Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href="/projects/food" variant="light">See Food &amp; Foods</ButtonLink>
               <ButtonLink href="/registration-portal/bpl-family" variant="outline-light">Register a BPL family</ButtonLink>
             </div>
           </div>
@@ -208,9 +206,11 @@ export default function Home() {
               >
                 <span className="display text-[clamp(2rem,3.6vw,3rem)] text-forest transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-leaf">
                   {d.name}
-                  <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3 py-1.5 align-middle text-xl leading-none whitespace-nowrap text-white">
-                    {d.badge}
-                  </span>
+                  {d.badge ? (
+                    <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3 py-1.5 align-middle text-xl leading-none whitespace-nowrap text-white">
+                      {d.badge}
+                    </span>
+                  ) : null}
                   {d.org ? <span className="mt-1 block text-[0.6em] text-leaf">{d.org}</span> : null}
                 </span>
                 <span className="max-w-[46ch] text-stone">{d.summary}</span>
@@ -223,17 +223,29 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* FPOs */}
+      {/* FPO (Farmer Producer Organisations) */}
       <section className="container-x pb-20 md:pb-28">
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
           <div className="p-8 md:p-14">
             <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,4rem)]">Farmer Producer Organisations</h2>
-            <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/80">
-              FPOs are at the heart of our work. We buy food straight from farmers&apos; groups for Food and Foods, at the
-              production cost plus a 50% profit margin for the producer, so the people who grow our food keep a fair share.
+            <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
+              Farmer Producer Organisations (FPO) are at the heart of our work. We procure products directly from
+              farmers&apos; organisations for our Food &amp; Foods initiatives.
             </p>
+            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
+              We will provide the verified production cost plus a 50% profit margin to the producer, ensuring fair
+              compensation for farmers. All production costs must be disclosed transparently and supported by the
+              necessary documentation.
+            </p>
+            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">Payments will be processed securely through banks.</p>
             <ul data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
-              {["Production cost + 50% profit margin", "Food items only", "Paid securely through a Letter of Credit (LC)", "New FPOs welcome, GST optional"].map((t) => (
+              {[
+                "We will provide production cost + 50% profit margin.",
+                "Transparent disclosure of production costs.",
+                "Food items only.",
+                "Secure payments through banks.",
+                "New FPO (Farmer Producer Organisations) are welcome.",
+              ].map((t) => (
                 <li key={t} className="flex gap-2.5">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
                   {t}
@@ -242,7 +254,7 @@ export default function Home() {
             </ul>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/register" variant="light">Register your FPO</ButtonLink>
-              <ButtonLink href="/fpos" variant="outline-light">Why FPOs work with us</ButtonLink>
+              <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
             </div>
           </div>
           <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
@@ -251,26 +263,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Fresh and Alkaline Water Project from Air */}
+      {/* Fresh & Alkaline Water Project from Air */}
       <section className="bg-water">
         <div className="container-x py-20 md:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Fresh and Alkaline Water Project from Air</h2>
+            <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Fresh & Alkaline Water Project from Air</h2>
             <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>Project report</ButtonLink>
           </div>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
             <article data-reveal className="shadow-card overflow-hidden rounded-[2rem] bg-paper-2">
-              <div data-reveal="zoom" className="relative aspect-[949/594] bg-[#cde6f6]">
-                <Image src="/images/site/water-generator.jpg" alt="Three AWG Water machines: 1000, 500 and 100 litres a day" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+              <div data-reveal="zoom" className="relative aspect-[8/5]">
+                <Image src={waterGenerator.image} alt={waterGenerator.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
               </div>
               <div className="p-7 md:p-10">
                 <h3 className="display text-4xl text-forest">Drinking water made from the air</h3>
                 <p data-reveal className="mt-4 max-w-[56ch] text-stone">
-                  Our AWG Water machines make safe drinking water from the atmosphere, with no well, river or
-                  pipeline. Local people we train treat it, make it alkaline and bottle it. Families earn a steady
-                  income, and waterborne illness falls.
+                  Our AWG Water machines use <strong className="text-forest">atmospheric water generation</strong>: they
+                  draw in air, cool it until its moisture turns into water, then filter and treat it. No well, river or
+                  pipeline is needed. Local people we train make the water alkaline and bottle it, so families earn a
+                  steady income and waterborne illness falls.
                 </p>
+                <ol className="mt-6 grid gap-2 sm:grid-cols-4">
+                  {waterGenerator.technology.map(([t], i) => (
+                    <li key={t} className="rounded-xl bg-water px-3 py-2.5 text-sm font-semibold text-forest">
+                      <span className="mr-1.5 text-leaf">{i + 1}</span>
+                      {t}
+                    </li>
+                  ))}
+                </ol>
                 <ul data-reveal-stagger className="mt-6 grid gap-2 sm:grid-cols-2">
                   {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
                     <li key={t} className="flex gap-2.5">
@@ -315,7 +336,7 @@ export default function Home() {
       <section className="container-x py-20 md:py-28">
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 lg:grid-cols-[1fr_1.1fr]">
           <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
-            <Image src="/images/site/power-wind-solar.webp" alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="bg-white object-contain p-6" />
           </div>
           <div className="p-7 md:p-12">
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">E‑Generator</h2>
@@ -339,46 +360,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sectors */}
+      {/* Who runs the projects */}
       <section className="bg-forest text-paper">
         <div className="container-x py-20 md:py-28">
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-            <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)]">Our four main projects</h2>
-            <p className="max-w-[50ch] text-paper/75 lg:justify-self-end">
-              Food, Foods, Power and Water: four things every family needs every day.
+          <div>
+            <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">Who runs the projects</h2>
+            <p className="mt-3 max-w-[52ch] text-paper/75">
+              Four partners share the work, from the farm to the family. Each has its own role and responsibilities.
             </p>
-          </div>
-          <ul data-reveal-stagger className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
-            {sectors.map((s) => (
-              <li key={s.name}>
-                <Link href={s.href} className="group block">
-                  <div data-reveal="zoom" className="relative aspect-[3/2] overflow-hidden rounded-[1.5rem]">
-                    <Image src={img(s.image, 800)} alt={s.alt} fill sizes="(min-width: 1280px) 23vw, (min-width: 640px) 45vw, 100vw" className={`transition-transform duration-700 ease-out group-hover:scale-105 ${"fit" in s ? "bg-[#cde6f6] object-contain" : "object-cover"}`} />
-                  </div>
-                  <h3 className="mt-5 text-lime">
-                    <span className="display block text-3xl">{s.name}</span>
-                    <span className="block font-semibold break-all text-paper group-hover:underline">{s.web}</span>
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold tracking-wide text-paper/60">{s.kind}</p>
-                  <p className="mt-2 max-w-[38ch] text-paper/75">{s.text}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-20 grid gap-8 border-t border-paper/15 pt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">Who runs the projects</h2>
-              <p className="mt-3 max-w-[40ch] text-paper/75">Four partners share the work, from the farm to the family.</p>
+            <div className="mt-8">
+              <ProjectTeam dark />
             </div>
-            <dl className="divide-y divide-paper/15 border-y border-paper/15">
-              {projectTeam.map(([role, org]) => (
-                <div key={role} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
-                  <dt className="text-paper/70">{role}</dt>
-                  <dd className="text-lg font-semibold text-lime">{org}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>
@@ -394,9 +386,9 @@ export default function Home() {
               charitable work, directing donations and the group&apos;s resources to families who need safe drinking
               water, fair food prices and care.
             </p>
+            <PhoneBig className="mt-8 border-t border-line pt-6" />
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/about">Meet the group</ButtonLink>
-              <ButtonLink href={site.phoneHref} variant="outline">Call or WhatsApp {site.phone}</ButtonLink>
             </div>
           </div>
         </div>
@@ -408,13 +400,13 @@ export default function Home() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Work with us</h2>
             <p data-reveal className="mt-6 max-w-[46ch] text-lg text-stone">
-              Register your FPO or business and supply us through our tenders, join the Advisory Board, or register a
-              family below the poverty line.
+              Supply us through our tenders, join the Advisory Board, register a family below the poverty line, or
+              invest in shares.
             </p>
             <ol data-reveal-stagger className="mt-10 space-y-6">
               {[
-                ["Choose your registration", "Tender registration, the Advisory Board, or a BPL family."],
-                ["Pay the registration fee", "For tenders: ₹2,024 + 18% GST for each tender you apply for, paid online. Advisory Board: ₹2,024 after we confirm. BPL families register free."],
+                ["Choose how to take part", "Tender registration, the Advisory Board, a BPL family, or share investment."],
+                ["Pay the fee", "For tenders: ₹2,024 + 18% GST for each tender you apply for, paid online. Advisory Board: ₹2,024 after we confirm."],
                 ["Hear back from our team", "We review every application and call you with next steps."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-5">
@@ -428,7 +420,7 @@ export default function Home() {
             </ol>
           </div>
           <ul data-reveal-stagger className="grid content-start gap-4">
-            {[tenderRegistration, ...registrations, membership].map((r) => (
+            {[tenderRegistration, ...registrations].map((r) => (
               <li key={r.name}>
                 <Link href={r.href} className="lift group block rounded-[1.5rem] border border-line bg-paper-2 p-7 hover:border-leaf/50">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -438,11 +430,32 @@ export default function Home() {
                   <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
                   <p className="mt-2 text-sm text-stone/80">{r.note}</p>
                   <span className="mt-4 inline-block font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-                    {"cta" in r ? String(r.cta) : "Register"}
+                    Register
                   </span>
                 </Link>
               </li>
             ))}
+            <li id="shares" className="scroll-mt-28 rounded-[1.5rem] bg-forest p-7 text-paper">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <h3 className="display text-3xl text-lime">Share investment</h3>
+                <p className="display text-3xl">From 1.24 paise</p>
+              </div>
+              <p className="mt-3 max-w-[52ch] text-paper/85">
+                Take part in our projects by investing in shares. {shares.text}
+              </p>
+              <dl className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {shares.facts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-sm text-paper/70">{k}</dt>
+                    <dd className="font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href={waLink(shares.interestText)} variant="light">I&apos;m interested in shares</ButtonLink>
+                <ButtonLink href="/membership" variant="outline-light">Membership includes share investment</ButtonLink>
+              </div>
+            </li>
           </ul>
         </div>
       </section>
@@ -484,7 +497,7 @@ export default function Home() {
                 more packs in the hands of a family that needs them.
               </p>
               <ButtonLink href="/donate" variant="donate" className="shrink-0 px-8 py-4 text-center text-lg">
-                Donate now for Food and Foods for deserving poor families
+                Donate now for Food & Foods for deserving poor families
               </ButtonLink>
             </div>
           </div>

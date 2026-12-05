@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Shipping, cancellation and refunds",
+  title: "Shipping, cancellation & refunds",
   description: "How Maliakkal Groups ships orders, and how cancellations, returns and refunds work.",
   alternates: { canonical: "/refunds" },
 };
@@ -13,7 +13,7 @@ const link = "font-semibold text-forest underline decoration-leaf decoration-2 u
 export default function RefundsPage() {
   return (
     <LegalPage
-      title="Shipping, cancellation and refunds"
+      title="Shipping, cancellation & refunds"
       updated="December 2026"
       intro={
         <p>

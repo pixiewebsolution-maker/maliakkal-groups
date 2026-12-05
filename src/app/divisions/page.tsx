@@ -7,7 +7,7 @@ import { divisions, waLink, img } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our divisions",
   description:
-    "Food and Foods 24, One Nation One Price 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd.",
+    "Food & Foods 24, One Nation One Price 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd.",
   alternates: { canonical: "/divisions" },
 };
 
@@ -29,7 +29,7 @@ export default function DivisionsPage() {
                   className="inline-flex items-stretch overflow-hidden rounded-full border border-forest/15 bg-paper-2 text-sm font-semibold whitespace-nowrap text-forest transition-colors hover:border-leaf sm:text-base"
                 >
                   <span className="px-3 py-2 sm:px-4">{d.name}</span>
-                  <span className="display grid place-items-center bg-leaf px-3 text-white">{d.badge}</span>
+                  {d.badge ? <span className="display grid place-items-center bg-leaf px-3 text-white">{d.badge}</span> : null}
                   {d.org ? <span className="px-3 py-2 sm:px-4">{d.org}</span> : null}
                 </a>
               </li>
@@ -59,9 +59,11 @@ export default function DivisionsPage() {
               <div className="flex flex-col justify-center p-8 md:p-14">
                 <h2 className={`display text-[clamp(2.4rem,4.5vw,3.8rem)] ${dark ? "text-paper" : "text-forest"}`}>
                   {d.name}
-                  <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3.5 py-1.5 align-middle text-2xl leading-none whitespace-nowrap text-white">
-                    {d.badge}
-                  </span>
+                  {d.badge ? (
+                    <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3.5 py-1.5 align-middle text-2xl leading-none whitespace-nowrap text-white">
+                      {d.badge}
+                    </span>
+                  ) : null}
                   {d.org ? <span className={`mt-2 block text-[0.6em] ${dark ? "text-lime" : "text-leaf"}`}>{d.org}</span> : null}
                 </h2>
                 <p className={`mt-5 max-w-[52ch] text-lg ${dark ? "text-paper/80" : "text-stone"}`}>{d.body}</p>

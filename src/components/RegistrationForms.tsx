@@ -114,7 +114,7 @@ export function AdvisorForm() {
       </section>
 
       <section className={box}>
-        <h2 className="display text-3xl text-forest">Terms and conditions</h2>
+        <h2 className="display text-3xl text-forest">Terms &amp; conditions</h2>
         <Agree name="terms" error={e.terms}>
           I have read, understood and agree to the{" "}
           <a href="#terms" className="font-semibold underline decoration-leaf underline-offset-4">

@@ -29,6 +29,12 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Slightly larger text on tablets and computers, so headings and content are easier to read. */
+  @media (min-width: 768px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
   body {
     background: var(--color-paper);
     color: var(--color-ink);

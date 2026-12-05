@@ -51,7 +51,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-6">
       <FormMessage state={state} />
 
-      <Section id="organisation" title="Organisation and team" intro="Tell us who is applying. FPOs, companies, firms, societies and individuals can all register.">
+      <Section id="organisation" title="Organisation and team" intro="Tell us who is applying. FPO (Farmer Producer Organisations), companies, firms, societies and individuals can all register.">
         <SelectField
           name="applicantType"
           label="Type of applicant"
@@ -76,7 +76,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
         {type === "fpo" ? (
           <TextField name="fpoMemberCount" label="Farmer members" type="number" min={1} inputMode="numeric" defaultValue={s("fpoMemberCount")} error={e.fpoMemberCount} />
         ) : null}
-        <TextField name="gstNumber" label="GSTIN" hint="15 characters. Upload the GST certificate below." optional defaultValue={s("gstNumber")} error={e.gstNumber} inputClassName="uppercase" maxLength={15} />
+        <TextField name="gstNumber" label="GSTIN" hint="15 characters. Upload the GST certificate below." defaultValue={s("gstNumber")} error={e.gstNumber} inputClassName="uppercase" maxLength={15} />
         <TextField name="panNumber" label="PAN" optional defaultValue={s("panNumber")} error={e.panNumber} inputClassName="uppercase" maxLength={10} />
       </Section>
 
@@ -89,9 +89,16 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
         <div className="hidden md:block" />
         <TextField name="addressLine1" label="Postal address" defaultValue={s("addressLine1")} error={e.addressLine1} autoComplete="address-line1" className={full} />
         <TextField name="addressLine2" label="Address line 2" optional defaultValue={s("addressLine2")} error={e.addressLine2} autoComplete="address-line2" className={full} />
-        <TextField name="city" label="Town or city" defaultValue={s("city")} error={e.city} autoComplete="address-level2" />
-        <TextField name="district" label="District" defaultValue={s("district")} error={e.district} />
         <TextField name="state" label="State" defaultValue={s("state")} error={e.state} autoComplete="address-level1" />
+        <TextField name="district" label="District" defaultValue={s("district")} error={e.district} />
+        <TextField
+          name="panchayat"
+          label="Panchayat"
+          hint="In a town, write your municipality or corporation."
+          defaultValue={s("panchayat")}
+          error={e.panchayat}
+        />
+        <TextField name="city" label="Town or city" defaultValue={s("city")} error={e.city} autoComplete="address-level2" />
         <TextField name="pincode" label="PIN code" inputMode="numeric" maxLength={6} defaultValue={s("pincode")} error={e.pincode} autoComplete="postal-code" />
         <ChoiceGroup
           name="preferredContact"
@@ -157,7 +164,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
           name="productCategories"
           type="checkbox"
           label="Products"
-          hint="FPO tenders are for food items. Other tenders are for electricity and water."
+          hint="FPO tenders are for our five Food products. Foods tenders are for raw materials. Other tenders cover everything else."
           options={Object.entries(productCategories)}
           defaultValue={a("productCategories")}
           error={e.productCategories}

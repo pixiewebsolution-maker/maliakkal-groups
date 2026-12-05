@@ -41,7 +41,7 @@ export default function AboutPage() {
       <section className="bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Mission and vision</h2>
+            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Mission &amp; vision</h2>
             <p data-reveal className="mt-8 font-script text-2xl text-saffron">
               Peace, security, health and economic wellbeing for people in India and across the world.
             </p>
@@ -145,7 +145,7 @@ export default function AboutPage() {
                       {d.name}
                       {d.org ? <span className="block text-base font-medium text-stone">DG, {d.org}</span> : null}
                     </a>
-                    <span className="display rounded-full bg-leaf px-3 py-0.5 text-lg text-white">{d.badge}</span>
+                    {d.badge ? <span className="display rounded-full bg-leaf px-3 py-0.5 text-lg text-white">{d.badge}</span> : null}
                   </li>
                 ))}
               </ul>

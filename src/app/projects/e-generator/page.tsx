@@ -27,8 +27,8 @@ export default function EGeneratorPage() {
         // A non-breaking hyphen keeps "E-Generator" on one line in the big heading.
         title="E‑Generator"
         intro={`A clean, silent replacement for the diesel generator. It runs on lithium-ion batteries, makes no fumes or noise, and needs no fuel. Available from ${eGenerator.range}.`}
-        image="/images/site/power-wind-solar.webp"
-        alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop"
+        image={eGenerator.image}
+        alt={eGenerator.alt}
       >
         <ButtonLink href={site.phoneHref}>Call {site.phone}</ButtonLink>
       </PageHero>

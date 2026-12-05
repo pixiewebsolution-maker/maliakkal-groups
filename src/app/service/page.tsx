@@ -14,19 +14,19 @@ type Action = { label: string; note?: string; ask: string };
 
 const plans: { name: string; price?: string; text: string; actions: Action[]; dark?: boolean }[] = [
   {
-    name: "Warranty registration and service",
-    text: "Register your product so it is covered under the service warranty, then book free service whenever you need it.",
+    name: "Warranty registration & service",
+    text: "Register your product so it is covered under the service warranty, then book service under your warranty whenever you need it.",
     actions: [
       { label: "Register a domestic warranty", ask: "Hello, I would like to register my product for the domestic service warranty." },
       { label: "Register an international warranty", ask: "Hello, I would like to register my product for the international service warranty." },
-      { label: "Book a technician for free service", note: "Covered under service warranty", ask: "Hello, I would like to book a technician for free service under my warranty." },
+      { label: "Book a technician", note: "Covered under service warranty", ask: "Hello, I would like to book a technician under my warranty." },
       { label: "Submit an international warranty claim", ask: "Hello, I would like to submit a claim under the international warranty." },
     ],
   },
   {
     name: "Annual maintenance",
     price: "₹4,999",
-    text: "A yearly contract, including GST, with 24×7 customer service and free, unlimited service for product defects. Damage caused from outside the product is not covered.",
+    text: "A yearly contract, including GST, with 24×7 customer service and unlimited service for product defects, included in the contract. Damage caused from outside the product is not covered.",
     dark: true,
     actions: [
       { label: "Register for annual maintenance", ask: "Hello, I would like to register for annual maintenance (₹4,999 including GST)." },
@@ -44,7 +44,7 @@ export default function ServicePage() {
   return (
     <>
       <SimpleHero
-        title="Product registration and service"
+        title="Product registration & service"
         intro={
           <p>
             Register your iBOI water generator, E-Generator or other product, choose the cover that suits you, and book a technician

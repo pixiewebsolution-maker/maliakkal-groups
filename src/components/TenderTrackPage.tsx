@@ -7,7 +7,7 @@ import { tenderTracks, type TenderTrack } from "@/lib/portal";
 
 /** A page for one kind of tender: what it's for, its open tenders, and its terms and conditions. */
 export function TenderTrackPage({ track }: { track: TenderTrack }) {
-  const other = track.key === "fpo" ? tenderTracks.others : tenderTracks.fpo;
+  const others = Object.values(tenderTracks).filter((t) => t.key !== track.key);
   const dark = track.key === "fpo";
   return (
     <>
@@ -15,8 +15,8 @@ export function TenderTrackPage({ track }: { track: TenderTrack }) {
         <Link href="/tenders" className="font-semibold text-forest underline decoration-leaf underline-offset-4">
           All tenders
         </Link>
-        <h1 className="rise display mt-5 max-w-[16ch] text-[clamp(3rem,8vw,6rem)] text-forest">{track.name}</h1>
-        <p className="rise-1 mt-2 display text-[clamp(1.5rem,3vw,2.2rem)] text-leaf">{track.sub}</p>
+        <p className="rise mt-6 font-semibold text-leaf">{track.sub}</p>
+        <h1 className="rise display mt-2 max-w-[20ch] text-[clamp(2.6rem,6vw,4.8rem)] text-balance text-forest">{track.name}</h1>
         <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">{track.intro}</p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
           <VendorButtons page="tenders" />
@@ -44,7 +44,7 @@ export function TenderTrackPage({ track }: { track: TenderTrack }) {
       {"benefits" in track ? (
         <section id="benefits" className="scroll-mt-28 container-x pb-20">
           <div className="rounded-[2rem] bg-water p-7 md:p-10">
-            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] text-forest">Benefits and conditions</h2>
+            <h2 className="display text-[clamp(2rem,4vw,3.2rem)] text-forest">Benefits &amp; conditions</h2>
             <ul className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
               {track.benefits.map((b) => (
                 <li key={b} className="flex gap-3 text-forest">
@@ -60,16 +60,20 @@ export function TenderTrackPage({ track }: { track: TenderTrack }) {
       <section id="terms" className="scroll-mt-28 bg-paper-2">
         <div className="container-x grid gap-10 py-20 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Terms and conditions</h2>
+            <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Terms &amp; conditions</h2>
             <p className="mt-4 max-w-[40ch] text-stone">
               These apply to all {track.short}. You agree to them when you apply. Last updated December 2026.
             </p>
-            <p className="mt-6 max-w-[40ch] text-stone">
-              Applying for the other kind?{" "}
-              <Link href={`${other.href}#terms`} className="font-semibold text-forest underline decoration-leaf underline-offset-4">
-                Terms for {other.short}
-              </Link>
-            </p>
+            <p className="mt-6 max-w-[40ch] text-stone">Applying for another kind?</p>
+            <ul className="mt-2 space-y-1">
+              {others.map((o) => (
+                <li key={o.key}>
+                  <Link href={`${o.href}#terms`} className="font-semibold text-forest underline decoration-leaf underline-offset-4">
+                    Terms for {o.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <ol className="space-y-5">
             {track.terms.map(([t, d], i) => (

@@ -13,7 +13,7 @@ import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/
 export const metadata: Metadata = {
   title: "Tender registration portal",
   description:
-    "Register as a vendor with Maliakkal Groups and apply for tenders for food from FPOs, and for electricity and water. FPOs, companies, firms and individuals welcome.",
+    "Register as a vendor with Maliakkal Groups and apply for tenders: Food from FPO (Farmer Producer Organisations), raw materials for Foods, and electricity, water, land, vehicles, machinery and more. FPO (Farmer Producer Organisations), companies, firms and individuals welcome.",
   alternates: { canonical: "/registration-portal" },
 };
 
@@ -28,7 +28,7 @@ const needs = [
   "Profile photo",
   "Biodata or CV, and qualification details",
   "FPO, company or society registration certificate",
-  "GST certificate and PAN, if you have them",
+  "GST certificate and PAN",
   "Contact details and team name",
   "Two referees with phone numbers",
   "Your tender experience, as a fresher or experienced",
@@ -40,7 +40,7 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy food items from Farmer Producer Organisations (FPOs), and electricity and water projects from other registered vendors. Register once online, then apply for any open tender."
+        intro="We buy our five Food products from FPO (Farmer Producer Organisations), raw materials for Foods from farmers and suppliers, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >
@@ -52,11 +52,11 @@ export default function RegistrationPortalPage() {
           <div>
             <h2 className="display text-3xl text-lime">Farmer Producer Organisations come first</h2>
             <p className="mt-2 max-w-[60ch] text-paper/80">
-              FPOs are at the heart of how we buy food. Choose &lsquo;Farmer Producer Organisation (FPO)&rsquo; when you
-              register. New FPOs are welcome, and GST is optional.
+              FPO (Farmer Producer Organisations) are at the heart of how we buy food. Choose &lsquo;Farmer Producer Organisation (FPO)&rsquo; when you
+              register. New FPO (Farmer Producer Organisations) are welcome.
             </p>
           </div>
-          <ButtonLink href="/fpos" variant="light" className="shrink-0">For FPOs</ButtonLink>
+          <ButtonLink href="/fpos" variant="light" className="shrink-0">For FPO (Farmer Producer Organisations)</ButtonLink>
         </div>
       </section>
 
@@ -125,8 +125,7 @@ export default function RegistrationPortalPage() {
             ))}
           </ul>
           <p className="mt-8 max-w-[70ch] text-sm text-stone">
-            The Advisory Board fee is paid online or by bank transfer after we confirm your application. BPL families
-            register free.
+            The Advisory Board fee is paid online or by bank transfer after we confirm your application.
           </p>
         </div>
       </section>

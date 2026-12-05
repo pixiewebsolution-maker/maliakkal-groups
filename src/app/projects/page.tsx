@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { projectTeam, projects, img } from "@/lib/site";
+import { projects, img } from "@/lib/site";
+import { ProjectTeam } from "@/components/ProjectTeam";
 
 export const metadata: Metadata = {
   title: "Our projects",
@@ -15,7 +16,7 @@ export default function ProjectsPage() {
       <section className="container-x pt-10 pb-12 md:pt-16">
         <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Our projects</h1>
         <p className="rise-1 mt-6 max-w-[58ch] text-lg text-stone">
-          Four main projects: Food, Foods, Power and Water. Each one brings what families need closer, at one fair
+          Four main projects: Food & Foods, Power & Water. Each one brings what families need closer, at one fair
           price.
         </p>
       </section>
@@ -58,19 +59,14 @@ export default function ProjectsPage() {
       </section>
 
       <section className="bg-paper-2">
-        <div className="container-x grid gap-8 py-20 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Who runs the projects</h2>
-            <p className="mt-3 max-w-[40ch] text-stone">Four partners share the work, from the farm to the family.</p>
+        <div className="container-x py-20 md:py-24">
+          <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Who runs the projects</h2>
+          <p className="mt-3 max-w-[52ch] text-stone">
+            Four partners share the work, from the farm to the family. Each has its own role and responsibilities.
+          </p>
+          <div className="mt-8">
+            <ProjectTeam />
           </div>
-          <dl className="divide-y divide-line border-y border-line">
-            {projectTeam.map(([role, org]) => (
-              <div key={role} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
-                <dt className="text-stone">{role}</dt>
-                <dd className="text-lg font-semibold text-forest">{org}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
     </>

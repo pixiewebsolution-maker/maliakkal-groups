@@ -91,7 +91,7 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
         <div className="container-x flex h-10 items-center justify-between gap-4 text-sm">
           <p className="hidden md:block">Open Monday to Saturday, 8 AM to 8 PM</p>
           <div className="flex w-full items-center justify-between gap-5 md:w-auto md:justify-end">
-            <a href={site.phoneHref} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-lime">
+            <a href={site.phoneHref} className="inline-flex items-center gap-1.5 text-[0.95rem] font-semibold whitespace-nowrap text-paper hover:text-lime">
               <Phone className="h-3.5 w-3.5" aria-hidden />
               {site.phone}
             </a>
@@ -252,7 +252,7 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
           {mobileAccount}
 
           <div className="mt-8 space-y-1 text-paper/75">
-            <a href={site.phoneHref} className="block">{site.phone}</a>
+            <a href={site.phoneHref} className="block text-lg font-semibold whitespace-nowrap">{site.phone}</a>
             <a href={`mailto:${site.email}`} className="block">{site.email}</a>
           </div>
         </nav>
