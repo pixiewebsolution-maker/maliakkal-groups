@@ -137,6 +137,49 @@ docker compose up -d --build
 
 Database changes run automatically when the new version starts.
 
+### 7. Automatic updates with GitHub Actions
+
+Once this is set up, every push to `main` updates the live site by itself. GitHub first runs the type check
+and lint (`.github/workflows/deploy.yml`). If they pass, it logs in to the server with a deploy key that can
+run only `deploy/deploy.sh`, which pulls the code, rebuilds, restarts the site and waits until it answers.
+If the build fails, the old version keeps running.
+
+Do this once, on the server, as the user that owns `/opt/maliakkal`:
+
+```bash
+# 1. Install the deploy script where the key will run it
+cd /opt/maliakkal && git pull
+install -m 755 /opt/maliakkal/deploy/deploy.sh /usr/local/bin/maliakkal-deploy
+
+# 2. Make a key just for GitHub (no passphrase)
+ssh-keygen -t ed25519 -N "" -C "github-deploy-maliakkal" -f ~/.ssh/maliakkal_deploy
+
+# 3. Let that key run the deploy script and nothing else
+echo "command=\"/usr/local/bin/maliakkal-deploy\",restrict $(cat ~/.ssh/maliakkal_deploy.pub)" >> ~/.ssh/authorized_keys
+
+# 4. Print the server's fingerprint line (put your Droplet's IP in place of YOUR_IP)
+ssh-keyscan -t ed25519 YOUR_IP
+```
+
+Then in GitHub, open the repository → **Settings** → **Secrets and variables** → **Actions** →
+**New repository secret**, and add these four:
+
+| Name | Value |
+|---|---|
+| `DEPLOY_HOST` | The Droplet's IP address |
+| `DEPLOY_USER` | The user you ran the commands above as (for example `root`) |
+| `DEPLOY_SSH_KEY` | The whole output of `cat ~/.ssh/maliakkal_deploy`, including the BEGIN and END lines |
+| `DEPLOY_KNOWN_HOSTS` | The line that `ssh-keyscan` printed in step 4 |
+
+Never paste the private key anywhere else. After adding it to GitHub you can delete it from the server:
+`rm ~/.ssh/maliakkal_deploy` (keep the `.pub` file).
+
+To test, open the repository's **Actions** tab → **Check and deploy** → **Run workflow**. To see what a deploy
+did, open that run and click **Deploy to the Droplet**.
+
+If `deploy/deploy.sh` ever changes, run the `install` line from step 1 again on the server. To stop automatic
+updates, remove the `command="/usr/local/bin/maliakkal-deploy"` line from `~/.ssh/authorized_keys`.
+
 ---
 
 ## Option B: App Platform, Managed PostgreSQL and Spaces
