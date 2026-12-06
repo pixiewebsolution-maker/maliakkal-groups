@@ -92,7 +92,7 @@ export const nav = [
 /** The "More" menu. */
 export const moreNav = [
   { href: "/membership", label: "Membership Includes Share Investment" },
-  { href: "/projects/food", label: "Food & Foods" },
+  { href: "/projects/food", label: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)" },
   { href: "/fpos", label: "FPO (Farmer Producer Organisations)" },
   { href: "/registration-portal/bpl-family", label: "BPL Family Registration" },
   { href: "/contact", label: "Contact Us" },
@@ -112,7 +112,7 @@ export const footerExtra = [
   { href: "/tenders", label: "Tenders" },
   { href: "/divisions", label: "Our divisions" },
   { href: "/projects", label: "Our projects" },
-  { href: "/projects/food", label: "Food & Foods" },
+  { href: "/projects/food", label: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)" },
   { href: "/projects/power", label: "Power" },
   { href: "/projects/water", label: "Water" },
   { href: "/projects/e-generator", label: "E-Generator" },
@@ -135,9 +135,9 @@ export type Division = {
 export const divisions: Division[] = [
   {
     slug: "food-and-foods-24",
-    name: "Food & Foods",
-    summary: "Food, ready to eat and drink, and Foods, ready to cook, for families at a fair price, and a fair market for the farmers who grow it.",
-    body: "Food & Foods brings ready-to-eat meals and drinks, and fresh produce, staples and packaged food to cook at home, to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
+    name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
+    summary: "Food (Ready to Eat & Drink) and Foods (Ready to Cook), for families at a fair price, and a fair market for the farmers who grow it.",
+    body: "Food (Ready to Eat & Drink) & Foods (Ready to Cook) brings ready-to-eat meals and drinks, and fresh produce, staples and packaged food to cook at home, to families at fair prices, and connects farmers with inputs, buyers and know-how. Products are quality checked and shipped from our own warehouses, and through AgriBOI FMCG and the Wednesday Market farm produce reaches shops directly, with less waste and fairer returns.",
     points: ["Quality-checked food, shipped from our warehouses", "Farm inputs, seedlings and the Wednesday Market", "AgriBOI FMCG supply chain", "Online ordering, 24×7 support"],
     image: photo("1488459716781-31db52582fe9"),
     alt: "A market stall stacked with fresh fruit and vegetables",
@@ -145,7 +145,7 @@ export const divisions: Division[] = [
   {
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
-    summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food & Foods.",
+    summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
     body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local church.",
     points: ["Order online", "Or through participating local churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
     image: photo("1542838132-92c53300491e"),
@@ -179,7 +179,7 @@ export const sectors = [
   {
     name: "Food",
     web: "food.maliakkalgroup.com",
-    kind: "Ready to eat & drink",
+    kind: "(Ready to Eat & Drink)",
     text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
@@ -188,7 +188,7 @@ export const sectors = [
   {
     name: "Foods",
     web: "foods.maliakkalgroup.com",
-    kind: "Ready to cook",
+    kind: "(Ready to Cook)",
     text: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
@@ -218,7 +218,7 @@ export const sectors = [
 export const projects = [
   {
     slug: "food",
-    name: "Food: ready to eat & drink",
+    name: "Food (Ready to Eat & Drink)",
     short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-products.webp",
@@ -226,7 +226,7 @@ export const projects = [
   },
   {
     slug: "foods",
-    name: "Foods: ready to cook",
+    name: "Foods (Ready to Cook)",
     short: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-ready-to-cook-range.webp",
@@ -262,9 +262,9 @@ export const projects = [
     name: "E-Generator",
     short: "A silent, battery-powered replacement for diesel generators, from 24 kWh to 124 kWh.",
     href: "/projects/e-generator",
-    image: "/images/site/e-generator-set.png",
+    image: "/images/site/e-gen.png",
     fit: "contain",
-    alt: "An E Gen generator set: a blue and white cabinet with a control panel and power sockets",
+    alt: "The E Gen generator set: a blue and grey cabinet marked power.maliakkalgroup.com, with a control panel and power sockets",
   },
 ];
 
@@ -287,8 +287,8 @@ export const managementDivisions = {
   intro:
     "Our operations are structured across nine divisions, working together to ensure effective management, sustainable development and public welfare.",
   items: [
-    ["Food", "Ready-to-eat food and ready-to-drink beverages."],
-    ["Foods", "Ready-to-cook food products."],
+    ["Food (Ready to Eat & Drink)", "Ready-to-eat food and ready-to-drink beverages."],
+    ["Foods (Ready to Cook)", "Ready-to-cook food products."],
     ["Power", "Renewable energy solutions."],
     ["Water", "Production of clean, alkaline drinking water from air."],
     ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination."],
@@ -305,7 +305,7 @@ export const projectTeam: { org: string; role: string; duties: string[] }[] = [
     org: "Farmer Producer Organisations (FPO) worldwide",
     role: "Project management and coordination",
     duties: [
-      "Produce Food & Foods, and coordinate production in their area",
+      "Produce Food (Ready to Eat & Drink) & Foods (Ready to Cook), and coordinate production in their area",
       "Disclose production costs transparently, with the documents to support them",
       "Keep to quality, hygiene and food safety rules in CCTV-monitored units",
       "Deliver on time, to the quantity and packing in each tender",
@@ -333,8 +333,8 @@ export const projectTeam: { org: string; role: string; duties: string[] }[] = [
     org: "Churches worldwide",
     role: "Charity distribution points",
     duties: [
-      "Act as distribution points for Food & Foods",
-      "Give Food packages to registered BPL families",
+      "Act as distribution points for Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
+      "Give Food (Ready to Eat & Drink) packages to registered BPL families",
       "Help people who can't register online",
     ],
   },
@@ -346,7 +346,7 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food & Foods", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
+  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
@@ -357,13 +357,6 @@ export const waterGenerator = {
   name: "AWG Water",
   image: "/images/site/awg-machine-1000l.png",
   alt: "An AWG Water machine that makes up to 1000 litres of drinking water a day from the air",
-  /** How atmospheric water generation works, in plain steps. */
-  technology: [
-    ["Draws in air", "A fan pulls in the air around the machine and filters out dust."],
-    ["Cools the air", "The air passes over a cold surface, and its moisture turns into water, like dew on a cold glass."],
-    ["Collects the water", "The water drips into a clean tank inside the machine."],
-    ["Treats the water", "The water is filtered and treated so it is safe to drink. Smaller models have treatment built in."],
-  ] as [string, string][],
   features: [
     "Needs no water source",
     "Safe drinking water from the atmosphere",
@@ -382,12 +375,12 @@ export const waterGenerator = {
 };
 
 /**
- * Food (ready to eat and drink): five products at ₹24 each, sold together in a bucket.
- * Foods (ready to cook): dehydrated millets, rice, wheat, vegetables and fruits.
+ * Food (Ready to Eat & Drink): five products at ₹24 each, sold together in a bucket.
+ * Foods (Ready to Cook): dehydrated millets, rice, wheat, vegetables and fruits.
  */
 export const foodRange = {
   /** The bucket the Food & Foods packs are given out in. */
-  bucket: { image: "/images/site/food-bucket.webp", alt: "The Food & Foods bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus and the Bible verse Matthew 11:28" },
+  bucket: { image: "/images/site/food-bucket.webp", alt: "The Food (Ready to Eat & Drink) & Foods (Ready to Cook) bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus and the Bible verse Matthew 11:28" },
   /** The package: five products and the bucket. */
   price: 124,
   itemPrice: 24,
@@ -454,7 +447,7 @@ export const foodRange = {
       points: ["24 dehydrated fruits", "Jackfruit in every mix", "Processed and packed to approved quality standards"],
     },
   ],
-  /** Foods (ready to cook): the same for every product. */
+  /** Foods (Ready to Cook): the same for every product. */
   foodsDescription: "Millets, rice, wheat, vegetables and fruits produced by Farmer Producer Organisations (FPO). All products are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
   foodsDetails: [
     ["Price per product", "₹24"],
@@ -473,7 +466,7 @@ export const foodRange = {
 
 /** What registered BPL families get, and the rules. */
 export const bplBenefits = [
-  "The full Food package for ₹24",
+  "The full Food (Ready to Eat & Drink) package for ₹24",
   "Registration is needed to get this price",
   "Send valid BPL documents when you register",
   "Packages are given based on the number of family members registered",
@@ -497,8 +490,8 @@ export const retort = {
 
 /** The E-Generator. */
 export const eGenerator = {
-  image: "/images/site/e-generator-set.png",
-  alt: "An E Gen generator set: a blue and white cabinet with a control panel and power sockets",
+  image: "/images/site/e-gen.png",
+  alt: "The E Gen generator set: a blue and grey cabinet marked power.maliakkalgroup.com, with a control panel and power sockets",
   range: "24 kWh to 124 kWh",
   features: [
     "Pure sine wave power, safe for sensitive equipment",
@@ -529,7 +522,7 @@ export const registrations = [
   {
     name: "BPL family",
     fee: "₹24",
-    note: "For the full Food package, for life, once your documents are verified",
+    note: "For the full Food (Ready to Eat & Drink) package, for life, once your documents are verified",
     text: "For families below the poverty line. Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.",
     href: "/registration-portal/bpl-family",
   },
@@ -552,7 +545,7 @@ export const bankDetailsFile = { file: "/assets/bank-details.pdf", size: "97 KB"
 export const homeFaqs = [
   {
     q: "What is Maliakkal International Group Pvt. Ltd?",
-    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food, ready to eat and drink (food.maliakkalgroup.com), and Foods, ready to cook (foods.maliakkalgroup.com).",
+    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (Ready to Eat & Drink) at food.maliakkalgroup.com, and Foods (Ready to Cook) at foods.maliakkalgroup.com.",
   },
   {
     q: "Can FPO (Farmer Producer Organisations) supply to Maliakkal Groups?",
@@ -570,7 +563,7 @@ export const homeFaqs = [
 
 export const productFaqs = [
   {
-    q: "How much does the Food package cost?",
+    q: "How much does the Food (Ready to Eat & Drink) package cost?",
     a: "Each of the five products is ₹24, so all five cost ₹120. With ₹4 for the bucket, the package is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
   },
   {
@@ -611,7 +604,7 @@ export const moreFaqs = {
     },
     {
       q: "What can FPO (Farmer Producer Organisations) supply?",
-      a: "Our five Food products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food, and raw materials for Foods (millets, rice, wheat, vegetables and fruits) through the Foods raw materials tender. Choose them under 'What you supply' in your registration.",
+      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, wheat, vegetables and fruits, through the Foods (Ready to Cook) raw materials tender. Choose them under 'What you supply' in your registration.",
     },
     {
       q: "What price do you pay FPO (Farmer Producer Organisations)?",
@@ -644,7 +637,7 @@ export const moreFaqs = {
     },
     {
       q: "What do your tenders ask for?",
-      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are three kinds, each with its own terms: tenders for FPO (Farmer Producer Organisations) for our five Food products, tenders for Foods raw materials, and tenders for others, such as electricity, water, land, vehicles and machinery.",
+      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are five kinds, each with its own terms: tenders for FPO (Farmer Producer Organisations) for our five Food (Ready to Eat & Drink) products, tenders for Foods (Ready to Cook) raw materials, tenders for power (electricity), tenders for water, and tenders for others, such as land, vehicles and machinery.",
     },
     {
       q: "I'm new to tenders. Can I still apply?",

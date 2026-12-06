@@ -51,15 +51,6 @@ export default function WaterProjectPage() {
               water, so a village needs no well, river or pipeline, only electricity.
             </p>
           </div>
-          <ol data-reveal-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {waterGenerator.technology.map(([t, d], i) => (
-              <li key={t} className="rounded-[1.5rem] bg-paper/8 p-6 ring-1 ring-paper/15">
-                <span className="display text-5xl text-lime">{i + 1}</span>
-                <h3 className="mt-3 text-xl font-semibold">{t}</h3>
-                <p className="mt-2 text-paper/80">{d}</p>
-              </li>
-            ))}
-          </ol>
           <dl data-reveal-stagger className="mt-12 grid gap-6 border-t border-paper/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["Up to 1000 litres", "of drinking water a day"],

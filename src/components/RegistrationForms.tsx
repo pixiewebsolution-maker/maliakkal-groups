@@ -139,7 +139,7 @@ export function BplForm() {
     return (
       <Done title="Family registered" number={state.message}>
         Our team will check your documents and call you within {REPLY_DAYS} days. Once your family is verified, you can
-        buy the full Food package for ₹24.
+        buy the full Food (Ready to Eat & Drink) package for ₹24.
       </Done>
     );
   }

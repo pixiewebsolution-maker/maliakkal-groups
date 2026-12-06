@@ -3,9 +3,9 @@ import { TenderTrackPage } from "@/components/TenderTrackPage";
 import { tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
-  title: "Tender for Others: Electricity, Water, Land, Vehicles and Machinery",
+  title: "Tender for Others: Land, Vehicles, Machinery and More",
   description:
-    "Tenders for the other needs of our projects: electricity, water, land, vehicles, machinery, and other materials and services. Terms and conditions.",
+    "Tenders for the other needs of our projects: land, vehicles, machinery, and other materials and services. Terms and conditions.",
   alternates: { canonical: tenderTracks.others.href },
 };
 

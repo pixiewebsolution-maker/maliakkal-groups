@@ -330,7 +330,7 @@ export async function setRequestStatus(_prev: FormState, form: FormData): Promis
         ? `We're sorry, your ${what} ${row.no} was not approved. Call us if you'd like to know more.`
         : kind === "advisor"
           ? `Your ${what} ${row.no} is approved. Our team will contact you about paying the non-refundable registration fee of ${ADVISORY_FEE} and your role on the board.`
-          : `Your ${what} ${row.no} is approved. Your family can now buy the full Food package for ₹24. Quote your registration number when you order.`;
+          : `Your ${what} ${row.no} is approved. Your family can now buy the full Food (Ready to Eat & Drink) package for ₹24. Quote your registration number when you order.`;
     emailed = await sendMail({ to: row.email, subject: `Your ${what} ${row.no}: ${label}`, text: `Hello ${row.name},
 
 ${next}` });

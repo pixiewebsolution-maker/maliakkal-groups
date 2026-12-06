@@ -38,12 +38,12 @@ export default function DonatePage() {
               <span className="mt-3 block text-[0.32em] leading-tight text-lime">For poor families</span>
             </h1>
             <p className="rise-1 mt-6 max-w-[48ch] text-lg text-paper/85">
-              We find poor families and hand them food: Food, ready to eat, and Foods, ready to cook. Every donation puts
+              We find poor families and hand them food: Food (Ready to Eat & Drink) and Foods (Ready to Cook). Every donation puts
               more packs in the hands of a family that needs them.
             </p>
             <div className="rise-2 mt-8 flex flex-wrap gap-3">
               <ButtonLink href={waLink("Hello, I would like to make a donation. Please send me the payment link.")} variant="donate" className="px-8 py-4 text-lg">
-                Donate now for Food & Foods for deserving poor families
+                Donate now for Food (Ready to Eat & Drink) & Foods (Ready to Cook) for deserving poor families
               </ButtonLink>
               <ButtonLink href="#bank" variant="outline-light" className="px-8 py-4 text-lg">
                 Pay by bank or cheque

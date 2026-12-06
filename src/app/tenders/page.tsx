@@ -9,7 +9,7 @@ import { REPLY_DAYS, tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
   title: "Tenders",
-  description: "Open tenders from Maliakkal Groups: Food from FPO (Farmer Producer Organisations), raw materials for Foods, and electricity, water, land, vehicles, machinery and more. Register as a vendor and apply online.",
+  description: "Open tenders from Maliakkal Groups: Food (Ready to Eat & Drink) from FPO (Farmer Producer Organisations), raw materials for Foods (Ready to Cook), and electricity, water, land, vehicles, machinery and more. Register as a vendor and apply online.",
   alternates: { canonical: "/tenders" },
 };
 
@@ -19,7 +19,7 @@ export default function TendersPage() {
       <section className="container-x pt-10 pb-10 md:pt-16">
         <h1 className="rise display max-w-[16ch] text-[clamp(3rem,8vw,6rem)] text-forest">Tenders</h1>
         <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">
-          We buy our five Food products from FPO (Farmer Producer Organisations), raw materials for Foods from farmers
+          We buy our five Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw materials for Foods (Ready to Cook) from farmers
           and suppliers, and everything else our projects need, such as electricity, water, land, vehicles and machinery,
           from other registered vendors. Purchase orders are paid by 100% inland letter of credit (LC). Register once, then apply for any open
           tender. We reply to every application within {REPLY_DAYS} days.

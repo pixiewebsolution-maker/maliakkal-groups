@@ -13,7 +13,7 @@ import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/
 export const metadata: Metadata = {
   title: "Tender registration portal",
   description:
-    "Register as a vendor with Maliakkal Groups and apply for tenders: Food from FPO (Farmer Producer Organisations), raw materials for Foods, and electricity, water, land, vehicles, machinery and more. FPO (Farmer Producer Organisations), companies, firms and individuals welcome.",
+    "Register as a vendor with Maliakkal Groups and apply for tenders: Food (Ready to Eat & Drink) from FPO (Farmer Producer Organisations), raw materials for Foods (Ready to Cook), and electricity, water, land, vehicles, machinery and more. FPO (Farmer Producer Organisations), companies, firms and individuals welcome.",
   alternates: { canonical: "/registration-portal" },
 };
 
@@ -40,7 +40,7 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy our five Food products from FPO (Farmer Producer Organisations), raw materials for Foods from farmers and suppliers, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
+        intro="We buy our five Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw materials for Foods (Ready to Cook) from farmers and suppliers, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >

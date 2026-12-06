@@ -6,14 +6,14 @@ import { ButtonLink } from "@/components/Button";
 import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Food & Foods: ready to eat and ready to cook",
+  title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
   description:
-    "Food: five ready-to-eat products at ₹24 each, individually packed in one bucket for a complete meal, ₹124. Foods: ready-to-cook millets, rice, wheat, vegetables and fruits, ₹24 for each 100 g product. Retort packed, with a proposed shelf life of 5 to 25 years. ₹24 for registered BPL families.",
+    "Food (Ready to Eat & Drink): five products at ₹24 each, individually packed in one bucket for a complete meal, ₹124. Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits, ₹24 for each 100 g product. Retort packed, with a proposed shelf life of 5 to 25 years. ₹24 for registered BPL families.",
   alternates: { canonical: "/projects/food" },
 };
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
-const orderLink = waLink("Hello, I would like to order the Food package. Please share the details.");
+const orderLink = waLink("Hello, I would like to order the Food (Ready to Eat & Drink) package. Please share the details.");
 
 const priceRows: [string, string][] = [
   ["Each product (MRP)", rupees(foodRange.itemPrice)],
@@ -47,8 +47,8 @@ const foodsRules = {
 /** Dehydrating: highlighted on the Food page. */
 const dehydrated: { icon: typeof Sun; title: string; text: string }[] = [
   { icon: Sun, title: "Dehydrated foods", text: "Water is gently taken out, so the food keeps its goodness and is light to store and carry." },
-  { icon: Apple, title: "Dehydrated fruits", text: "24 fruits, including jackfruit, in our mixed fruits. Fruits are also part of the Foods range." },
-  { icon: Carrot, title: "Dehydrated vegetables", text: "24 vegetables in our pickle, and vegetables ready to cook in the Foods range." },
+  { icon: Apple, title: "Dehydrated fruits", text: "24 fruits, including jackfruit, in our mixed fruits. Fruits are also part of the Foods (Ready to Cook) range." },
+  { icon: Carrot, title: "Dehydrated vegetables", text: "24 vegetables in our pickle, and vegetables ready to cook in the Foods (Ready to Cook) range." },
 ];
 
 const quality = [
@@ -63,8 +63,8 @@ export default function FoodPage() {
   return (
     <>
       <PageHero
-        title="Food & Foods"
-        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food is five ready-to-eat products at ${rupees(f.itemPrice)} each, for a complete meal. Foods is ready-to-cook grains, vegetables and fruits at ${rupees(f.itemPrice)} for each 100 g product. Registered BPL families get the full Food package for just ${rupees(f.bplPrice)}.`}
+        title="Food (Ready to Eat & Drink) & Foods (Ready to Cook)"
+        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is five products at ${rupees(f.itemPrice)} each, for a complete meal. Foods (Ready to Cook) is grains, vegetables and fruits at ${rupees(f.itemPrice)} for each 100 g product. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}.`}
         image={photo("1589778655375-3e622a9fc91c")}
         alt="A thali of rice, flatbread and small bowls of curries"
       >
@@ -91,10 +91,10 @@ export default function FoodPage() {
       <section id="ready-to-eat" className="scroll-mt-28 container-x py-16 md:py-24">
         <div className="grid items-end gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Food</h2>
-            <p className="mt-1 text-lg font-semibold text-leaf">Ready to eat &amp; drink · Website: food.maliakkalgroup.com</p>
+            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Food (Ready to Eat &amp; Drink)</h2>
+            <p className="mt-1 text-lg font-semibold text-leaf">Website: food.maliakkalgroup.com</p>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
-              Food &amp; Foods are given out in one bucket. It contains five varieties of packed food, sufficient for{" "}
+              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in one bucket. It contains five varieties of packed food, sufficient for{" "}
               <strong className="text-forest">a single meal</strong>. Each product costs {rupees(f.itemPrice)}, and every
               one is retort packed, so it keeps without a fridge.
             </p>
@@ -182,7 +182,7 @@ export default function FoodPage() {
         <div className="mt-12 rounded-[2rem] bg-lime/25 p-7 md:p-10">
           <h3 className="display text-[clamp(2rem,4vw,3rem)] text-forest">Dehydrated foods, fruits &amp; vegetables</h3>
           <p className="mt-3 max-w-[60ch] text-lg text-forest">
-            Dehydrating is at the heart of Food &amp; Foods. It keeps the goodness in, with no chemicals, and makes the food
+            Dehydrating is at the heart of Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook). It keeps the goodness in, with no chemicals, and makes the food
             easy to store for a long time.
           </p>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
@@ -232,15 +232,15 @@ export default function FoodPage() {
         </div>
       </section>
 
-      {/* Foods: ready to cook */}
+      {/* Foods (Ready to Cook) */}
       <section id="ready-to-cook" className="scroll-mt-28 container-x py-16 md:py-24">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div data-reveal="zoom" className="shadow-card relative aspect-[3/2] overflow-hidden rounded-[2rem] lg:order-2">
             <Image src="/images/site/foods-ready-to-cook-range.webp" alt="Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
-            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Foods</h2>
-            <p className="mt-1 text-lg font-semibold text-leaf">Ready to cook · Website: foods.maliakkalgroup.com</p>
+            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Foods (Ready to Cook)</h2>
+            <p className="mt-1 text-lg font-semibold text-leaf">Website: foods.maliakkalgroup.com</p>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">{f.foodsDescription}</p>
             <table className="mt-6 w-full max-w-[30rem] overflow-hidden rounded-[1.25rem] bg-paper-2 text-left">
               <thead>
@@ -272,7 +272,7 @@ export default function FoodPage() {
           </div>
         </div>
 
-        <h3 className="display mt-16 text-3xl text-forest">For FPO (Farmer Producer Organisations) who make Foods</h3>
+        <h3 className="display mt-16 text-3xl text-forest">For FPO (Farmer Producer Organisations) who make Foods (Ready to Cook)</h3>
         <div className="mt-6 grid gap-5 lg:grid-cols-3">
           <div className="rounded-[1.5rem] bg-paper-2 p-6">
             <h4 className="text-lg font-semibold text-forest">How it is made</h4>
@@ -328,7 +328,7 @@ export default function FoodPage() {
           <div className="shadow-card rounded-[2rem] bg-forest p-8 text-paper md:p-10">
             <h2 data-reveal className="display text-4xl">For BPL families</h2>
             <p className="display mt-6 text-7xl text-lime">{rupees(f.bplPrice)}</p>
-            <p className="mt-2 text-lg">for the full Food package</p>
+            <p className="mt-2 text-lg">for the full Food (Ready to Eat & Drink) package</p>
             <ul className="mt-6 space-y-2.5">
               {bplBenefits.map((b) => (
                 <li key={b} className="flex gap-2.5 text-paper/85">

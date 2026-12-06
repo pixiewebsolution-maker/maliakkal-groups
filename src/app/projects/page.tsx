@@ -6,7 +6,7 @@ import { ProjectTeam } from "@/components/ProjectTeam";
 
 export const metadata: Metadata = {
   title: "Our projects",
-  description: "Our four main projects: Food (ready to eat and drink), Foods (ready to cook), Power and Water. Also AWG Water and the E-Generator.",
+  description: "Our four main projects: Food (Ready to Eat & Drink), Foods (Ready to Cook), Power and Water. Also AWG Water and the E-Generator.",
   alternates: { canonical: "/projects" },
 };
 
@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       <section className="container-x pt-10 pb-12 md:pt-16">
         <h1 className="rise display max-w-[14ch] text-[clamp(3rem,8vw,6.5rem)] text-forest">Our projects</h1>
         <p className="rise-1 mt-6 max-w-[58ch] text-lg text-stone">
-          Four main projects: Food & Foods, Power & Water. Each one brings what families need closer, at one fair
+          Four main projects: Food (Ready to Eat & Drink) & Foods (Ready to Cook), Power & Water. Each one brings what families need closer, at one fair
           price.
         </p>
       </section>

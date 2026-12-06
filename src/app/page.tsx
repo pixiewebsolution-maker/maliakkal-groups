@@ -16,7 +16,7 @@ const tenderRegistration = {
   name: "Tender registration",
   fee: "₹2,024 + GST",
   note: "For each tender you apply for, paid online (₹2,388.32 with 18% GST)",
-  text: "For FPO (Farmer Producer Organisations), farmers' groups and vendors who supply Food products, raw materials for Foods, or electricity, water, land, vehicles, machinery and other needs.",
+  text: "For FPO (Farmer Producer Organisations), farmers' groups and vendors who supply Food (Ready to Eat & Drink) products, raw materials for Foods (Ready to Cook), or electricity, water, land, vehicles, machinery and other needs.",
   href: "/registration-portal",
 };
 
@@ -27,24 +27,25 @@ export default function Home() {
       <section className="container-x grid items-center gap-10 pt-8 pb-14 md:pt-12 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-10 lg:pb-24">
         <div>
           <h1 className="rise display text-[clamp(2.9rem,5.4vw,5.4rem)] text-balance text-forest">
-            Food &amp; Foods, Power &amp; Water for public
+            Food <span className="text-[0.5em] whitespace-nowrap text-leaf">(Ready to Eat &amp; Drink)</span> &amp; Foods{" "}
+            <span className="text-[0.5em] whitespace-nowrap text-leaf">(Ready to Cook)</span>, Power &amp; Water for public
           </h1>
           <p className="rise-1 mt-6 max-w-[50ch] text-lg text-stone">
             Food is ready to eat and drink. Foods is ready to cook. We also make clean, alkaline drinking water from the
-            air, and power. Our aim is one complete meal for everyone, especially poor families, who get the full Food
+            air, and power. Our aim is one complete meal for everyone, especially poor families, who get the full Food (Ready to Eat & Drink)
             package for just ₹24.
           </p>
           <div className="rise-2 mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href="/divisions">See what we do</ButtonLink>
             <ButtonLink
-              href={waLink("Hello, I would like to buy Food packages and donate them to families in need.")}
+              href={waLink("Hello, I would like to buy Food (Ready to Eat & Drink) packages and donate them to families in need.")}
               variant="donate"
             >
-              Purchase &amp; Donate Food &amp; Foods
+              Purchase &amp; Donate Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook)
             </ButtonLink>
           </div>
           <p className="rise-2 mt-3 max-w-[50ch] text-sm text-stone">
-            Buy Food packages and give them to families in need yourself.
+            Buy Food (Ready to Eat & Drink) packages and give them to families in need yourself.
           </p>
           <PhoneBig className="rise-3 mt-8 border-t border-line pt-6" />
         </div>
@@ -60,7 +61,7 @@ export default function Home() {
 
       <Marquee
         label="Our divisions"
-        items={["Food & Foods", "One Nation One Price", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
+        items={["Food (Ready to Eat & Drink) & Foods (Ready to Cook)", "One Nation One Price", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
       />
 
       {/* Who we are */}
@@ -110,11 +111,11 @@ export default function Home() {
 
       {/* Food & Foods */}
       <section className="container-x py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
-          <div className="max-w-[50ch] text-lg text-stone md:text-xl">
+          <div className="max-w-[50ch] text-lg text-stone md:text-xl lg:pt-2">
             <p>
-              Food &amp; Foods are packed with <strong className="text-forest">retort technology</strong>: each pack is
+              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are packed with <strong className="text-forest">retort technology</strong>: each pack is
               sealed, then heated inside the seal to kill germs, so the food stays safe without preservatives or a fridge.
             </p>
             <p className="mt-3">
@@ -128,8 +129,8 @@ export default function Home() {
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
-            { name: "Food", kind: "Ready to eat & drink", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹24 each, ₹124 for the bucket, at the same price worldwide." },
-            { name: "Foods", kind: "Ready to cook", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Produced by Farmer Producer Organisations (FPO). Dehydrated and retort packed. ₹24 for each 100 g product." },
+            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹24 each, ₹124 for the bucket, at the same price worldwide." },
+            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Produced by Farmer Producer Organisations (FPO). Dehydrated and retort packed. ₹24 for each 100 g product." },
           ].map((r) => (
             <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
               <div className="relative aspect-[3/2]">
@@ -152,7 +153,7 @@ export default function Home() {
                 {r.note ? <p className="mt-6 rounded-[1.25rem] bg-lime/25 p-5 text-lg text-forest">{r.note}</p> : null}
                 <div className="mt-auto pt-7">
                   <Link href={r.href} className="text-lg font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-                    More about {r.name}
+                    More about {r.name} {r.kind}
                   </Link>
                 </div>
               </div>
@@ -166,22 +167,22 @@ export default function Home() {
           <div className="flex flex-col justify-center p-7 md:p-10">
             <h3 className="display text-[clamp(2rem,3.4vw,3rem)] text-lime">One bucket, one meal</h3>
             <p className="mt-3 max-w-[48ch] text-paper/85">
-              Food &amp; Foods are given out in this bucket. It contains five varieties of packed food, sufficient for{" "}
+              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in this bucket. It contains five varieties of packed food, sufficient for{" "}
               <strong className="text-paper">a single meal</strong>.
             </p>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <p>
                 <span className="display block text-6xl text-lime">₹{foodRange.price}</span>
-                <span className="text-paper/80">the full Food package: five products at ₹24 each, plus ₹4 for the bucket</span>
+                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package: five products at ₹24 each, plus ₹4 for the bucket</span>
               </p>
               <p>
                 <span className="display block text-6xl text-lime">₹{foodRange.bplPrice}</span>
-                <span className="text-paper/80">the full Food package for registered BPL families</span>
+                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package for registered BPL families</span>
               </p>
             </div>
             <p className="mt-6 max-w-[52ch] text-paper/85">Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="/projects/food" variant="light">See Food &amp; Foods</ButtonLink>
+              <ButtonLink href="/projects/food" variant="light">See Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook)</ButtonLink>
               <ButtonLink href="/registration-portal/bpl-family" variant="outline-light">Register a BPL family</ButtonLink>
             </div>
           </div>
@@ -230,7 +231,7 @@ export default function Home() {
             <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,4rem)]">Farmer Producer Organisations</h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
               Farmer Producer Organisations (FPO) are at the heart of our work. We procure products directly from
-              farmers&apos; organisations for our Food &amp; Foods initiatives.
+              farmers&apos; organisations for our Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) initiatives.
             </p>
             <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
               We will provide the verified production cost plus a 50% profit margin to the producer, ensuring fair
@@ -242,7 +243,7 @@ export default function Home() {
               {[
                 "We will provide production cost + 50% profit margin.",
                 "Transparent disclosure of production costs.",
-                "Food items only.",
+                "Food (Ready to Eat & Drink) items only.",
                 "Secure payments through banks.",
                 "New FPO (Farmer Producer Organisations) are welcome.",
               ].map((t) => (
@@ -258,7 +259,7 @@ export default function Home() {
             </div>
           </div>
           <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
-            <Image src="/images/site/agriculture-tea.jpg" alt="Rows of green crops on a farm" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/site/tea-plantation.png" alt="A lush green tea plantation under a cloudy sky" fill sizes="100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -284,14 +285,6 @@ export default function Home() {
                   pipeline is needed. Local people we train make the water alkaline and bottle it, so families earn a
                   steady income and waterborne illness falls.
                 </p>
-                <ol className="mt-6 grid gap-2 sm:grid-cols-4">
-                  {waterGenerator.technology.map(([t], i) => (
-                    <li key={t} className="rounded-xl bg-water px-3 py-2.5 text-sm font-semibold text-forest">
-                      <span className="mr-1.5 text-leaf">{i + 1}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
                 <ul data-reveal-stagger className="mt-6 grid gap-2 sm:grid-cols-2">
                   {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
                     <li key={t} className="flex gap-2.5">
@@ -493,11 +486,11 @@ export default function Home() {
             <p className="display mt-3 text-[clamp(1.6rem,3.5vw,2.6rem)] text-lime">For poor families</p>
             <div data-reveal className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="max-w-[52ch] text-lg text-paper/85">
-                We find poor families and hand them food: Food, ready to eat, and Foods, ready to cook. Every donation puts
+                We find poor families and hand them food: Food (Ready to Eat & Drink) and Foods (Ready to Cook). Every donation puts
                 more packs in the hands of a family that needs them.
               </p>
               <ButtonLink href="/donate" variant="donate" className="shrink-0 px-8 py-4 text-center text-lg">
-                Donate now for Food & Foods for deserving poor families
+                Donate now for Food (Ready to Eat & Drink) & Foods (Ready to Cook) for deserving poor families
               </ButtonLink>
             </div>
           </div>

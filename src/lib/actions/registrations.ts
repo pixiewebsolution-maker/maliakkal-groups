@@ -164,7 +164,7 @@ export async function submitBpl(_prev: FormState, form: FormData): Promise<FormS
     await sendMail({
       to: v.email,
       subject: `BPL family registration received: ${registrationNo}`,
-      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Once your family is verified, you can buy the full Food package for ₹24.`,
+      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Once your family is verified, you can buy the full Food (Ready to Eat & Drink) package for ₹24.`,
     });
   }
   return { ok: true, message: registrationNo };
