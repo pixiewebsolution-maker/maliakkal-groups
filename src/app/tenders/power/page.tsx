@@ -3,7 +3,7 @@ import { TenderTrackPage } from "@/components/TenderTrackPage";
 import { tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
-  title: "Tender for Power (Electricity): Solar, Wind, Generators and Storage",
+  title: "Tender for Power (Renewable Energy)",
   description:
     "Tenders for electricity for our projects: solar, wind, battery generators and energy storage. Supply, installation and maintenance. Terms and conditions.",
   alternates: { canonical: tenderTracks.power.href },

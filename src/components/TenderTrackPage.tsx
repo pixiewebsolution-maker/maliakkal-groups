@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import { Suspense } from "react";
 import { VendorButtons } from "./VendorButtons";
 import { OpenTenders } from "./TenderList";
+import { TenderName } from "./TenderTracks";
 import { tenderTracks, type TenderTrack } from "@/lib/portal";
 
 /** A page for one kind of tender: what it's for, its open tenders, and its terms and conditions. */
@@ -15,24 +16,27 @@ export function TenderTrackPage({ track }: { track: TenderTrack }) {
         <Link href="/tenders" className="font-semibold text-forest underline decoration-leaf underline-offset-4">
           All tenders
         </Link>
-        <p className="rise mt-6 font-semibold text-leaf">{track.sub}</p>
-        <h1 className="rise display mt-2 max-w-[20ch] text-[clamp(2.6rem,6vw,4.8rem)] text-balance text-forest">{track.name}</h1>
+        <h1 className="rise display mt-6 max-w-[20ch] text-[clamp(2.6rem,6vw,4.8rem)] text-balance text-forest">
+          <TenderName name={track.name} bracketClass="text-leaf" />
+        </h1>
         <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">{track.intro}</p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
           <VendorButtons page="tenders" />
         </div>
       </section>
 
-      <section className="container-x pb-16">
-        <dl className={`grid gap-4 rounded-[2rem] p-6 sm:grid-cols-2 md:p-8 xl:grid-cols-4 ${dark ? "bg-forest text-paper" : "bg-water text-forest"}`}>
-          {track.points.map(([t, d]) => (
-            <div key={t} className="flex flex-col-reverse justify-end gap-1">
-              <dd className={dark ? "text-paper/80" : "text-stone"}>{d}</dd>
-              <dt className={`display text-2xl ${dark ? "text-lime" : "text-forest"}`}>{t}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {track.points.length > 0 && (
+        <section className="container-x pb-16">
+          <dl className={`grid gap-4 rounded-[2rem] p-6 sm:grid-cols-2 md:p-8 xl:grid-cols-4 ${dark ? "bg-forest text-paper" : "bg-water text-forest"}`}>
+            {track.points.map(([t, d]) => (
+              <div key={t} className="flex flex-col-reverse justify-end gap-1">
+                <dd className={dark ? "text-paper/80" : "text-stone"}>{d}</dd>
+                <dt className={`display text-2xl ${dark ? "text-lime" : "text-forest"}`}>{t}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section className="container-x pb-20">
         <h2 className="display text-4xl text-forest">Open now</h2>

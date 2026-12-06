@@ -57,7 +57,7 @@ export default function DivisionsPage() {
                 />
               </div>
               <div className="flex flex-col justify-center p-8 md:p-14">
-                <h2 className={`display text-[clamp(2.4rem,4.5vw,3.8rem)] ${dark ? "text-paper" : "text-forest"}`}>
+                <h2 className={`display text-[clamp(2.4rem,4.5vw,3.8rem)] ${dark ? "text-paper" : "text-forest"} ${d.org ? "normal-case" : ""}`}>
                   {d.name}
                   {d.badge ? (
                     <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3.5 py-1.5 align-middle text-2xl leading-none whitespace-nowrap text-white">

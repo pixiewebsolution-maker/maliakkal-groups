@@ -17,8 +17,6 @@ const orderLink = waLink("Hello, I would like to order the Food (Ready to Eat & 
 
 const priceRows: [string, string][] = [
   ["Each product (MRP)", rupees(foodRange.itemPrice)],
-  ["All five products", rupees(foodRange.basePrice)],
-  ["Bucket and packing", rupees(foodRange.packing)],
 ];
 
 const foodsRules = {

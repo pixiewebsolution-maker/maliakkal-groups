@@ -86,7 +86,8 @@ export function Footer() {
 
           <div>
             <h2 className="display text-xl text-paper">Visit or call</h2>
-            <address className="mt-4 not-italic">
+            <p className="mt-4 font-semibold text-lime">{site.address.label}</p>
+            <address className="mt-1 not-italic">
               {site.address.lines.map((l) => (
                 <span key={l} className="block">
                   {l}

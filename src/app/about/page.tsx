@@ -176,7 +176,7 @@ export default function AboutPage() {
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">From Kerala, for all of India</h2>
             <p data-reveal className="mt-6 max-w-[54ch] text-lg text-stone">
-              Our office is in Kuruvilassery, Mala, in Thrissur district, Kerala, and our outlets and vendors work across the country.
+              Our registered office is at {site.address.lines.join(", ")}. Our outlets and vendors work across the country.
               Call, WhatsApp or email us and we will reply.
             </p>
           </div>

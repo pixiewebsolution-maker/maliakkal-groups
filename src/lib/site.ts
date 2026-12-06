@@ -44,8 +44,9 @@ export const site = {
   landlineHref: "tel:+914802894974",
   mobile: "+91-9400594974",
   mobileHref: "tel:+919400594974",
-  /** The only address used anywhere on the site. */
+  /** The registered office: the only address used anywhere on the site. */
   address: {
+    label: "Registered office",
     lines: [
       "12/611 Maliakkal Building",
       "Parudeesa Line, Near Anganwadi",
@@ -274,7 +275,7 @@ export const shares = {
   text: "The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share.",
   facts: [
     ["Proposed share value", "1.24 paise to ₹1.24 lakh per share"],
-    ["Who can invest", "Individuals aged 24 and above"],
+    ["Who can invest", "Individuals above 18"],
     ["Annual profit share", "Up to 45%, subject to actual profits"],
     ["How to pay", "Cheque or digital payment"],
   ] as [string, string][],
@@ -380,12 +381,10 @@ export const waterGenerator = {
  */
 export const foodRange = {
   /** The bucket the Food & Foods packs are given out in. */
-  bucket: { image: "/images/site/food-bucket.webp", alt: "The Food (Ready to Eat & Drink) & Foods (Ready to Cook) bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus and the Bible verse Matthew 11:28" },
+  bucket: { image: "/images/site/bucket-we-serve.png", alt: "The Food (Ready to Eat & Drink) & Foods (Ready to Cook) bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus, the words \"we serve food and foods\" and the Bible verse Matthew 11:28" },
   /** The package: five products and the bucket. */
   price: 124,
   itemPrice: 24,
-  basePrice: 120,
-  packing: 4,
   bplPrice: 24,
   /** Proposed, depending on the product and the validated preservation process. */
   shelfLife: { min: 5, max: 25, text: "Proposed shelf life: a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process." },
@@ -564,7 +563,7 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "Each of the five products is ₹24, so all five cost ₹120. With ₹4 for the bucket, the package is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
+    a: "The full package, all five products in one bucket, is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
   },
   {
     q: "How do BPL families get the package for ₹24?",

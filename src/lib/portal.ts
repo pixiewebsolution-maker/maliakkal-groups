@@ -212,7 +212,8 @@ export const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math
 
 /* ------------------------------------------------------------ tender types */
 
-const FEE_TEXT = "₹2,024 + 18% GST (₹2,388.32)";
+/** The tender application fee, as shown to vendors. */
+export const FEE_TEXT = "₹2,024 + 18% GST (₹2,388.32)";
 const LC_PAYMENT =
   "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms.";
 const FEE_TERM: [string, string] = [
@@ -220,6 +221,12 @@ const FEE_TERM: [string, string] = [
   `Each tender application costs ${FEE_TEXT}, paid online. The fee is not refunded.`,
 ];
 /** Compulsory for every vendor, on every kind of tender. */
+/** Food and Foods raw materials: vegetables, fruits and anything else perishable must be fully dehydrated. */
+const DEHYDRATED_TERM: [string, string] = [
+  "Dehydrated only",
+  "Vegetables and fruits must be 100% dehydrated. Any other perishable item must also be dehydrated before it is supplied. Fresh perishable items are not accepted.",
+];
+
 const INSURANCE_TERM: [string, string] = [
   "Insurance (compulsory)",
   "Insurance is compulsory. You must insure everything connected with your work for us, such as your premises, machinery, materials, stock, goods on the way to us, and the people who work for you. Arrange and pay for this insurance yourself, keep it valid until the work is complete, and show the policy whenever we ask. Any loss or damage that is not insured is your responsibility.",
@@ -231,7 +238,13 @@ const COMMON_TERMS: [string, string][] = [
 ];
 
 /** The five Food products (ready to eat and drink) that FPO make for us. */
-export const foodProducts = ["Herbal immunity tea", "Herbal black coffee (made from dried jackfruit seeds)", "Noodles", "Pickle", "Dehydrated mixed fruits"] as const;
+export const foodProducts = [
+  "Herbal immunity tea",
+  "Herbal black coffee (made from dried jackfruit seeds)",
+  "Noodles (23 kinds of rice, including bamboo rice, with green jackfruit powder and a little stevia)",
+  "Dehydrated vegetable pickle",
+  "Dehydrated mixed fruits",
+] as const;
 
 /**
  * The five kinds of tender, each with its own page and its own terms and conditions.
@@ -240,18 +253,17 @@ export const foodProducts = ["Herbal immunity tea", "Herbal black coffee (made f
 export const tenderTracks = {
   fpo: {
     key: "fpo",
-    name: "Tender for FPO (Farmer Producer Organisation)",
-    short: "FPO tenders for Food (Ready to Eat & Drink)",
-    sub: "Food (Ready to Eat & Drink)",
-    cta: "View FPO Tenders for Food (Ready to Eat & Drink)",
+    name: "Tender for Food (Ready to Eat & Drink)",
+    short: "Food (Ready to Eat & Drink) tenders",
+    cta: "Apply for Food tenders",
     href: "/tenders/fpo",
     categories: ["edible"] as ProductCategory[],
     intro:
-      "For FPO (Farmer Producer Organisations) that make our five Food (Ready to Eat & Drink) products. We pay a fair price, and payment is secured by an Inland Letter of Credit.",
+      "For FPO (Farmer Producer Organisations) that supply the raw materials to make our five Food (Ready to Eat & Drink) products. We pay a fair price, and payment is secured by an Inland Letter of Credit.",
     points: [
+      ["Who can apply", "FPO (Farmer Producer Organisations)."],
+      ["Items required", `Raw materials to make our five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}.`],
       ["Fair price", "We will provide the verified production cost plus a 50% profit margin."],
-      ["Eligible food products", `${foodProducts.join(", ").replace(/, ([^,]*)$/, " and $1")}.`],
-      ["Secure payment", LC_PAYMENT],
       ["Consultancy & Technical Support", "Available upon request."],
     ] as [string, string][],
     /** Shown on the FPO page and in the FPO tender application form. */
@@ -268,8 +280,9 @@ export const tenderTracks = {
       ["Who can apply", "Registered FPO (Farmer Producer Organisations) and farmers' groups, including new FPO."],
       [
         "What you can supply",
-        `Only the five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}. Raw materials for Foods (Ready to Cook) are bought through the Foods (Ready to Cook) raw materials tender.`,
+        `Raw materials to make our five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}. Raw materials for Foods (Ready to Cook) are bought through the Foods (Ready to Cook) tender.`,
       ],
+      DEHYDRATED_TERM,
       ["Price", "We pay the verified production cost plus a 50% profit margin. Give your production cost with your offer. Our team will check how it was worked out."],
       ["Quality", "Products must match the quality, quantity and packing in the tender. We prefer natural and organic ingredients, free from harmful chemicals. Each lot may be tested before we accept it, and a lot that fails can be returned."],
       ["Payment", `Payment is made against our purchase order: ${LC_PAYMENT.charAt(0).toLowerCase()}${LC_PAYMENT.slice(1)}`],
@@ -285,23 +298,21 @@ export const tenderTracks = {
   },
   foods: {
     key: "foods",
-    name: "Tender for Foods (Ready to Cook) – Raw Materials",
-    short: "Foods (Ready to Cook) raw material tenders",
-    sub: "Foods (Ready to Cook) raw materials",
-    cta: "View Foods (Ready to Cook) raw material tenders",
+    name: "Tender for Foods (Ready to Cook)",
+    short: "Foods (Ready to Cook) tenders",
+    cta: "Apply for Foods tenders",
     href: "/tenders/foods-raw-materials",
     categories: ["foods_raw"] as ProductCategory[],
     intro:
       "For farmers, FPO (Farmer Producer Organisations) and suppliers who supply the raw materials for Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits.",
     points: [
-      ["What we buy", "Foods (Ready to Cook) raw materials: millets, rice, wheat, vegetables and fruits."],
-      ["Bank guarantee", "Suppliers give a bank guarantee equal to 100% of the total project cost."],
-      ["Secure payment", LC_PAYMENT],
-      ["Quality checked", "Each lot is checked before we accept it."],
+      ["Who can apply", "Farmers, FPO (Farmer Producer Organisations) and suppliers."],
+      ["Items required", "Raw materials to make Foods (Ready to Cook): millets, rice, wheat, and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
     ] as [string, string][],
     terms: [
       ["Who can apply", "Farmers' groups, FPO (Farmer Producer Organisations), companies, firms and individuals registered as vendors, who grow or supply food raw materials."],
       ["What you can supply", "The raw materials needed to make Foods (Ready to Cook), such as millets, rice, wheat, vegetables and fruits, as listed in each tender."],
+      DEHYDRATED_TERM,
       ["Bank guarantee", "Give a bank guarantee equal to 100% of the total project cost, as stated in the tender, before the purchase order is issued."],
       ["Quality", "Raw materials must match the quality, quantity and packing in the tender, and be free from harmful chemicals. Each lot may be tested before we accept it, and a lot that fails can be returned."],
       ["Price", "Quote a firm price that includes transport to the delivery place, unless the tender says otherwise."],
@@ -314,19 +325,15 @@ export const tenderTracks = {
   },
   power: {
     key: "power",
-    name: "Tender for Power (Electricity)",
-    short: "power (electricity) tenders",
-    sub: "Solar, wind, generators and energy storage",
-    cta: "View power tenders",
+    name: "Tender for Power (Renewable Energy)",
+    short: "power (renewable energy) tenders",
+    cta: "Apply for Power tenders",
     href: "/tenders/power",
     categories: ["fuel_energy"] as ProductCategory[],
     intro:
       "For companies, firms and contractors who can supply, install and maintain electricity for our projects: solar, wind, battery generators such as the E-Generator, and energy storage.",
     points: [
-      ["What we buy", "Solar, wind, battery generators and energy storage."],
-      ["Work covered", "Supply, installation, testing, training and maintenance."],
-      ["Secure payment", LC_PAYMENT],
-      ["Safety first", "Electrical work must meet the safety rules and Indian standards."],
+      ["Items required", "Renewable energy from sun and wind, and battery storage."],
     ] as [string, string][],
     terms: [
       ["Who can apply", "Companies, firms, contractors and individuals registered as vendors, who can supply, install or maintain electricity generation and storage."],
@@ -345,19 +352,15 @@ export const tenderTracks = {
   },
   water: {
     key: "water",
-    name: "Tender for Water",
-    short: "water tenders",
-    sub: "Drinking water machines, purification and bottling",
-    cta: "View water tenders",
+    name: "Tender for Water (AWG Water)",
+    short: "water (AWG water) tenders",
+    cta: "Apply for Water tenders",
     href: "/tenders/water",
     categories: ["water"] as ProductCategory[],
     intro:
       "For companies, firms and contractors who can supply, install and maintain what our water project needs: atmospheric water generators (AWG), water purification, and bottling.",
     points: [
-      ["What we buy", "Drinking water machines (AWG), purification and bottling."],
-      ["Work covered", "Supply, installation, testing, training and maintenance."],
-      ["Secure payment", LC_PAYMENT],
-      ["Safe water", "Drinking water must meet the Indian standard IS 10500."],
+      ["Items required", "AWG machines that make drinking water from air, and water purification and bottling."],
     ] as [string, string][],
     terms: [
       ["Who can apply", "Companies, firms, contractors and individuals registered as vendors, who can supply, install or maintain drinking water machines, purification or bottling."],
@@ -379,18 +382,12 @@ export const tenderTracks = {
     key: "others",
     name: "Tender for Others",
     short: "other tenders",
-    sub: "Land, vehicles, machinery and more",
-    cta: "View other tenders",
+    cta: "Apply for other tenders",
     href: "/tenders/others",
     categories: ["land", "vehicles", "machinery", "other"] as ProductCategory[],
     intro:
       "For companies, firms, contractors and individuals who can meet the other needs of our projects: land, vehicles, machinery, and other materials and services.",
-    points: [
-      ["Land", "Land for our projects."],
-      ["Vehicles", "Vehicles for transport and delivery."],
-      ["Machinery", "Machines for making, processing and packing."],
-      ["Other materials and services", "Anything else our projects need."],
-    ] as [string, string][],
+    points: [] as [string, string][],
     terms: [
       ["Who can apply", "Companies, firms, contractors and individuals registered as vendors, who can supply or provide land, vehicles, machinery, or other materials and services."],
       ["PAN and GST", "You need a PAN to apply, and a valid GST registration where the law requires one."],

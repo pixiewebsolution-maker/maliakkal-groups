@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageCircle } from "lucide-react";
-import { BrandCard } from "@/components/Logo";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { Marquee } from "@/components/Marquee";
@@ -9,7 +8,6 @@ import { CountUp } from "@/components/CountUp";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 import { ProjectTeam } from "@/components/ProjectTeam";
-import { PhoneBig } from "@/components/PhoneBig";
 import { divisions, eGenerator, foodRange, homeFaqs, photo, registrations, sectors, shares, site, waLink, waterGenerator, img } from "@/lib/site";
 
 const tenderRegistration = {
@@ -23,35 +21,38 @@ const tenderRegistration = {
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="container-x grid items-center gap-10 pt-8 pb-14 md:pt-12 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pt-10 lg:pb-24">
-        <div>
-          <h1 className="rise display text-[clamp(2.9rem,5.4vw,5.4rem)] text-balance text-forest">
-            Food <span className="text-[0.5em] whitespace-nowrap text-leaf">(Ready to Eat &amp; Drink)</span> &amp; Foods{" "}
-            <span className="text-[0.5em] whitespace-nowrap text-leaf">(Ready to Cook)</span>, Power &amp; Water for public
-          </h1>
-          <p className="rise-1 mt-6 max-w-[50ch] text-lg text-stone">
-            Food is ready to eat and drink. Foods is ready to cook. We also make clean, alkaline drinking water from the
-            air, and power. Our aim is one complete meal for everyone, especially poor families, who get the full Food (Ready to Eat & Drink)
-            package for just ₹24.
-          </p>
-          <div className="rise-2 mt-8 flex flex-wrap items-center gap-3">
+      {/* Hero: the heading and what we do side by side from the same top line, then the two actions underneath both. */}
+      <section className="container-x grid gap-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-x-16 lg:gap-y-10 lg:pt-16 lg:pb-24">
+        {/* One line per project, so the brackets always stay with their word. */}
+        <h1 className="rise display text-[clamp(2.7rem,5vw,4.8rem)] text-forest">
+          <span className="block">
+            Food <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Eat &amp; Drink)</span>
+          </span>
+          <span className="block">
+            Foods <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Cook)</span>,
+          </span>
+          <span className="block">Power &amp; Water</span>
+          <span className="block">for public</span>
+        </h1>
+        <p className="rise-1 max-w-[46ch] text-xl text-ink lg:pt-2">
+          <span className="block">Food is ready to eat and drink.</span>
+          Foods is ready to cook. We also make clean alkaline drinking water from the air, purified by oxidation
+          cleaning, and power. Our aim is one complete meal for everyone, especially poor families, who get the full
+          Food (Ready to Eat &amp; Drink) package for just ₹24.
+        </p>
+        <div className="rise-2 lg:col-span-2">
+          <div className="flex flex-wrap items-center gap-3">
             <ButtonLink href="/divisions">See what we do</ButtonLink>
             <ButtonLink
               href={waLink("Hello, I would like to buy Food (Ready to Eat & Drink) packages and donate them to families in need.")}
               variant="donate"
             >
-              Purchase &amp; Donate Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook)
+              Purchase &amp; Donate Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook)
             </ButtonLink>
           </div>
-          <p className="rise-2 mt-3 max-w-[50ch] text-sm text-stone">
-            Buy Food (Ready to Eat & Drink) packages and give them to families in need yourself.
+          <p className="rise-2 mt-3 max-w-[50ch] text-stone">
+            Buy Food (Ready to Eat &amp; Drink) packages and give them to families in need yourself.
           </p>
-          <PhoneBig className="rise-3 mt-8 border-t border-line pt-6" />
-        </div>
-        <div className="rise-2 relative mx-auto w-full max-w-[40rem]">
-          <div aria-hidden className="absolute inset-x-[8%] top-[12%] bottom-0 -z-10 rounded-[2rem] bg-leaf/15 blur-2xl" />
-          <BrandCard priority sizes="(min-width: 1024px) 40rem, 92vw" className="h-auto w-full drop-shadow-[0_24px_40px_rgb(19_58_42/0.22)]" />
         </div>
       </section>
 
@@ -122,14 +123,11 @@ export default function Home() {
               They are made with more than 22 herbs that build immunity, and are fully organic and chemical-free.
             </p>
             <p className="mt-3 font-semibold text-forest">{foodRange.shelfLife.text}</p>
-            <Link href="/projects/food#retort" className="mt-3 inline-block font-semibold text-forest underline decoration-leaf underline-offset-4">
-              How retort packing works
-            </Link>
           </div>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
-            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹24 each, ₹124 for the bucket, at the same price worldwide." },
+            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
             { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Produced by Farmer Producer Organisations (FPO). Dehydrated and retort packed. ₹24 for each 100 g product." },
           ].map((r) => (
             <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
@@ -151,11 +149,6 @@ export default function Home() {
                   ))}
                 </ul>
                 {r.note ? <p className="mt-6 rounded-[1.25rem] bg-lime/25 p-5 text-lg text-forest">{r.note}</p> : null}
-                <div className="mt-auto pt-7">
-                  <Link href={r.href} className="text-lg font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-                    More about {r.name} {r.kind}
-                  </Link>
-                </div>
               </div>
             </article>
           ))}
@@ -173,7 +166,7 @@ export default function Home() {
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <p>
                 <span className="display block text-6xl text-lime">₹{foodRange.price}</span>
-                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package: five products at ₹24 each, plus ₹4 for the bucket</span>
+                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package: all five products in one bucket</span>
               </p>
               <p>
                 <span className="display block text-6xl text-lime">₹{foodRange.bplPrice}</span>
@@ -205,7 +198,7 @@ export default function Home() {
                 href={`/divisions#${d.slug}`}
                 className="group grid items-center gap-5 py-7 md:grid-cols-[1.25fr_1.3fr_auto] md:gap-10"
               >
-                <span className="display text-[clamp(2rem,3.6vw,3rem)] text-forest transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-leaf">
+                <span className={`display text-[clamp(2rem,3.6vw,3rem)] text-forest transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-leaf ${d.org ? "normal-case" : ""}`}>
                   {d.name}
                   {d.badge ? (
                     <span className="ml-3 inline-block -translate-y-[0.12em] rounded-full bg-leaf px-3 py-1.5 align-middle text-xl leading-none whitespace-nowrap text-white">
@@ -328,8 +321,20 @@ export default function Home() {
       {/* E-Generator */}
       <section className="container-x py-20 md:py-28">
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 lg:grid-cols-[1fr_1.1fr]">
-          <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
-            <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="bg-white object-contain p-6" />
+          {/* The E Gen set, and below it the wind turbines and solar panels that can charge it. */}
+          <div data-reveal="zoom" className="grid lg:grid-rows-2">
+            <div className="relative min-h-[17rem] bg-white">
+              <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain p-6" />
+            </div>
+            <div className="relative min-h-[15rem]">
+              <Image
+                src="/images/site/power-wind-solar.webp"
+                alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
           <div className="p-7 md:p-12">
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">E‑Generator</h2>
@@ -379,10 +384,6 @@ export default function Home() {
               charitable work, directing donations and the group&apos;s resources to families who need safe drinking
               water, fair food prices and care.
             </p>
-            <PhoneBig className="mt-8 border-t border-line pt-6" />
-            <div data-reveal className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/about">Meet the group</ButtonLink>
-            </div>
           </div>
         </div>
       </section>

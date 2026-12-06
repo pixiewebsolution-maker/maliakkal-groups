@@ -30,14 +30,13 @@ export default function TendersPage() {
         <p className="rise-2 mt-6 text-stone">
           Each kind of tender has its own page and terms:
         </p>
-        <ul className="rise-2 mt-2 space-y-1 text-stone">
+        <ol className="rise-2 mt-2 list-decimal space-y-1 pl-6 text-stone marker:font-semibold marker:text-forest">
           {Object.values(tenderTracks).map((t) => (
             <li key={t.key}>
               <Link href={t.href} className="font-semibold text-forest underline decoration-leaf underline-offset-4">{t.name}</Link>
-              {" "}({t.sub})
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       <section className="container-x pb-20">

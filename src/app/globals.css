@@ -10,9 +10,19 @@
   --color-saffron: #f26b1d;
   --color-saffron-2: #d9560c;
   --color-ink: #18211c;
-  --color-stone: #56625b;
+  --color-stone: #46524b;
   --color-line: #d5dac8;
   --color-water: #dfe9ee;
+
+  /* Text sizes one step larger than Tailwind's defaults, so body text is easy to read. Headings set their own sizes. */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.55;
 
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-barlow), system-ui, sans-serif;
@@ -39,7 +49,8 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
+    font-weight: 500;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }

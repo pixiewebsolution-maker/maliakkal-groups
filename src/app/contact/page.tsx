@@ -56,7 +56,7 @@ export default function ContactPage() {
               <div className="flex gap-4">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
                 <div>
-                  <h2 className="font-semibold text-forest">Visit us</h2>
+                  <h2 className="font-semibold text-forest">{site.address.label}</h2>
                   <address className="mt-1 text-stone not-italic">
                     {site.address.lines.map((l, i) => (
                       <span key={l} className="block">
