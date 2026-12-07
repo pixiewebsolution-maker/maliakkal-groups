@@ -4,7 +4,6 @@ import { Check, MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { Marquee } from "@/components/Marquee";
-import { CountUp } from "@/components/CountUp";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 import { ProjectTeam } from "@/components/ProjectTeam";
@@ -58,7 +57,47 @@ export default function Home() {
 
       <KisanKiJawan compact />
 
-      <TenderTracks />
+      {/* FPO (Farmer Producer Organisations) */}
+      <section className="container-x pt-16 md:pt-20">
+        <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
+          <div className="p-8 md:p-14">
+            <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,4rem)]">Farmer Producer Organisations</h2>
+            <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
+              Farmer Producer Organisations (FPO) are at the heart of our work. We procure products directly from
+              farmers&apos; organisations for our Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) initiatives.
+            </p>
+            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
+              We will provide the verified production cost plus a 50% profit margin to the producer, ensuring fair
+              compensation for farmers. All production costs must be disclosed transparently and supported by the
+              necessary documentation.
+            </p>
+            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">Payments will be processed securely through banks.</p>
+            <ul data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                "We will provide production cost + 50% profit margin.",
+                "Transparent disclosure of production costs.",
+                "Food (Ready to Eat & Drink) items only.",
+                "Secure payments through banks.",
+                "New FPO (Farmer Producer Organisations) are welcome.",
+              ].map((t) => (
+                <li key={t} className="flex gap-2.5">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div data-reveal className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href="/register" variant="light">Register your FPO</ButtonLink>
+              <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
+            </div>
+          </div>
+          <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
+            <Image src="/images/site/tea-plantation.png" alt="A lush green tea plantation under a cloudy sky" fill sizes="100vw" className="object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <TenderTracks beside={{ power: <EGeneratorPanel />, water: <WaterPanel /> }} />
 
       <Marquee
         label="Our divisions"
@@ -217,147 +256,6 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* FPO (Farmer Producer Organisations) */}
-      <section className="container-x pb-20 md:pb-28">
-        <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
-          <div className="p-8 md:p-14">
-            <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,4rem)]">Farmer Producer Organisations</h2>
-            <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
-              Farmer Producer Organisations (FPO) are at the heart of our work. We procure products directly from
-              farmers&apos; organisations for our Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) initiatives.
-            </p>
-            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
-              We will provide the verified production cost plus a 50% profit margin to the producer, ensuring fair
-              compensation for farmers. All production costs must be disclosed transparently and supported by the
-              necessary documentation.
-            </p>
-            <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">Payments will be processed securely through banks.</p>
-            <ul data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
-              {[
-                "We will provide production cost + 50% profit margin.",
-                "Transparent disclosure of production costs.",
-                "Food (Ready to Eat & Drink) items only.",
-                "Secure payments through banks.",
-                "New FPO (Farmer Producer Organisations) are welcome.",
-              ].map((t) => (
-                <li key={t} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/register" variant="light">Register your FPO</ButtonLink>
-              <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
-            </div>
-          </div>
-          <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
-            <Image src="/images/site/tea-plantation.png" alt="A lush green tea plantation under a cloudy sky" fill sizes="100vw" className="object-cover" />
-          </div>
-        </div>
-      </section>
-
-      {/* Fresh & Alkaline Water Project from Air */}
-      <section className="bg-water">
-        <div className="container-x py-20 md:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 data-reveal className="display max-w-[18ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Fresh & Alkaline Water Project from Air</h2>
-            <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>Project report</ButtonLink>
-          </div>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-            <article data-reveal className="shadow-card overflow-hidden rounded-[2rem] bg-paper-2">
-              <div data-reveal="zoom" className="relative aspect-[8/5]">
-                <Image src={waterGenerator.image} alt={waterGenerator.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-              </div>
-              <div className="p-7 md:p-10">
-                <h3 className="display text-4xl text-forest">Drinking water made from the air</h3>
-                <p data-reveal className="mt-4 max-w-[56ch] text-stone">
-                  Our AWG Water machines use <strong className="text-forest">atmospheric water generation</strong>: they
-                  draw in air, cool it until its moisture turns into water, then filter and treat it. No well, river or
-                  pipeline is needed. Local people we train make the water alkaline and bottle it, so families earn a
-                  steady income and waterborne illness falls.
-                </p>
-                <ul data-reveal-stagger className="mt-6 grid gap-2 sm:grid-cols-2">
-                  {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
-                    <li key={t} className="flex gap-2.5">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div data-reveal className="mt-8">
-                  <ButtonLink href="/projects/water">About the water project</ButtonLink>
-                </div>
-              </div>
-            </article>
-
-            <article data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-forest text-paper">
-              <div className="p-7 md:p-10">
-                <h3 className="display text-4xl">AWG Water</h3>
-                <p className="mt-1 font-semibold text-lime">water.maliakkalgroup.com</p>
-                <p className="mt-4 text-paper/75">
-                  Makes safe drinking water from the atmosphere for homes, offices, hospitals and whole communities.
-                  It needs no water source at all.
-                </p>
-                <p className="mt-8 flex items-baseline gap-3">
-                  <CountUp to={1000} className="display text-7xl text-lime" />
-                  <span className="text-paper/75">litres a day capacity</span>
-                </p>
-                <ul data-reveal-stagger className="mt-8 flex flex-wrap gap-2">
-                  {waterGenerator.features.slice(0, 4).map((f) => (
-                    <li key={f} className="rounded-full border border-paper/20 px-3.5 py-1.5 text-sm">{f}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-auto px-7 pb-7 md:px-10 md:pb-10">
-                <ButtonLink href="/projects/water#generator" variant="light">See the models</ButtonLink>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* E-Generator */}
-      <section className="container-x py-20 md:py-28">
-        <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 lg:grid-cols-[1fr_1.1fr]">
-          {/* The E Gen set, and below it the wind turbines and solar panels that can charge it. */}
-          <div data-reveal="zoom" className="grid lg:grid-rows-2">
-            <div className="relative min-h-[17rem] bg-white">
-              <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain p-6" />
-            </div>
-            <div className="relative min-h-[15rem]">
-              <Image
-                src="/images/site/power-wind-solar.webp"
-                alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-          <div className="p-7 md:p-12">
-            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">E‑Generator</h2>
-            <p data-reveal className="mt-2 text-xl font-semibold text-leaf">power.maliakkalgroup.com · {eGenerator.range} available</p>
-            <p data-reveal className="mt-5 max-w-[52ch] text-stone">
-              A silent, battery-powered generator that replaces diesel. It takes over the moment the power goes, makes
-              no fumes or noise, and charges from the grid or from solar panels.
-            </p>
-            <dl data-reveal-stagger className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
-              {eGenerator.facts.slice(0, 2).map(([v, l]) => (
-                <div key={l} className="flex flex-col-reverse justify-end gap-1">
-                  <dt className="text-sm leading-snug text-stone">{l}</dt>
-                  <dd className="display text-3xl text-forest">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div data-reveal className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/projects/e-generator">About the E-Generator</ButtonLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Who runs the projects */}
       <section className="bg-forest text-paper">
         <div className="container-x py-20 md:py-28">
@@ -498,5 +396,78 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/** The E-Generator, shown inside the Power tender card. */
+function EGeneratorPanel() {
+  return (
+    <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 ring-1 ring-line">
+      <div className="grid grid-cols-2">
+        <div className="relative aspect-[4/3] bg-white">
+          <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 18rem, 50vw" className="object-contain p-4" />
+        </div>
+        <div className="relative aspect-[4/3]">
+          <Image
+            src="/images/site/power-wind-solar.webp"
+            alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop"
+            fill
+            sizes="(min-width: 1024px) 18rem, 50vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+      <div className="p-6 md:p-8">
+        <h4 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-forest">E‑Generator</h4>
+        <p className="mt-1 font-semibold text-leaf">power.maliakkalgroup.com · {eGenerator.range} available</p>
+        <p className="mt-3 text-stone">
+          A silent, battery-powered generator that replaces diesel. It takes over the moment the power goes, makes no
+          fumes or noise, and charges from the grid or from solar panels.
+        </p>
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+          {eGenerator.facts.slice(0, 2).map(([v, l]) => (
+            <div key={l} className="flex flex-col-reverse justify-end gap-1">
+              <dt className="text-sm leading-snug text-stone">{l}</dt>
+              <dd className="display text-3xl text-forest">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-6">
+          <ButtonLink href="/projects/e-generator" variant="outline">About the E-Generator</ButtonLink>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The AWG water project, shown inside the Water tender card. */
+function WaterPanel() {
+  return (
+    <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 ring-1 ring-line">
+      <div className="relative aspect-[8/5]">
+        <Image src={waterGenerator.image} alt={waterGenerator.alt} fill sizes="(min-width: 1024px) 36rem, 100vw" className="object-cover" />
+      </div>
+      <div className="p-6 md:p-8">
+        <h4 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-forest">Fresh &amp; Alkaline Water Project from Air</h4>
+        <p className="mt-1 font-semibold text-leaf">water.maliakkalgroup.com · up to 1000 litres a day</p>
+        <p className="mt-3 text-stone">
+          Our AWG Water machines use <strong className="text-forest">atmospheric water generation</strong>: they draw in
+          air, cool it until its moisture turns into water, then filter and treat it. No well, river or pipeline is
+          needed. Local people we train make the water alkaline and bottle it, so families earn a steady income.
+        </p>
+        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
+            <li key={t} className="flex gap-2.5">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href="/projects/water" variant="outline">About the water project</ButtonLink>
+          <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>Project report</ButtonLink>
+        </div>
+      </div>
+    </div>
   );
 }

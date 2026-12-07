@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { FEE_TEXT, tenderTracks, type TenderTrack } from "@/lib/portal";
@@ -22,8 +23,11 @@ export function TenderName({ name, bracketClass = "", stacked = false }: { name:
   );
 }
 
-/** The five tenders: Food and Foods, then Power and Water, side by side, then the wide "Others" card. Each links to its own page and terms. */
-export function TenderTracks({ className = "" }: { className?: string }) {
+/**
+ * The five tenders: Food and Foods side by side, then Power, Water and Others as wide cards.
+ * `beside` puts a project next to its tender inside the same card (the E-Generator by Power, the water project by Water).
+ */
+export function TenderTracks({ className = "", beside = {} }: { className?: string; beside?: Partial<Record<TenderTrack["key"], ReactNode>> }) {
   return (
     <section aria-labelledby="tender-tracks" className={className}>
       <div className="container-x py-16 md:py-20">
@@ -41,34 +45,41 @@ export function TenderTracks({ className = "" }: { className?: string }) {
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {Object.values(tenderTracks).map((t, i) => {
             const l = looks[t.key];
-            const wide = t.key === "others";
+            const extra = beside[t.key];
+            const wide = t.key === "others" || Boolean(extra);
             return (
-              <article key={t.key} className={`flex flex-col rounded-[2rem] p-7 md:p-10 ${wide ? "lg:col-span-2" : ""} ${l.card}`}>
-                <div className="flex items-start gap-4">
-                  <span aria-hidden className={`display grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl md:h-14 md:w-14 md:text-3xl ${l.num}`}>
-                    {i + 1}
-                  </span>
-                  <h3 className={`display pt-1 text-[clamp(2rem,3.2vw,2.8rem)] leading-none ${l.title}`}>
-                    <span className="sr-only">{i + 1}. </span>
-                    <TenderName name={t.name} bracketClass={l.bracket} stacked />
-                  </h3>
+              <article
+                key={t.key}
+                className={`rounded-[2rem] p-7 md:p-10 ${wide ? "lg:col-span-2" : ""} ${extra ? "grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10" : "flex flex-col"} ${l.card}`}
+              >
+                <div className="flex flex-1 flex-col">
+                  <div className="flex items-start gap-4">
+                    <span aria-hidden className={`display grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl md:h-14 md:w-14 md:text-3xl ${l.num}`}>
+                      {i + 1}
+                    </span>
+                    <h3 className={`display pt-1 text-[clamp(2rem,3.2vw,2.8rem)] leading-none ${l.title}`}>
+                      <span className="sr-only">{i + 1}. </span>
+                      <TenderName name={t.name} bracketClass={l.bracket} stacked />
+                    </h3>
+                  </div>
+                  {t.points.length > 0 && (
+                    <ul className="mt-6 space-y-3">
+                      {t.points.map(([p, d]) => (
+                        <li key={p} className="flex gap-2.5">
+                          <Check className={`mt-1 h-4 w-4 shrink-0 ${l.tick}`} aria-hidden />
+                          <span>
+                            <strong className="font-semibold">{p}:</strong> <span className={l.text}>{d}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
+                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
+                    <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>
+                  </div>
                 </div>
-                {t.points.length > 0 && (
-                  <ul className="mt-6 space-y-3">
-                    {t.points.map(([p, d]) => (
-                      <li key={p} className="flex gap-2.5">
-                        <Check className={`mt-1 h-4 w-4 shrink-0 ${l.tick}`} aria-hidden />
-                        <span>
-                          <strong className="font-semibold">{p}:</strong> <span className={l.text}>{d}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <div className={`mt-auto flex flex-wrap gap-3 ${wide ? "pt-6" : "pt-8"}`}>
-                  <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
-                  <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>
-                </div>
+                {extra}
               </article>
             );
           })}
