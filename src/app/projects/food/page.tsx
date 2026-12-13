@@ -8,7 +8,7 @@ import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
   description:
-    "Food (Ready to Eat & Drink): five products at ₹24 each, individually packed in one bucket for a complete meal, ₹124. Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits, ₹24 for each 100 g product. Retort packed, with a proposed shelf life of 5 to 25 years. ₹24 for registered BPL families.",
+    "Food (Ready to Eat & Drink): five products at ₹24 each, individually packed in one bucket for a complete meal, ₹124. Foods (Ready to Cook): four dehydrated items, 1 kg each at ₹124, ₹524 for the full package. Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods.",
   alternates: { canonical: "/projects/food" },
 };
 
@@ -22,7 +22,7 @@ const priceRows: [string, string][] = [
 const foodsRules = {
   making: [
     "Every product is dehydrated before it is packed.",
-    "The range covers millets, rice, wheat, vegetables and fruits.",
+    "The range is four items: mixed millets and pulses, mixed rice, vegetables and fruits.",
     "Everything is retort packed.",
     "Quality, quantity, hygiene and food safety are kept up through production and packing.",
   ],
@@ -62,7 +62,7 @@ export default function FoodPage() {
     <>
       <PageHero
         title="Food (Ready to Eat & Drink) & Foods (Ready to Cook)"
-        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is five products at ${rupees(f.itemPrice)} each, for a complete meal. Foods (Ready to Cook) is grains, vegetables and fruits at ${rupees(f.itemPrice)} for each 100 g product. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}.`}
+        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is five products at ${rupees(f.itemPrice)} each, for a complete meal. Foods (Ready to Cook) is four dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)}, ${rupees(f.foods.price)} for the full package. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}, and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)}.`}
         image={photo("1589778655375-3e622a9fc91c")}
         alt="A thali of rice, flatbread and small bowls of curries"
       >
@@ -109,6 +109,9 @@ export default function FoodPage() {
         <ul data-reveal-stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {f.readyToEat.map((p) => (
             <li key={p.name} className="rounded-[1.5rem] bg-paper-2 p-6">
+              <div className="relative mb-5 aspect-[1122/1402] overflow-hidden rounded-[1.25rem]">
+                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" className="object-cover" />
+              </div>
               <h3 className="flex items-center gap-2 text-xl font-semibold text-forest">
                 <Leaf className="h-5 w-5 shrink-0 text-leaf" aria-hidden />
                 {p.name}
@@ -233,9 +236,13 @@ export default function FoodPage() {
       {/* Foods (Ready to Cook) */}
       <section id="ready-to-cook" className="scroll-mt-28 container-x py-16 md:py-24">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal="zoom" className="shadow-card relative aspect-[3/2] overflow-hidden rounded-[2rem] lg:order-2">
-            <Image src="/images/site/foods-ready-to-cook-range.webp" alt="Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-          </div>
+          <ul data-reveal-stagger className="grid grid-cols-2 gap-4 lg:order-2">
+            {f.readyToCook.map((p) => (
+              <li key={p.name} className="shadow-card relative aspect-[1122/1402] overflow-hidden rounded-[1.5rem]">
+                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+              </li>
+            ))}
+          </ul>
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Foods (Ready to Cook)</h2>
             <p className="mt-1 text-lg font-semibold text-leaf">Website: foods.maliakkalgroup.com</p>

@@ -304,14 +304,14 @@ export const tenderTracks = {
     href: "/tenders/foods-raw-materials",
     categories: ["foods_raw"] as ProductCategory[],
     intro:
-      "For farmers, FPO (Farmer Producer Organisations) and suppliers who supply the raw materials for Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits.",
+      "For farmers, FPO (Farmer Producer Organisations) and suppliers who supply the raw materials for Foods (Ready to Cook): millets, rice, vegetables and fruits.",
     points: [
       ["Who can apply", "Farmers, FPO (Farmer Producer Organisations) and suppliers."],
-      ["Items required", "Raw materials to make Foods (Ready to Cook): millets, rice, wheat, and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
+      ["Items required", "Raw materials to make Foods (Ready to Cook): millets, rice (such as black rice and Rakthashali), and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
     ] as [string, string][],
     terms: [
       ["Who can apply", "Farmers' groups, FPO (Farmer Producer Organisations), companies, firms and individuals registered as vendors, who grow or supply food raw materials."],
-      ["What you can supply", "The raw materials needed to make Foods (Ready to Cook), such as millets, rice, wheat, vegetables and fruits, as listed in each tender."],
+      ["What you can supply", "The raw materials needed to make Foods (Ready to Cook), such as millets, rice, vegetables and fruits, as listed in each tender."],
       DEHYDRATED_TERM,
       ["Bank guarantee", "Give a bank guarantee equal to 100% of the total project cost, as stated in the tender, before the purchase order is issued."],
       ["Quality", "Raw materials must match the quality, quantity and packing in the tender, and be free from harmful chemicals. Each lot may be tested before we accept it, and a lot that fails can be returned."],

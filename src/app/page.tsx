@@ -166,8 +166,8 @@ export default function Home() {
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
-            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: "/images/site/food-products.webp", alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
-            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", image: "/images/site/foods-ready-to-cook-range.webp", alt: sectors[1].alt, items: foodRange.readyToCook, note: "Produced by Farmer Producer Organisations (FPO). Dehydrated and retort packed. ₹24 for each 100 g product." },
+            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: sectors[0].image, alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
+            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", image: sectors[1].image, alt: sectors[1].alt, items: foodRange.readyToCook, note: "Four items, 1 kg each at ₹124. ₹524 for the full package, ₹124 for registered BPL families. Produced by FPO and retort packed." },
           ].map((r) => (
             <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
               <div className="relative aspect-[3/2]">

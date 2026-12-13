@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
-import { moreFaqs, site, waLink } from "@/lib/site";
+import { moreFaqs, sectors, site, waLink } from "@/lib/site";
 import { MAX_UPLOAD_MB, REPLY_DAYS, foodProducts, tenderTracks } from "@/lib/portal";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
@@ -33,7 +33,7 @@ const why: [string, string][] = [
   ["A reply within 5 days", `We review every FPO registration and contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
 ];
 
-const supply = [...foodProducts, "Raw materials for Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits"];
+const supply = [...foodProducts, "Raw materials for Foods (Ready to Cook): millets, rice, vegetables and fruits"];
 
 const steps: [string, string][] = [
   ["Create an account", "With your name, mobile number and email."],
@@ -48,8 +48,8 @@ export default function FposPage() {
       <PageHero
         title="Farmer Producer Organisations"
         intro="FPO (Farmer Producer Organisations) are at the heart of our work. We buy food straight from farmers' groups for Food (Ready to Eat & Drink) & Foods (Ready to Cook), at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."
-        image="/images/site/foods-ready-to-cook-range.webp"
-        alt="Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices"
+        image={sectors[0].image}
+        alt={sectors[0].alt}
       >
         <ButtonLink href="/register">Register your FPO</ButtonLink>
         <ButtonLink href="/tenders" variant="outline">See open tenders</ButtonLink>

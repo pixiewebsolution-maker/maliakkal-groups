@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Call, WhatsApp, email or visit Maliakkal Groups at Maliakkal Building, Kuruvilassery, Mala, Thrissur, Kerala.",
+  description: "Call, WhatsApp, email or visit Maliakkal International Group Pvt. Ltd. (Maliakkal Groups) at its registered office: Maliakkal Building, Kuruvilassery, Mala, Thrissur, Kerala.",
   alternates: { canonical: "/contact" },
 };
 
@@ -33,6 +33,10 @@ export default function ContactPage() {
           <aside data-reveal className="space-y-6">
             <div className="shadow-card rounded-[2rem] bg-forest p-7 text-paper md:p-9">
               <h2 data-reveal className="display text-3xl">Our information</h2>
+              <p className="mt-3 text-paper/85">
+                <strong className="text-paper">{site.legalName}</strong>
+                <span className="block text-paper/70">Trading as {site.name}</span>
+              </p>
               <ul data-reveal-stagger className="mt-6 space-y-5">
                 {rows.map(({ icon: Icon, label, value, href }) => (
                   <li key={label} className="flex gap-4">

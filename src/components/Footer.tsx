@@ -135,7 +135,7 @@ export function Footer() {
 
         <div className="border-t border-paper/10">
           <div className="container-x flex flex-col gap-2 py-6 text-sm text-paper/55 md:flex-row md:items-center md:justify-between">
-            <p>© {site.founded} Maliakkal Groups. All rights reserved.</p>
+            <p>© {site.founded} {site.legalName} ({site.name}). All rights reserved.</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               {legalNav.map((l) => (
                 <li key={l.href}>

@@ -81,6 +81,13 @@ export function PayFee({ applicationId }: { applicationId: string }) {
         {busy ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : <Lock className="h-4.5 w-4.5" aria-hidden />}
         Pay {formatPaise(APPLICATION_FEE.total)}
       </button>
+      <p className="mt-3 max-w-md text-sm text-stone">
+        Paid securely through Razorpay. By paying you agree to our{" "}
+        <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-forest underline decoration-leaf underline-offset-4">Terms &amp; Conditions</a>{" "}
+        and{" "}
+        <a href="/refunds" target="_blank" rel="noopener" className="font-semibold text-forest underline decoration-leaf underline-offset-4">Cancellation &amp; Refund Policy</a>.
+        The application fee is not refunded once the application is submitted.
+      </p>
       <p role="status" aria-live="polite" className={message ? "mt-3 rounded-2xl border border-saffron/30 bg-saffron/10 px-4 py-3 text-forest" : "sr-only"}>
         {message}
       </p>

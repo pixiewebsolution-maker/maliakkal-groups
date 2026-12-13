@@ -26,6 +26,8 @@ const PHONE = "+91  73 73    831 831";
 
 export const site = {
   name: "Maliakkal Groups",
+  /** The registered company that runs the website and takes payments (Razorpay account holder). */
+  legalName: "Maliakkal International Group Pvt. Ltd.",
   shortName: "Maliakkal",
   tagline: "Together for a sustainable and equitable future",
   description:
@@ -101,9 +103,12 @@ export const moreNav = [
 
 /** Small links in the footer's bottom bar. */
 export const legalNav = [
-  { href: "/feedback", label: "Feedback" },
+  { href: "/terms", label: "Terms & Conditions" },
   { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
+  { href: "/refunds", label: "Cancellation & Refund Policy" },
+  { href: "/shipping", label: "Shipping & Delivery Policy" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/feedback", label: "Feedback" },
   { href: "/faq", label: "FAQ" },
 ];
 
@@ -117,7 +122,6 @@ export const footerExtra = [
   { href: "/projects/power", label: "Power" },
   { href: "/projects/water", label: "Water" },
   { href: "/projects/e-generator", label: "E-Generator" },
-  { href: "/refunds", label: "Shipping, cancellation & refunds" },
 ];
 
 export type Division = {
@@ -183,17 +187,17 @@ export const sectors = [
     kind: "(Ready to Eat & Drink)",
     text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
     href: "/projects/food#ready-to-eat",
-    image: "/images/site/food-products.webp",
-    alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
+    image: "/images/site/food-range-packs.jpg",
+    alt: "The five Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
   },
   {
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "(Ready to Cook)",
-    text: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
+    text: "Four dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
     href: "/projects/food#ready-to-cook",
-    image: "/images/site/foods-ready-to-cook-range.webp",
-    alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
+    image: "/images/site/foods-range-packs.jpg",
+    alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
   },
   {
     name: "Power",
@@ -222,16 +226,16 @@ export const projects = [
     name: "Food (Ready to Eat & Drink)",
     short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
-    image: "/images/site/food-products.webp",
-    alt: "Bowls of immunity herbs, stevia, goat milk powder, natural tea, black coffee, jackfruit seed coffee powder, noodles, dehydrated vegetables, pickles, dried fruits, rice, wheat, millets and grains",
+    image: "/images/site/food-range-packs.jpg",
+    alt: "The five Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
   },
   {
     slug: "foods",
     name: "Foods (Ready to Cook)",
-    short: "Dehydrated millets, rice, wheat, vegetables and fruits, produced by Farmer Producer Organisations (FPO) and retort packed. ₹24 for each 100 g product.",
+    short: "Four dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
     href: "/projects/food#ready-to-cook",
-    image: "/images/site/foods-ready-to-cook-range.webp",
-    alt: "Bowls of grains, millets and rice, a basket of fresh vegetables, and a plate of dried fruit slices",
+    image: "/images/site/foods-range-packs.jpg",
+    alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
   },
   {
     slug: "power",
@@ -377,7 +381,7 @@ export const waterGenerator = {
 
 /**
  * Food (Ready to Eat & Drink): five products at ₹24 each, sold together in a bucket.
- * Foods (Ready to Cook): dehydrated millets, rice, wheat, vegetables and fruits.
+ * Foods (Ready to Cook): four dehydrated items, 1 kg each: mixed millets and pulses, mixed rice, vegetables and fruits.
  */
 export const foodRange = {
   /** The bucket the Food & Foods packs are given out in. */
@@ -386,6 +390,8 @@ export const foodRange = {
   price: 124,
   itemPrice: 24,
   bplPrice: 24,
+  /** Foods (Ready to Cook): four items of 1 kg each. */
+  foods: { itemPrice: 124, weight: "1 kg", price: 524, bplPrice: 124 },
   /** Proposed, depending on the product and the validated preservation process. */
   shelfLife: { min: 5, max: 25, text: "Proposed shelf life: a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process." },
   promises: [
@@ -422,50 +428,62 @@ export const foodRange = {
   readyToEat: [
     {
       name: "Herbal immunity tea",
+      image: "/images/site/food-pack-tea.jpg",
+      alt: "The Immunity Tea pack: ready to drink, 100 ml, ₹24, with its list of ingredients",
       text: "A blend of 21 herbs and spices, led by tulsi, ginger, amla and lemongrass.",
       points: ["21 herbs and spices", "Tulsi, ginger, amla and lemongrass", "With green tea", "Full ingredients below"],
     },
     {
       name: "Herbal black coffee (made from dried jackfruit seeds)",
-      text: "22 herbs, stevia and jackfruit seed coffee powder.",
-      points: ["22 herbs", "Stevia, a natural herbal sweetener", "Jackfruit seed coffee powder", "24 ingredients in all"],
+      image: "/images/site/food-pack-coffee.jpg",
+      alt: "The Herbal Black Coffee pack, made from dried jackfruit seeds: ready to drink, 100 ml, ₹24, with its list of ingredients",
+      text: "Dried jackfruit seed coffee with 23 herbs, including mint leaf.",
+      points: ["24 ingredients in all", "Dried jackfruit seeds as the coffee base", "23 herbs, including mint leaf and stevia", "100 ml pack"],
     },
     {
       name: "Noodles",
+      image: "/images/site/food-pack-noodles.jpg",
+      alt: "The Noodles pack: ready to eat, 100 g, ₹24",
       text: "23 kinds of rice, including bamboo rice, with green jackfruit powder.",
-      points: ["23 kinds of rice, including bamboo rice", "Blended with green jackfruit powder", "A little stevia", "Made by FPO (Farmer Producer Organisations)", "Retort packed"],
+      points: ["23 kinds of rice, including bamboo rice", "Blended with green jackfruit powder", "A little stevia", "Made by FPO (Farmer Producer Organisations)", "Retort packed", "100 g pack"],
     },
     {
       name: "Pickle",
+      image: "/images/site/food-pack-pickle.jpg",
+      alt: "The Vegetable Pickle pack: ready to eat, 100 ml, ₹24",
       text: "24 dehydrated vegetables, with pepper instead of chilli.",
-      points: ["24 dehydrated vegetables", "No chilli powder", "Pepper powder instead of chilli"],
+      points: ["24 dehydrated vegetables", "No chilli powder", "Pepper powder instead of chilli", "100 ml pack"],
     },
     {
       name: "Dehydrated mixed fruits",
+      image: "/images/site/food-pack-fruits.jpg",
+      alt: "The Dehydrated Mixed Fruits pack: ready to eat, 100 g, ₹24",
       text: "24 dehydrated fruits, including jackfruit.",
-      points: ["24 dehydrated fruits", "Jackfruit in every mix", "Processed and packed to approved quality standards"],
+      points: ["24 dehydrated fruits", "Jackfruit in every mix", "Processed and packed to approved quality standards", "100 g pack"],
     },
   ],
-  /** Foods (Ready to Cook): the same for every product. */
-  foodsDescription: "Millets, rice, wheat, vegetables and fruits produced by Farmer Producer Organisations (FPO). All products are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
+  /** Foods (Ready to Cook): four items, 1 kg each. */
+  foodsDescription: "Four dehydrated items produced by Farmer Producer Organisations (FPO): mixed millets and pulses, mixed rice, vegetables and fruits. All are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
   foodsDetails: [
-    ["Price per product", "₹24"],
-    ["Net weight per product", "100 grams"],
+    ["Price per item", "₹124"],
+    ["Net weight per item", "1 kg"],
+    ["Full package (all four items)", "₹524"],
+    ["Registered BPL families", "₹124 for the full package"],
     ["Product type", "Ready to cook"],
     ["Packaging", "Retort packaging"],
   ] as [string, string][],
   readyToCook: [
-    { name: "Millets", text: "Dehydrated and retort packed, ready to cook." },
-    { name: "Rice", text: "Dehydrated and retort packed, ready to cook." },
-    { name: "Wheat", text: "Dehydrated and retort packed, ready to cook." },
-    { name: "Vegetables", text: "Dehydrated naturally, with no chemicals." },
-    { name: "Fruits", text: "Dehydrated naturally, with no chemicals." },
+    { name: "Mixed millets & pulses", text: "Dehydrated. 1 kg, ₹124.", image: "/images/site/foods-pack-millets.jpg", alt: "The Foods (Ready to Cook) Mixed Millets & Pulses pack: 1 kg, ₹124" },
+    { name: "Mixed dehydrated rice", text: "Including black rice and Rakthashali. 1 kg, ₹124.", image: "/images/site/foods-pack-rice.jpg", alt: "The Foods (Ready to Cook) Mixed Rice pack, with black rice and Rakthashali: 1 kg, ₹124" },
+    { name: "Dehydrated vegetables", text: "1 kg, ₹124.", image: "/images/site/foods-pack-vegetables.jpg", alt: "The Foods (Ready to Cook) Dehydrated Vegetables pack: 1 kg, ₹124" },
+    { name: "Dehydrated fruits", text: "1 kg, ₹124.", image: "/images/site/foods-pack-fruits.jpg", alt: "The Foods (Ready to Cook) Dehydrated Fruits pack: 1 kg, ₹124" },
   ],
 };
 
 /** What registered BPL families get, and the rules. */
 export const bplBenefits = [
   "The full Food (Ready to Eat & Drink) package for ₹24",
+  "The full Foods (Ready to Cook) package for ₹124",
   "Registration is needed to get this price",
   "Send valid BPL documents when you register",
   "Packages are given based on the number of family members registered",
@@ -603,7 +621,7 @@ export const moreFaqs = {
     },
     {
       q: "What can FPO (Farmer Producer Organisations) supply?",
-      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, wheat, vegetables and fruits, through the Foods (Ready to Cook) raw materials tender. Choose them under 'What you supply' in your registration.",
+      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, vegetables and fruits, through the Foods (Ready to Cook) raw materials tender. Choose them under 'What you supply' in your registration.",
     },
     {
       q: "What price do you pay FPO (Farmer Producer Organisations)?",

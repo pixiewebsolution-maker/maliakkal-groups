@@ -5,7 +5,7 @@ import { tenderTracks } from "@/lib/portal";
 export const metadata: Metadata = {
   title: "Tender for Foods (Ready to Cook)",
   description:
-    "Tenders for the raw materials of Foods (Ready to Cook): millets, rice, wheat, vegetables and fruits. Bank guarantee of 100% of the project cost. Terms and conditions.",
+    "Tenders for the raw materials of Foods (Ready to Cook): millets, rice, vegetables and fruits. Bank guarantee of 100% of the project cost. Terms and conditions.",
   alternates: { canonical: tenderTracks.foods.href },
 };
 
