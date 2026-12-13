@@ -6,8 +6,9 @@ import { Faq } from "@/components/Faq";
 import { Marquee } from "@/components/Marquee";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
+import { PackGallery } from "@/components/PackGallery";
 import { ProjectTeam } from "@/components/ProjectTeam";
-import { divisions, eGenerator, foodRange, homeFaqs, photo, registrations, sectors, shares, site, waLink, waterGenerator, img } from "@/lib/site";
+import { divisions, eGenerator, foodRange, homeFaqs, photo, registrations, shares, site, waLink, waterGenerator, img } from "@/lib/site";
 
 const tenderRegistration = {
   name: "Tender registration",
@@ -164,19 +165,20 @@ export default function Home() {
             <p className="mt-3 font-semibold text-forest">{foodRange.shelfLife.text}</p>
           </div>
         </div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6">
           {[
-            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", image: sectors[0].image, alt: sectors[0].alt, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
-            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", image: sectors[1].image, alt: sectors[1].alt, items: foodRange.readyToCook, note: "Four items, 1 kg each at ₹124. ₹524 for the full package, ₹124 for registered BPL families. Produced by FPO and retort packed." },
+            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", cols: 3 as const, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
+            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", cols: 2 as const, items: foodRange.readyToCook, note: "Four items, 1 kg each at ₹124. ₹524 for the full package, ₹124 for registered BPL families. Produced by FPO and retort packed." },
           ].map((r) => (
             <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
-              <div className="relative aspect-[3/2]">
-                <Image src={r.image} alt={r.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <div className="bg-paper px-5 pt-6 pb-2 md:px-8 md:pt-8">
+                <PackGallery packs={r.items.map(({ name, image, alt }) => ({ name, image, alt }))} cols={r.cols} match row sizes="(min-width: 1024px) 15rem, (min-width: 640px) 30vw, 45vw" />
+                <p className="mt-4 text-center text-sm text-stone">Tap a pack to see it full size.</p>
               </div>
               <div className="flex flex-1 flex-col p-7 md:p-9">
                 <h3 className="display text-5xl text-forest">{r.name}</h3>
                 <p className="mt-1 text-lg font-semibold text-leaf">{r.kind}</p>
-                <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                   {r.items.map((i) => (
                     <li key={i.name} className="flex gap-3">
                       <Check className="mt-1.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />

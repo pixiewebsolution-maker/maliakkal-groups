@@ -1,7 +1,15 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import { ButtonLink } from "./Button";
+import { PackGallery } from "./PackGallery";
 import { FEE_TEXT, tenderTracks, type TenderTrack } from "@/lib/portal";
+import { foodRange } from "@/lib/site";
+
+/** The packs each tender's raw materials go into, shown on the Food and Foods tender cards. */
+const packsFor: Partial<Record<TenderTrack["key"], { packs: { name: string; image: string; alt: string }[]; cols: 2 | 3; label: string }>> = {
+  fpo: { packs: foodRange.readyToEat.map(({ name, image, alt }) => ({ name, image, alt })), cols: 3, label: "The five Food (Ready to Eat & Drink) products" },
+  foods: { packs: foodRange.readyToCook.map(({ name, image, alt }) => ({ name, image, alt })), cols: 2, label: "The four Foods (Ready to Cook) products" },
+};
 
 const looks: Record<TenderTrack["key"], { card: string; title: string; bracket: string; tick: string; text: string; num: string; dark: boolean }> = {
   fpo: { card: "bg-forest text-paper", title: "text-lime", bracket: "text-paper/80", tick: "text-lime", text: "text-paper/85", num: "bg-lime text-forest", dark: true },
@@ -74,6 +82,12 @@ export function TenderTracks({ className = "", beside = {} }: { className?: stri
                       ))}
                     </ul>
                   )}
+                  {packsFor[t.key] ? (
+                    <div className="mt-8">
+                      <p className={`mb-4 font-semibold ${l.dark ? "text-paper" : "text-forest"}`}>{packsFor[t.key]!.label}</p>
+                      <PackGallery packs={packsFor[t.key]!.packs} cols={packsFor[t.key]!.cols} match sizes="(min-width: 1024px) 11rem, (min-width: 640px) 28vw, 45vw" />
+                    </div>
+                  ) : null}
                   <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
                     <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
                     <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>

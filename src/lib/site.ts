@@ -227,6 +227,7 @@ export const projects = [
     short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-range-packs.jpg",
+    fit: "contain",
     alt: "The five Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
   },
   {
@@ -235,6 +236,7 @@ export const projects = [
     short: "Four dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
+    fit: "contain",
     alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
   },
   {

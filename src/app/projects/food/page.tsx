@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Apple, Camera, Carrot, Check, Church, Flame, Leaf, Package, Sun, Video } from "lucide-react";
+import { PackGallery } from "@/components/PackGallery";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site";
@@ -236,13 +237,10 @@ export default function FoodPage() {
       {/* Foods (Ready to Cook) */}
       <section id="ready-to-cook" className="scroll-mt-28 container-x py-16 md:py-24">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <ul data-reveal-stagger className="grid grid-cols-2 gap-4 lg:order-2">
-            {f.readyToCook.map((p) => (
-              <li key={p.name} className="shadow-card relative aspect-[1122/1402] overflow-hidden rounded-[1.5rem]">
-                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
-              </li>
-            ))}
-          </ul>
+          <div className="lg:order-2">
+            <PackGallery packs={f.readyToCook.map(({ name, image, alt }) => ({ name, image, alt }))} cols={2} sizes="(min-width: 1024px) 22vw, 45vw" />
+            <p className="mt-4 text-center text-sm text-stone">Tap a pack to see it full size.</p>
+          </div>
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Foods (Ready to Cook)</h2>
             <p className="mt-1 text-lg font-semibold text-leaf">Website: foods.maliakkalgroup.com</p>
