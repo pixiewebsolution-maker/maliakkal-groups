@@ -49,7 +49,7 @@ export function FarmCarousel({ className = "", sizes = "(min-width: 1024px) 45vw
             alt={s.alt}
             fill
             sizes={sizes}
-            className={`object-cover transition-transform duration-[6000ms] ease-out ${i === current ? "scale-105" : "scale-100"} motion-reduce:scale-100`}
+            className="object-cover"
           />
         </div>
       ))}

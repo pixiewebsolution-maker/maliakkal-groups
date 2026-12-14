@@ -159,8 +159,11 @@ export default function Home() {
               <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
             </div>
           </div>
-          <div data-reveal="zoom" className="relative min-h-[18rem] sm:min-h-[24rem] lg:min-h-full">
-            <FarmCarousel />
+          {/* A landscape frame, so the FPO photos are shown whole instead of cropped and stretched to the text's height. */}
+          <div className="px-6 pb-8 md:px-14 md:pb-14 lg:pt-14 lg:pr-14 lg:pl-0">
+            <div data-reveal="zoom" className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem]">
+              <FarmCarousel sizes="(min-width: 1024px) 40vw, 100vw" />
+            </div>
           </div>
         </div>
       </section>
