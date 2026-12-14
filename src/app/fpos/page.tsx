@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { FarmCarousel } from "@/components/FarmCarousel";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 /** How we buy from FPO (Farmer Producer Organisations). */
 const terms: [string, string, string][] = [
   ["Cost + 50%", "Fair price", "We will provide the verified production cost plus a 50% profit margin."],
-  ["Food (Ready to Eat & Drink)", "Eligible products", "Our five Food (Ready to Eat & Drink) products. Raw materials for Foods (Ready to Cook) have their own tender."],
+  ["Food & Foods", "Eligible products", "Raw materials for our five Food (Ready to Eat & Drink) products, and raw material for Foods (Ready to Cook). Each has its own tender, and both are only for FPO."],
   ["LC", "Secure payment", "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms."],
 ];
 
@@ -28,12 +28,12 @@ const why: [string, string][] = [
   ["Sell straight to us", "No middlemen between your farmers and our Food (Ready to Eat & Drink) & Foods (Ready to Cook) range, so more of the price stays with the people who grow it."],
   ["One Nation One Price", "We sell at the same fair price in every state, so we buy steadily from farmers' groups across India."],
   ["A fair margin", "The production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."],
-  ["New FPO (Farmer Producer Organisations) welcome", "No tender experience needed: choose 'Fresher' when you register."],
+  ["New FPO (Farmer Producer Organisations) are welcome worldwide", "No tender experience needed: choose 'Fresher' when you register."],
   ["Help to grow organically", "Through AgriBOI: organic farming practices, farm inputs and seedlings, and the Wednesday Market for local produce."],
   ["A reply within 5 days", `We review every FPO registration and contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
 ];
 
-const supply = [...foodProducts, "Raw materials for Foods (Ready to Cook): millets, rice, vegetables and fruits"];
+const supply = [...foodProducts, "Raw material for Foods (Ready to Cook): millets and pulses, rice, vegetables and fruits"];
 
 const steps: [string, string][] = [
   ["Create an account", "With your name, mobile number and email."],
@@ -46,8 +46,13 @@ export default function FposPage() {
   return (
     <>
       <PageHero
-        title="Farmer Producer Organisations"
-        intro="FPO (Farmer Producer Organisations) are at the heart of our work. We buy food straight from farmers' groups for Food (Ready to Eat & Drink) & Foods (Ready to Cook), at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."
+        title={
+          <>
+            <span className="block text-[0.34em] leading-none text-leaf">Only</span>
+            Farmer Producer Organisations <span className="text-[0.55em] whitespace-nowrap text-leaf">(FPO)</span>
+          </>
+        }
+        intro="We work only with FPO (Farmer Producer Organisations). They are at the heart of our work. We buy food straight from farmers' groups for Food (Ready to Eat & Drink) & Foods (Ready to Cook), at the production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."
         image={sectors[0].image}
         alt={sectors[0].alt}
       >
@@ -87,16 +92,16 @@ export default function FposPage() {
 
       <section className="container-x py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div data-reveal="zoom" className="shadow-card relative aspect-[1280/659] self-center overflow-hidden rounded-[2rem]">
-            <Image src="/images/site/tea-plantation.png" alt="A lush green tea plantation under a cloudy sky" fill sizes="100vw" className="object-cover" />
+          <div data-reveal="zoom" className="shadow-card relative aspect-[4/3] self-center overflow-hidden rounded-[2rem]">
+            <FarmCarousel sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
           <div>
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">What FPO (Farmer Producer Organisations) can supply</h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
               Our five Food (Ready to Eat & Drink) products, through the{" "}
-              <Link href={tenderTracks.fpo.href} className="font-semibold underline decoration-leaf underline-offset-4">FPO tender for Food (Ready to Eat & Drink)</Link>
-              , and raw materials for Foods (Ready to Cook), through the{" "}
-              <Link href={tenderTracks.foods.href} className="font-semibold underline decoration-leaf underline-offset-4">Foods (Ready to Cook) raw materials tender</Link>
+              <Link href={tenderTracks.fpo.href} className="font-semibold underline decoration-leaf underline-offset-4">Food (FPO) tender</Link>
+              , and raw material for Foods (Ready to Cook), through the{" "}
+              <Link href={tenderTracks.foods.href} className="font-semibold underline decoration-leaf underline-offset-4">Foods (FPO) tender</Link>
               . Choose them under &lsquo;What you supply&rsquo; when you register, and we&apos;ll tell you when a matching tender opens.
             </p>
             <ul data-reveal-stagger className="mt-8 flex flex-wrap gap-2">
@@ -112,7 +117,7 @@ export default function FposPage() {
 
       <KisanKiJawan />
 
-      <TenderTracks />
+      <TenderTracks only={["fpo", "foods"]} />
 
       <section className="bg-paper-2">
         <div className="container-x py-20 md:py-28">

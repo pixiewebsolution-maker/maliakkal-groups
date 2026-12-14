@@ -34,9 +34,9 @@ export type ApplicantType = keyof typeof applicantTypes;
 /** What a tender is for. The order here is the order in forms. */
 export const productCategories = {
   edible: "Food (Ready to Eat & Drink)",
-  foods_raw: "Raw materials for Foods (Ready to Cook)",
-  fuel_energy: "Electricity",
-  water: "Water",
+  foods_raw: "Raw material for Foods (Ready to Cook)",
+  fuel_energy: "Power (renewable energy: solar and wind)",
+  water: "AWG Water (water from air)",
   land: "Land",
   vehicles: "Vehicles",
   machinery: "Machinery",
@@ -253,15 +253,17 @@ export const foodProducts = [
 export const tenderTracks = {
   fpo: {
     key: "fpo",
-    name: "Tender for Food (Ready to Eat & Drink)",
-    short: "Food (Ready to Eat & Drink) tenders",
+    name: "Tender for Food (FPO)",
+    /** A second line under the name, so the bracket stays short. */
+    sub: "Ready to Eat & Drink. Drinks: tea and black coffee.",
+    short: "Food (FPO) tenders",
     cta: "Apply for Food tenders",
     href: "/tenders/fpo",
     categories: ["edible"] as ProductCategory[],
     intro:
-      "For FPO (Farmer Producer Organisations) that supply the raw materials to make our five Food (Ready to Eat & Drink) products. We pay a fair price, and payment is secured by an Inland Letter of Credit.",
+      "Only for FPO (Farmer Producer Organisations) that supply the raw materials to make our five Food (Ready to Eat & Drink) products: noodles, vegetable pickle and dehydrated mixed fruits to eat, and tea and black coffee to drink. We pay a fair price, and payment is secured by an Inland Letter of Credit.",
     points: [
-      ["Who can apply", "FPO (Farmer Producer Organisations)."],
+      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
       ["Items required", `Raw materials to make our five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}.`],
       ["Fair price", "We will provide the verified production cost plus a 50% profit margin."],
       ["Consultancy & Technical Support", "Available upon request."],
@@ -298,20 +300,21 @@ export const tenderTracks = {
   },
   foods: {
     key: "foods",
-    name: "Tender for Foods (Ready to Cook)",
-    short: "Foods (Ready to Cook) tenders",
+    name: "Tender for Foods (FPO)",
+    sub: "Raw Material for Foods (Ready to Cook).",
+    short: "Foods (FPO) tenders",
     cta: "Apply for Foods tenders",
     href: "/tenders/foods-raw-materials",
     categories: ["foods_raw"] as ProductCategory[],
     intro:
-      "For farmers, FPO (Farmer Producer Organisations) and suppliers who supply the raw materials for Foods (Ready to Cook): millets, rice, vegetables and fruits.",
+      "Only for FPO (Farmer Producer Organisations) that supply the raw material for Foods (Ready to Cook): millets and pulses, rice, vegetables and fruits.",
     points: [
-      ["Who can apply", "Farmers, FPO (Farmer Producer Organisations) and suppliers."],
-      ["Items required", "Raw materials to make Foods (Ready to Cook): millets, rice (such as black rice and Rakthashali), and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
+      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
+      ["Items required", "Raw material for Foods (Ready to Cook): millets and pulses, rice (such as black rice and Rakthashali), and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
     ] as [string, string][],
     terms: [
-      ["Who can apply", "Farmers' groups, FPO (Farmer Producer Organisations), companies, firms and individuals registered as vendors, who grow or supply food raw materials."],
-      ["What you can supply", "The raw materials needed to make Foods (Ready to Cook), such as millets, rice, vegetables and fruits, as listed in each tender."],
+      ["Who can apply", "Only registered FPO (Farmer Producer Organisations), including new FPO, who grow or supply food raw materials."],
+      ["What you can supply", "The raw material for Foods (Ready to Cook), such as millets and pulses, rice, vegetables and fruits, as listed in each tender."],
       DEHYDRATED_TERM,
       ["Bank guarantee", "Give a bank guarantee equal to 100% of the total project cost, as stated in the tender, before the purchase order is issued."],
       ["Quality", "Raw materials must match the quality, quantity and packing in the tender, and be free from harmful chemicals. Each lot may be tested before we accept it, and a lot that fails can be returned."],
@@ -325,8 +328,8 @@ export const tenderTracks = {
   },
   power: {
     key: "power",
-    name: "Tender for Power (Renewable Energy)",
-    short: "power (renewable energy) tenders",
+    name: "Tender for Power (Renewable Energy: Solar & Wind)",
+    short: "power (renewable energy: solar and wind) tenders",
     cta: "Apply for Power tenders",
     href: "/tenders/power",
     categories: ["fuel_energy"] as ProductCategory[],
@@ -352,8 +355,8 @@ export const tenderTracks = {
   },
   water: {
     key: "water",
-    name: "Tender for Water (AWG Water)",
-    short: "water (AWG water) tenders",
+    name: "Tender for Water: AWG Water (Water from Air)",
+    short: "AWG Water (water from air) tenders",
     cta: "Apply for Water tenders",
     href: "/tenders/water",
     categories: ["water"] as ProductCategory[],

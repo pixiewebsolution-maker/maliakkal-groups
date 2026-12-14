@@ -82,10 +82,24 @@ export const consultancy = {
 export const waLink = (text: string) =>
   `${site.whatsappHref}?text=${encodeURIComponent(text)}`;
 
+export type NavLink = { href: string; label: string; children?: { href: string; label: string }[] };
+
 /** Main menu, in the same order as the old bossofindia.com menu. */
-export const nav = [
+export const nav: NavLink[] = [
   { href: "/", label: "Home" },
-  { href: "/registration-portal", label: "Tender Registration" },
+  {
+    href: "/registration-portal",
+    label: "Tender Registration",
+    /** A drop-down: registration first, then each tender on its own page. */
+    children: [
+      { href: "/registration-portal", label: "Tender registration" },
+      { href: "/tenders/fpo", label: "Tender for Food (FPO)" },
+      { href: "/tenders/foods-raw-materials", label: "Tender for Foods (FPO)" },
+      { href: "/tenders/power", label: "Tender for Power (Renewable Energy)" },
+      { href: "/tenders/water", label: "Tender for Water (Water from Air)" },
+      { href: "/tenders", label: "All tenders" },
+    ],
+  },
   { href: "/registration-portal/advisory-board", label: "Advisory Board" },
   { href: "/donate", label: "Payments & Donations" },
   { href: "/downloads", label: "Downloads" },
@@ -119,6 +133,7 @@ export const footerExtra = [
   { href: "/divisions", label: "Our divisions" },
   { href: "/projects", label: "Our projects" },
   { href: "/projects/food", label: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)" },
+  { href: "/projects/food-security", label: "Global Food Security Mission" },
   { href: "/projects/power", label: "Power" },
   { href: "/projects/water", label: "Water" },
   { href: "/projects/e-generator", label: "E-Generator" },
@@ -391,9 +406,21 @@ export const foodRange = {
   /** The package: five products and the bucket. */
   price: 124,
   itemPrice: 24,
+  /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹4 = ₹124. */
+  bucketPrice: 4,
+  /** The five packs and the bucket, shown together: the bucket behind, the packs in front. */
+  set: { image: "/images/site/food-bucket-set.jpg", alt: "The Food (Ready to Eat & Drink) set: the bucket behind, and in front the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
   bplPrice: 24,
   /** Foods (Ready to Cook): four items of 1 kg each. */
-  foods: { itemPrice: 124, weight: "1 kg", price: 524, bplPrice: 124 },
+  foods: {
+    itemPrice: 124,
+    weight: "1 kg",
+    price: 524,
+    bplPrice: 124,
+    /** The bucket and packing: 4 × ₹124 = ₹496, plus ₹28 = ₹524. */
+    bucketPrice: 28,
+    set: { image: "/images/site/foods-bucket-set.jpg", alt: "The Foods (Ready to Cook) set: the bucket behind, and in front the Mixed Rice, Dehydrated Vegetables, Mixed Millets & Pulses and Dehydrated Fruits packs, 1 kg and ₹124 each" },
+  },
   /** Proposed, depending on the product and the validated preservation process. */
   shelfLife: { min: 5, max: 25, text: "Proposed shelf life: a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process." },
   promises: [
@@ -430,6 +457,7 @@ export const foodRange = {
   readyToEat: [
     {
       name: "Herbal immunity tea",
+      kind: "drink",
       image: "/images/site/food-pack-tea.jpg",
       alt: "The Immunity Tea pack: ready to drink, 100 ml, ₹24, with its list of ingredients",
       text: "A blend of 21 herbs and spices, led by tulsi, ginger, amla and lemongrass.",
@@ -437,6 +465,7 @@ export const foodRange = {
     },
     {
       name: "Herbal black coffee (made from dried jackfruit seeds)",
+      kind: "drink",
       image: "/images/site/food-pack-coffee.jpg",
       alt: "The Herbal Black Coffee pack, made from dried jackfruit seeds: ready to drink, 100 ml, ₹24, with its list of ingredients",
       text: "Dried jackfruit seed coffee with 23 herbs, including mint leaf.",
@@ -444,6 +473,7 @@ export const foodRange = {
     },
     {
       name: "Noodles",
+      kind: "eat",
       image: "/images/site/food-pack-noodles.jpg",
       alt: "The Noodles pack: ready to eat, 100 g, ₹24",
       text: "23 kinds of rice, including bamboo rice, with green jackfruit powder.",
@@ -451,6 +481,7 @@ export const foodRange = {
     },
     {
       name: "Pickle",
+      kind: "eat",
       image: "/images/site/food-pack-pickle.jpg",
       alt: "The Vegetable Pickle pack: ready to eat, 100 ml, ₹24",
       text: "24 dehydrated vegetables, with pepper instead of chilli.",
@@ -458,6 +489,7 @@ export const foodRange = {
     },
     {
       name: "Dehydrated mixed fruits",
+      kind: "eat",
       image: "/images/site/food-pack-fruits.jpg",
       alt: "The Dehydrated Mixed Fruits pack: ready to eat, 100 g, ₹24",
       text: "24 dehydrated fruits, including jackfruit.",
@@ -512,6 +544,8 @@ export const eGenerator = {
   image: "/images/site/e-gen.png",
   alt: "The E Gen generator set: a blue and grey cabinet marked power.maliakkalgroup.com, with a control panel and power sockets",
   range: "24 kWh to 124 kWh",
+  /** From the E-Gen proposal: running cost per unit of electricity. */
+  runningCost: "It costs about ₹8 to ₹10 a unit to run, against ₹40 to ₹50 for a diesel generator.",
   features: [
     "Pure sine wave power, safe for sensitive equipment",
     "Takes over instantly in a power cut, with automatic transfer",
@@ -521,13 +555,22 @@ export const eGenerator = {
     "Push-button start and mobile app monitoring",
     "Programmable modes to suit how you use power",
     "Portable design that works outdoors",
+    "About ₹8 to ₹10 a unit to run, against ₹40 to ₹50 for a diesel generator",
   ],
   facts: [
     ["Over 90%", "round-trip efficiency"],
-    ["15+ years", "lifespan, with replaceable batteries"],
+    ["15+ years", "lifespan, with replaceable batteries (changed about every 5 years)"],
     ["2 hours", "to charge from the grid"],
   ] as [string, string][],
 };
+
+/** What's in each package, in plain words, for short lists such as the home page hero. */
+export const foodItems = {
+  eat: ["noodles", "vegetable pickle", "dehydrated mixed fruits"],
+  drink: ["herbal immunity tea", "herbal black coffee"],
+  cook: ["mixed millets and pulses", "mixed rice", "dehydrated vegetables", "dehydrated fruits"],
+};
+
 
 /** Registrations other than tenders, each with its own form. */
 export const registrations = [
@@ -623,7 +666,7 @@ export const moreFaqs = {
     },
     {
       q: "What can FPO (Farmer Producer Organisations) supply?",
-      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, vegetables and fruits, through the Foods (Ready to Cook) raw materials tender. Choose them under 'What you supply' in your registration.",
+      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, vegetables and fruits, through the Foods (FPO) tender for raw material for Foods (Ready to Cook). Both tenders are only for FPO. Choose them under 'What you supply' in your registration.",
     },
     {
       q: "What price do you pay FPO (Farmer Producer Organisations)?",

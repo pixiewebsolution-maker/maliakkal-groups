@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { PackGallery } from "./PackGallery";
 import { FEE_TEXT, tenderTracks, type TenderTrack } from "@/lib/portal";
@@ -31,16 +32,29 @@ export function TenderName({ name, bracketClass = "", stacked = false }: { name:
   );
 }
 
+/** The line under a tender's name, such as "Ready to Eat & Drink. Drinks: tea and black coffee." */
+export const tenderSub = (t: TenderTrack) => ("sub" in t ? t.sub : null);
+
+/** Says plainly that a tender is the only way in. Shown under "Apply for tenders". */
+export const ONLY_WAY = "Applying for a tender is the only way to take part. There is no other way to supply us or join our projects as a supplier.";
+
 /**
- * The five tenders: Food and Foods side by side, then Power, Water and Others as wide cards.
- * `beside` puts a project next to its tender inside the same card (the E-Generator by Power, the water project by Water).
+ * The tenders as cards: Food and Foods side by side, then any others as wide cards.
+ * `only` limits which tenders get a card; the rest are listed as links to their own pages.
+ * `beside` puts a project next to its tender inside the same card.
  */
-export function TenderTracks({ className = "", beside = {} }: { className?: string; beside?: Partial<Record<TenderTrack["key"], ReactNode>> }) {
+export function TenderTracks({ className = "", beside = {}, only }: { className?: string; beside?: Partial<Record<TenderTrack["key"], ReactNode>>; only?: TenderTrack["key"][] }) {
+  const all = Object.values(tenderTracks);
+  const shown = only ? all.filter((t) => only.includes(t.key)) : all;
+  const rest = only ? all.filter((t) => !only.includes(t.key)) : [];
   return (
     <section aria-labelledby="tender-tracks" className={className}>
       <div className="container-x py-16 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Apply for tenders</h2>
+          <div>
+            <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Apply for tenders</h2>
+            <p className="mt-2 max-w-[44ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
+          </div>
           <div className="max-w-[46ch]">
             <p className="text-lg text-stone">
               FPO (Farmer Producer Organisations), farmers and suppliers can apply. Choose your tender below and apply online.
@@ -51,7 +65,8 @@ export function TenderTracks({ className = "", beside = {} }: { className?: stri
           </div>
         </div>
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {Object.values(tenderTracks).map((t, i) => {
+          {shown.map((t) => {
+            const i = all.indexOf(t);
             const l = looks[t.key];
             const extra = beside[t.key];
             const wide = t.key === "others" || Boolean(extra);
@@ -70,6 +85,7 @@ export function TenderTracks({ className = "", beside = {} }: { className?: stri
                       <TenderName name={t.name} bracketClass={l.bracket} stacked />
                     </h3>
                   </div>
+                  {tenderSub(t) ? <p className={`mt-4 text-lg font-semibold ${l.dark ? "text-paper" : "text-forest"}`}>{tenderSub(t)}</p> : null}
                   {t.points.length > 0 && (
                     <ul className="mt-6 space-y-3">
                       {t.points.map(([p, d]) => (
@@ -98,6 +114,23 @@ export function TenderTracks({ className = "", beside = {} }: { className?: stri
             );
           })}
         </div>
+        {rest.length > 0 && (
+          <div className="mt-10">
+            <h3 className="text-xl font-semibold text-forest">Other tenders, each on its own page</h3>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {rest.map((t) => (
+                <li key={t.key}>
+                  <Link href={t.href} className={`lift group flex h-full items-start justify-between gap-4 rounded-[1.5rem] p-6 ${looks[t.key].card}`}>
+                    <span className="display text-[clamp(1.6rem,2.4vw,2rem)] leading-none">
+                      <TenderName name={t.name} bracketClass={looks[t.key].bracket} stacked />
+                    </span>
+                    <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

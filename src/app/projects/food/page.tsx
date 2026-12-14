@@ -68,6 +68,7 @@ export default function FoodPage() {
         alt="A thali of rice, flatbread and small bowls of curries"
       >
         <ButtonLink href={orderLink}>Order on WhatsApp</ButtonLink>
+        <ButtonLink href="/projects/food-security" variant="outline">Global Food Security Mission</ButtonLink>
         <ButtonLink href="#bpl" variant="outline">
           BPL families: {rupees(f.bplPrice)}
         </ButtonLink>

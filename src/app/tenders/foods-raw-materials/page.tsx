@@ -3,9 +3,9 @@ import { TenderTrackPage } from "@/components/TenderTrackPage";
 import { tenderTracks } from "@/lib/portal";
 
 export const metadata: Metadata = {
-  title: "Tender for Foods (Ready to Cook)",
+  title: "Tender for Foods (FPO): Raw Material for Foods (Ready to Cook)",
   description:
-    "Tenders for the raw materials of Foods (Ready to Cook): millets, rice, vegetables and fruits. Bank guarantee of 100% of the project cost. Terms and conditions.",
+    "Tenders only for FPO (Farmer Producer Organisations), for the raw material of Foods (Ready to Cook): millets and pulses, rice, vegetables and fruits. Bank guarantee of 100% of the project cost. Terms and conditions.",
   alternates: { canonical: tenderTracks.foods.href },
 };
 

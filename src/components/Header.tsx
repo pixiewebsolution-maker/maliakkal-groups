@@ -14,7 +14,6 @@ const moreLinks = moreNav;
 export function Header({ account, mobileAccount }: { account: ReactNode; mobileAccount: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Close the mobile menu after navigating, including from the account links.
   const [lastPath, setLastPath] = useState(pathname);
@@ -22,27 +21,6 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
     setLastPath(pathname);
     setOpen(false);
   }
-  const moreRef = useRef<HTMLLIElement>(null);
-  const hovering = useRef(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Open on mouse hover; a short delay on leave lets the pointer cross the gap.
-  const onMoreEnter = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    hovering.current = true;
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMoreOpen(true);
-  };
-  const onMoreLeave = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    hovering.current = false;
-    closeTimer.current = setTimeout(() => setMoreOpen(false), 180);
-  };
-
-  useEffect(() => () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-  }, []);
-
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -56,23 +34,6 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Close the More menu on outside click or Escape.
-  useEffect(() => {
-    if (!moreOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMoreOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [moreOpen]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -117,7 +78,18 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
 
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
-              {nav.map((item) => (
+              {nav.map((item) =>
+                item.children ? (
+                  <NavDropdown
+                    key={item.href}
+                    id={`menu-${item.href.replace(/\W+/g, "-")}`}
+                    label={item.label}
+                    links={item.children}
+                    active={item.children.some((c) => isActive(c.href))}
+                    pathname={pathname}
+                    align="left"
+                  />
+                ) : (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -129,44 +101,9 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
                     {item.label}
                   </Link>
                 </li>
-              ))}
-              <li ref={moreRef} className="relative" onPointerEnter={onMoreEnter} onPointerLeave={onMoreLeave}>
-                <button
-                  type="button"
-                  onClick={() => setMoreOpen((o) => (hovering.current ? true : !o))}
-                  aria-expanded={moreOpen}
-                  aria-controls="more-menu"
-                  className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.98rem] font-medium transition-colors ${
-                    moreActive ? "bg-forest text-paper" : "text-forest hover:bg-forest/8"
-                  }`}
-                >
-                  More
-                  <ChevronDown className={`h-4 w-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden />
-                </button>
-                <div
-                  id="more-menu"
-                  className={`absolute top-full right-0 mt-3 w-[21.5rem] origin-top-right before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-3 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
-                    moreOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-2 scale-[0.98] opacity-0"
-                  }`}
-                >
-                  <ul className="space-y-0.5">
-                    {moreNav.map((l) => (
-                      <li key={l.href}>
-                        <Link
-                          href={l.href}
-                          onClick={() => setMoreOpen(false)}
-                          aria-current={pathname === l.href ? "page" : undefined}
-                          className={`block rounded-xl px-3 py-2 font-medium transition-colors hover:bg-water ${
-                            pathname === l.href ? "text-leaf" : "text-forest"
-                          }`}
-                        >
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
+                ),
+              )}
+              <NavDropdown id="more-menu" label="More" links={moreNav} active={moreActive} pathname={pathname} align="right" wide />
             </ul>
           </nav>
 
@@ -224,6 +161,21 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
                 >
                   {item.label}
                 </Link>
+                {item.children ? (
+                  <ul className="mb-3 ml-1 border-l border-paper/20 pl-4">
+                    {item.children.slice(1).map((c) => (
+                      <li key={c.href}>
+                        <Link
+                          href={c.href}
+                          onClick={() => setOpen(false)}
+                          className={`block py-1 text-lg hover:text-lime ${pathname === c.href ? "text-lime" : "text-paper/85"}`}
+                        >
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -258,5 +210,100 @@ export function Header({ account, mobileAccount }: { account: ReactNode; mobileA
         </nav>
       </div>
     </>
+  );
+}
+
+/** A menu item that opens a list of links: on hover with a mouse, or on click or tap. Closes on outside click or Escape. */
+function NavDropdown({
+  id,
+  label,
+  links,
+  active,
+  pathname,
+  align,
+  wide = false,
+}: {
+  id: string;
+  label: string;
+  links: { href: string; label: string }[];
+  active: boolean;
+  pathname: string;
+  align: "left" | "right";
+  wide?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const hovering = useRef(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Open on mouse hover; a short delay on leave lets the pointer cross the gap.
+  const onEnter = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = true;
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const onLeave = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = false;
+    closeTimer.current = setTimeout(() => setOpen(false), 180);
+  };
+
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <li ref={ref} className="relative" onPointerEnter={onEnter} onPointerLeave={onLeave}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => (hovering.current ? true : !o))}
+        aria-expanded={open}
+        aria-controls={id}
+        className={`inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.98rem] font-medium whitespace-nowrap transition-colors ${
+          active ? "bg-forest text-paper" : "text-forest hover:bg-forest/8"
+        }`}
+      >
+        {label}
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      <div
+        id={id}
+        className={`absolute top-full mt-3 ${align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"} ${wide ? "w-[21.5rem]" : "w-[19rem]"} before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] rounded-[1.5rem] border border-line bg-paper-2 p-3 shadow-[0_24px_60px_-20px_rgb(19_58_42/0.35)] transition-[opacity,transform,visibility] duration-200 ease-out ${
+          open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-2 scale-[0.98] opacity-0"
+        }`}
+      >
+        <ul className="space-y-0.5">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={`block rounded-xl px-3 py-2 font-medium transition-colors hover:bg-water ${pathname === l.href ? "text-leaf" : "text-forest"}`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
   );
 }

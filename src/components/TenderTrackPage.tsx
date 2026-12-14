@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { VendorButtons } from "./VendorButtons";
 import { OpenTenders } from "./TenderList";
-import { TenderName } from "./TenderTracks";
+import { ONLY_WAY, TenderName, tenderSub } from "./TenderTracks";
 import { tenderTracks, type TenderTrack } from "@/lib/portal";
 
-/** A page for one kind of tender: what it's for, its open tenders, and its terms and conditions. */
-export function TenderTrackPage({ track }: { track: TenderTrack }) {
+/** A page for one kind of tender: what it's for, its open tenders, and its terms and conditions. `project` is shown beside the points, such as the E-Generator on the Power page. */
+export function TenderTrackPage({ track, project }: { track: TenderTrack; project?: ReactNode }) {
   const others = Object.values(tenderTracks).filter((t) => t.key !== track.key);
   const dark = track.key === "fpo";
   return (
@@ -19,11 +19,15 @@ export function TenderTrackPage({ track }: { track: TenderTrack }) {
         <h1 className="rise display mt-6 max-w-[20ch] text-[clamp(2.6rem,6vw,4.8rem)] text-balance text-forest">
           <TenderName name={track.name} bracketClass="text-leaf" />
         </h1>
-        <p className="rise-1 mt-5 max-w-[60ch] text-lg text-stone">{track.intro}</p>
+        {tenderSub(track) ? <p className="rise-1 mt-3 text-xl font-semibold text-leaf">{tenderSub(track)}</p> : null}
+        <p className="rise-1 mt-5 max-w-[60ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
+        <p className="rise-1 mt-3 max-w-[60ch] text-lg text-stone">{track.intro}</p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
           <VendorButtons page="tenders" />
         </div>
       </section>
+
+      {project ? <section className="container-x pb-16">{project}</section> : null}
 
       {track.points.length > 0 && (
         <section className="container-x pb-16">

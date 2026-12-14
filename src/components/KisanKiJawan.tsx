@@ -14,7 +14,7 @@ const about = "Standing with retired military personnel and Farmer Producer Orga
 const joinText = "Hello, I would like to join Kissan Ki Jawan.";
 
 /**
- * Kissan Ki Jawan: one of the site's main captions.
+ * Kissan Ki Jawan: our motive, shown with a small "Our Motive" heading above it.
  * `compact` is the band on the home page; the full version, with every role, is on the FPO page.
  */
 export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
@@ -23,9 +23,8 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
       <section aria-labelledby="kisan-ki-jawan-band" className="border-t border-line bg-paper-2">
         <div className="container-x flex flex-col gap-6 py-10 md:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="kisan-ki-jawan-band" className="display text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.9] text-saffron-2">
-              Kissan Ki Jawan
-            </h2>
+            <h2 id="kisan-ki-jawan-band" className="display text-[clamp(1.9rem,3.6vw,2.8rem)] leading-none text-forest">Our Motive</h2>
+            <p className="display mt-2 text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.9] text-saffron-2">Kissan Ki Jawan</p>
             <p className="mt-3 max-w-[60ch] text-lg text-forest">
               {about}
             </p>
@@ -42,7 +41,8 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
   return (
     <section id="kisan-ki-jawan" className="scroll-mt-28 bg-forest-2 text-paper">
       <div className="container-x py-20 md:py-24">
-        <h2 data-reveal className="display text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-saffron">Kissan Ki Jawan</h2>
+        <h2 data-reveal className="display text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none text-lime">Our Motive</h2>
+        <p data-reveal className="display mt-2 text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-saffron">Kissan Ki Jawan</p>
         <p data-reveal className="mt-5 max-w-[60ch] text-lg text-paper/85">
           {about} We are building the team now.
         </p>

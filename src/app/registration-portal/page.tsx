@@ -40,7 +40,7 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy our five Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw materials for Foods (Ready to Cook) from farmers and suppliers, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
+        intro="We buy our five Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw material for Foods (Ready to Cook) also from FPO, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >

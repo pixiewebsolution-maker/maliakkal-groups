@@ -8,15 +8,62 @@ import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 import { PackGallery } from "@/components/PackGallery";
 import { ProjectTeam } from "@/components/ProjectTeam";
-import { divisions, eGenerator, foodRange, homeFaqs, photo, registrations, shares, site, waLink, waterGenerator, img } from "@/lib/site";
+import { FarmCarousel } from "@/components/FarmCarousel";
+import { divisions, foodItems, foodRange, homeFaqs, photo, registrations, shares, site, waLink, img } from "@/lib/site";
 
 const tenderRegistration = {
   name: "Tender registration",
   fee: "₹2,024 + GST",
   note: "For each tender you apply for, paid online (₹2,388.32 with 18% GST)",
-  text: "For FPO (Farmer Producer Organisations), farmers' groups and vendors who supply Food (Ready to Eat & Drink) products, raw materials for Foods (Ready to Cook), or electricity, water, land, vehicles, machinery and other needs.",
+  text: "For FPO (Farmer Producer Organisations) who supply Food (Ready to Eat & Drink) products or raw material for Foods (Ready to Cook), and for vendors who supply electricity, water, land, vehicles, machinery and other needs.",
   href: "/registration-portal",
 };
+
+/** The two packages you can buy, with what's in each and how the price adds up. */
+const f = foodRange;
+const buyPackages = [
+  {
+    name: "Food",
+    kind: "(Ready to Eat & Drink)",
+    /** Shown right after the bracket, so no one wonders what the drinks are. */
+    note: "Tea & Black Coffee to drink",
+    set: f.set,
+    itemPrice: f.itemPrice,
+    price: f.price,
+    bplPrice: f.bplPrice,
+    groups: [
+      { title: "To eat", items: f.readyToEat.filter((i) => i.kind === "eat") },
+      { title: "To drink", items: f.readyToEat.filter((i) => i.kind === "drink") },
+    ],
+    sum: [
+      [`${f.readyToEat.length} packs × ₹${f.itemPrice}`, `₹${f.readyToEat.length * f.itemPrice}`],
+      ["Bucket and packaging", `₹${f.bucketPrice}`],
+    ] as [string, string][],
+  },
+  {
+    name: "Foods",
+    kind: "(Ready to Cook)",
+    note: "Raw materials for Foods",
+    set: f.foods.set,
+    itemPrice: f.foods.itemPrice,
+    price: f.foods.price,
+    bplPrice: f.foods.bplPrice,
+    groups: [{ title: `Raw material for Foods, ${f.foods.weight} each`, items: f.readyToCook }],
+    sum: [
+      [`${f.readyToCook.length} packs × ₹${f.foods.itemPrice}`, `₹${f.readyToCook.length * f.foods.itemPrice}`],
+      ["Bucket and packaging", `₹${f.foods.bucketPrice}`],
+    ] as [string, string][],
+  },
+];
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** What you get in each package, as three columns under the hero's buttons. */
+const inThePackage: [string, string[]][] = [
+  ["To eat", foodItems.eat.map(capital)],
+  ["To drink", foodItems.drink.map(capital)],
+  ["To cook", foodItems.cook.map(capital)],
+];
 
 export default function Home() {
   return (
@@ -27,9 +74,11 @@ export default function Home() {
         <h1 className="rise display text-[clamp(2.7rem,5vw,4.8rem)] text-forest">
           <span className="block">
             Food <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Eat &amp; Drink)</span>
+            <span className="mt-1 mb-2 block text-[0.36em] leading-tight text-leaf">– Drink: Tea &amp; Black Coffee</span>
           </span>
           <span className="block">
             Foods <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Cook)</span>,
+            <span className="mt-1 mb-2 block text-[0.36em] leading-tight text-leaf">– Raw Materials for Foods</span>
           </span>
           <span className="block">Power &amp; Water</span>
           <span className="block">for public</span>
@@ -43,16 +92,31 @@ export default function Home() {
         <div className="rise-2 lg:col-span-2">
           <div className="flex flex-wrap items-center gap-3">
             <ButtonLink href="/divisions">See what we do</ButtonLink>
-            <ButtonLink
-              href={waLink("Hello, I would like to buy Food (Ready to Eat & Drink) packages and donate them to families in need.")}
-              variant="donate"
-            >
+            <ButtonLink href="#buy" variant="donate">
               Purchase &amp; Donate Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook)
             </ButtonLink>
           </div>
           <p className="rise-2 mt-3 max-w-[50ch] text-stone">
             Buy Food (Ready to Eat &amp; Drink) packages and give them to families in need yourself.
           </p>
+          {/* What's in each package: three columns, one item per row. */}
+          <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:gap-8">
+            {inThePackage.map(([k, items]) => (
+              <div key={k}>
+                <dt className="display text-2xl text-forest">{k}</dt>
+                <dd>
+                  <ul className="mt-2 space-y-1.5 text-stone">
+                    {items.map((i) => (
+                      <li key={i} className="flex gap-2">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -62,10 +126,13 @@ export default function Home() {
       <section className="container-x pt-16 md:pt-20">
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
           <div className="p-8 md:p-14">
-            <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.4rem,5vw,4rem)]">Farmer Producer Organisations</h2>
+            <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4rem)]">
+              <span className="block text-[0.42em] leading-none text-lime">Only</span>
+              Farmer Producer Organisations <span className="text-[0.55em] whitespace-nowrap text-lime">(FPO)</span>
+            </h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
-              Farmer Producer Organisations (FPO) are at the heart of our work. We procure products directly from
-              farmers&apos; organisations for our Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) initiatives.
+              We work only with FPO (Farmer Producer Organisations). They are at the heart of our work: we procure
+              products directly from farmers&apos; organisations for our Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook) initiatives.
             </p>
             <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
               We will provide the verified production cost plus a 50% profit margin to the producer, ensuring fair
@@ -77,9 +144,9 @@ export default function Home() {
               {[
                 "We will provide production cost + 50% profit margin.",
                 "Transparent disclosure of production costs.",
-                "Food (Ready to Eat & Drink) items only.",
+                "Raw materials for Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
                 "Secure payments through banks.",
-                "New FPO (Farmer Producer Organisations) are welcome.",
+                "New FPO (Farmer Producer Organisations) are welcome worldwide.",
               ].map((t) => (
                 <li key={t} className="flex gap-2.5">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
@@ -92,13 +159,13 @@ export default function Home() {
               <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
             </div>
           </div>
-          <div data-reveal="zoom" className="relative min-h-[18rem] lg:min-h-full">
-            <Image src="/images/site/tea-plantation.png" alt="A lush green tea plantation under a cloudy sky" fill sizes="100vw" className="object-cover" />
+          <div data-reveal="zoom" className="relative min-h-[18rem] sm:min-h-[24rem] lg:min-h-full">
+            <FarmCarousel />
           </div>
         </div>
       </section>
 
-      <TenderTracks beside={{ power: <EGeneratorPanel />, water: <WaterPanel /> }} />
+      <TenderTracks only={["fpo", "foods"]} />
 
       <Marquee
         label="Our divisions"
@@ -150,75 +217,103 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Food & Foods */}
-      <section className="container-x py-20 md:py-28">
+      {/* Buy Food & Foods: one bucket, one meal. For everyday buyers, kept apart from the FPO tenders. */}
+      <section id="buy" aria-labelledby="buy-heading" className="scroll-mt-28 container-x py-20 md:py-28">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
-          <div className="max-w-[50ch] text-lg text-stone md:text-xl lg:pt-2">
-            <p>
-              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are packed with <strong className="text-forest">retort technology</strong>: each pack is
-              sealed, then heated inside the seal to kill germs, so the food stays safe without preservatives or a fridge.
+          <div>
+            <h2 id="buy-heading" data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
+            <p className="display mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One bucket, one meal</p>
+          </div>
+          <div className="max-w-[52ch] text-lg text-stone lg:pt-2">
+            <p className="text-xl text-forest">
+              Buy a package for your family, or buy it and donate it to a family in need. Each package comes in its own
+              bucket, and you can see everything in it below.
             </p>
             <p className="mt-3">
-              They are made with more than 22 herbs that build immunity, and are fully organic and chemical-free.
+              Every pack is sealed with <strong className="text-forest">retort technology</strong>, then heated inside the
+              seal to kill germs, so the food stays safe without preservatives or a fridge. Made with more than 22 herbs
+              that build immunity, fully organic and chemical-free.
             </p>
             <p className="mt-3 font-semibold text-forest">{foodRange.shelfLife.text}</p>
           </div>
         </div>
+
         <div className="mt-12 grid gap-6">
-          {[
-            { name: "Food", kind: "(Ready to Eat & Drink)", href: "/projects/food#ready-to-eat", cols: 3 as const, items: foodRange.readyToEat, note: "One bucket with five varieties of packed food, sufficient for a single meal. ₹124 for the full package, at the same price worldwide." },
-            { name: "Foods", kind: "(Ready to Cook)", href: "/projects/food#ready-to-cook", cols: 2 as const, items: foodRange.readyToCook, note: "Four items, 1 kg each at ₹124. ₹524 for the full package, ₹124 for registered BPL families. Produced by FPO and retort packed." },
-          ].map((r) => (
-            <article key={r.name} data-reveal className="shadow-card flex flex-col overflow-hidden rounded-[2rem] bg-paper-2">
-              <div className="bg-paper px-5 pt-6 pb-2 md:px-8 md:pt-8">
-                <PackGallery packs={r.items.map(({ name, image, alt }) => ({ name, image, alt }))} cols={r.cols} match row sizes="(min-width: 1024px) 15rem, (min-width: 640px) 30vw, 45vw" />
-                <p className="mt-4 text-center text-sm text-stone">Tap a pack to see it full size.</p>
+          {buyPackages.map((p) => (
+            <article key={p.name} data-reveal className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="bg-[#eceef0] p-5 md:p-7">
+                <PackGallery packs={[{ name: p.set.alt.split(":")[0], image: p.set.image, alt: p.set.alt }]} itemClass="mx-auto w-full max-w-md" sizes="(min-width: 768px) 36vw, 92vw" />
+                <p className="mt-3 text-center text-sm text-stone">Tap the picture to see it full size.</p>
               </div>
-              <div className="flex flex-1 flex-col p-7 md:p-9">
-                <h3 className="display text-5xl text-forest">{r.name}</h3>
-                <p className="mt-1 text-lg font-semibold text-leaf">{r.kind}</p>
-                <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {r.items.map((i) => (
-                    <li key={i.name} className="flex gap-3">
-                      <Check className="mt-1.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />
-                      <span>
-                        <span className="block text-lg font-semibold text-forest">{i.name}</span>
-                        <span className="text-stone">{i.text}</span>
-                      </span>
-                    </li>
+              <div className="flex flex-col p-7 md:p-10">
+                <h3 className="display text-5xl text-forest">{p.name}</h3>
+                <p className="mt-1 text-lg font-semibold text-leaf">
+                  {p.kind} <span className="whitespace-nowrap text-forest">– {p.note}</span>
+                </p>
+                <p className="mt-3 text-stone">
+                  Buy the full package, or any single item for <strong className="text-forest">₹{p.itemPrice}</strong>.
+                </p>
+                <div className={`mt-6 grid gap-6 ${p.groups.length > 1 ? "xl:grid-cols-2" : ""}`}>
+                  {p.groups.map((g) => (
+                    <div key={g.title}>
+                      <h4 className="font-semibold text-forest">{g.title}</h4>
+                      <ul className="mt-3 space-y-3">
+                        {g.items.map((i) => (
+                          <li key={i.name} className="flex gap-3">
+                            <Check className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
+                            <span>
+                              <span className="block font-semibold text-forest">{i.name}</span>
+                              <span className="text-stone">{i.text}</span>
+                              <a
+                                href={waLink(`Hello, I would like to buy one ${i.name} (${p.name} ${p.kind}) for ₹${p.itemPrice}.`)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1.5 inline-block font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 hover:text-leaf"
+                              >
+                                Buy this item, ₹{p.itemPrice}
+                              </a>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
-                </ul>
-                {r.note ? <p className="mt-6 rounded-[1.25rem] bg-lime/25 p-5 text-lg text-forest">{r.note}</p> : null}
+                </div>
+                <div className="mt-8 grid gap-5 rounded-[1.5rem] bg-forest p-6 text-paper sm:grid-cols-[1fr_auto] sm:items-end">
+                  <dl className="space-y-1.5 text-paper/85">
+                    {p.sum.map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-6">
+                        <dt>{k}</dt>
+                        <dd className="font-semibold text-paper">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="sm:text-right">
+                    <span className="display block text-6xl leading-none text-lime">₹{p.price}</span>
+                    <span className="text-sm text-paper/75">the full package</span>
+                    <span className="mt-2 block text-paper/85">Single item: <strong className="text-paper">₹{p.itemPrice}</strong></span>
+                  </p>
+                </div>
+                <p className="mt-4 text-stone">
+                  Registered BPL families pay <strong className="text-forest">₹{p.bplPrice}</strong> for the full package.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} package for ₹${p.price}.`)}>Buy the full package, ₹{p.price}</ButtonLink>
+                  <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} package for ₹${p.price} and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
+                </div>
               </div>
             </article>
           ))}
         </div>
-        <div data-reveal className="mt-6 grid overflow-hidden rounded-[2rem] bg-forest text-lg text-paper md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
-          <div className="relative aspect-[1122/1402] md:aspect-auto md:min-h-full">
-            <Image src={foodRange.bucket.image} alt={foodRange.bucket.alt} fill sizes="(min-width: 768px) 38vw, 100vw" className="object-cover" />
-          </div>
-          <div className="flex flex-col justify-center p-7 md:p-10">
-            <h3 className="display text-[clamp(2rem,3.4vw,3rem)] text-lime">One bucket, one meal</h3>
-            <p className="mt-3 max-w-[48ch] text-paper/85">
-              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in this bucket. It contains five varieties of packed food, sufficient for{" "}
-              <strong className="text-paper">a single meal</strong>.
-            </p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <p>
-                <span className="display block text-6xl text-lime">₹{foodRange.price}</span>
-                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package: all five products in one bucket</span>
-              </p>
-              <p>
-                <span className="display block text-6xl text-lime">₹{foodRange.bplPrice}</span>
-                <span className="text-paper/80">the full Food (Ready to Eat & Drink) package for registered BPL families</span>
-              </p>
-            </div>
-            <p className="mt-6 max-w-[52ch] text-paper/85">Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="/projects/food" variant="light">See Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook)</ButtonLink>
-              <ButtonLink href="/registration-portal/bpl-family" variant="outline-light">Register a BPL family</ButtonLink>
-            </div>
+
+        <div data-reveal className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-water p-7 md:flex-row md:items-center md:justify-between md:p-10">
+          <p className="max-w-[56ch] text-lg text-forest">
+            A BPL family? Register online or through a participating local church under the supervision of our
+            authorised Group 4 Security representatives. The buy buttons open WhatsApp with your order, and our team replies.
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <ButtonLink href="/registration-portal/bpl-family">Register a BPL family</ButtonLink>
+            <ButtonLink href="/projects/food" variant="outline">See every pack</ButtonLink>
           </div>
         </div>
       </section>
@@ -398,78 +493,5 @@ export default function Home() {
         </div>
       </section>
     </>
-  );
-}
-
-/** The E-Generator, shown inside the Power tender card. */
-function EGeneratorPanel() {
-  return (
-    <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 ring-1 ring-line">
-      <div className="grid grid-cols-2">
-        <div className="relative aspect-[4/3] bg-white">
-          <Image src={eGenerator.image} alt={eGenerator.alt} fill sizes="(min-width: 1024px) 18rem, 50vw" className="object-contain p-4" />
-        </div>
-        <div className="relative aspect-[4/3]">
-          <Image
-            src="/images/site/power-wind-solar.webp"
-            alt="A row of small vertical wind turbines under a frame of solar panels on a rooftop"
-            fill
-            sizes="(min-width: 1024px) 18rem, 50vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-      <div className="p-6 md:p-8">
-        <h4 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-forest">E‑Generator</h4>
-        <p className="mt-1 font-semibold text-leaf">power.maliakkalgroup.com · {eGenerator.range} available</p>
-        <p className="mt-3 text-stone">
-          A silent, battery-powered generator that replaces diesel. It takes over the moment the power goes, makes no
-          fumes or noise, and charges from the grid or from solar panels.
-        </p>
-        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
-          {eGenerator.facts.slice(0, 2).map(([v, l]) => (
-            <div key={l} className="flex flex-col-reverse justify-end gap-1">
-              <dt className="text-sm leading-snug text-stone">{l}</dt>
-              <dd className="display text-3xl text-forest">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-6">
-          <ButtonLink href="/projects/e-generator" variant="outline">About the E-Generator</ButtonLink>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** The AWG water project, shown inside the Water tender card. */
-function WaterPanel() {
-  return (
-    <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 ring-1 ring-line">
-      <div className="relative aspect-[8/5]">
-        <Image src={waterGenerator.image} alt={waterGenerator.alt} fill sizes="(min-width: 1024px) 36rem, 100vw" className="object-cover" />
-      </div>
-      <div className="p-6 md:p-8">
-        <h4 className="display text-[clamp(1.9rem,3vw,2.6rem)] text-forest">Fresh &amp; Alkaline Water Project from Air</h4>
-        <p className="mt-1 font-semibold text-leaf">water.maliakkalgroup.com · up to 1000 litres a day</p>
-        <p className="mt-3 text-stone">
-          Our AWG Water machines use <strong className="text-forest">atmospheric water generation</strong>: they draw in
-          air, cool it until its moisture turns into water, then filter and treat it. No well, river or pipeline is
-          needed. Local people we train make the water alkaline and bottle it, so families earn a steady income.
-        </p>
-        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-          {["Steady jobs for many households", "Relief from waterborne disease", "Safe drinking water for all", "Growth for the whole region"].map((t) => (
-            <li key={t} className="flex gap-2.5">
-              <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-              {t}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href="/projects/water" variant="outline">About the water project</ButtonLink>
-          <ButtonLink href="/assets/water-project-brochure.pdf" variant="outline" external>Project report</ButtonLink>
-        </div>
-      </div>
-    </div>
   );
 }

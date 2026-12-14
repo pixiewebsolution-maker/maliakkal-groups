@@ -26,6 +26,40 @@ const steps = [
   { t: "Sell and earn", d: "Local shops sell the water, and the income stays in the community." },
 ];
 
+/** From our donor proposal: "Community Water Security & Public Welfare Mission". */
+const mission = {
+  objectives: [
+    "Provide accessible drinking water to BPL families and economically weaker sections",
+    "Establish sustainable community water stations",
+    "Reduce dependence on groundwater and on carrying water in by road",
+    "Provide quality-tested, mineral-balanced alkaline drinking water",
+    "Support schools, hospitals, orphanages and charitable institutions",
+    "Create a sustainable water infrastructure through donor and CSR participation",
+  ],
+  station: [
+    ["Capacity per AWG machine", "1,000 litres a day"],
+    ["Machines per person or station", "1"],
+    ["Total rated production", "1,000 litres a day"],
+    ["Monthly rated production (30 days)", "30,000 litres"],
+    ["Storage", "Modular food-grade tanks"],
+    ["Water treatment", "Filtration, disinfection and mineralisation"],
+    ["Final water", "Quality-tested alkaline drinking water"],
+    ["Power requirement", "8.5 kW, three phase"],
+    ["Weight", "450 kg"],
+  ] as [string, string][],
+  beneficiaries: [
+    "BPL families and low-income communities",
+    "Government schools and colleges",
+    "Government hospitals and primary health centres",
+    "Orphanages and children's homes",
+    "Old-age homes",
+    "Rural and remote communities",
+    "Disaster-affected areas",
+    "Public charitable institutions",
+  ],
+  sponsor: ["Sponsor one AWG machine", "Sponsor a community water station", "Adopt an entire district"],
+};
+
 export default function WaterProjectPage() {
   return (
     <>
@@ -37,6 +71,7 @@ export default function WaterProjectPage() {
       >
         <ButtonLink href="#technology">How it works</ButtonLink>
         <ButtonLink href="#generator" variant="outline">See AWG Water</ButtonLink>
+        <ButtonLink href="#donors" variant="outline">Sponsor a machine</ButtonLink>
         <ButtonLink href={waLink("Hello, I would like to know more about AWG Water.")} variant="outline">
           Ask on WhatsApp
         </ButtonLink>
@@ -106,6 +141,99 @@ export default function WaterProjectPage() {
               Alkaline ionised water is sold alongside fresh drinking water, giving producers two products from one
               network.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="donors" className="scroll-mt-28 bg-paper-2">
+        <div className="container-x py-20 md:py-28">
+          <h2 data-reveal className="display max-w-[20ch] text-[clamp(2.4rem,5vw,4rem)] text-forest">Community Water Security &amp; Public Welfare Mission</h2>
+          <p className="mt-3 text-lg font-semibold text-leaf">
+            Safe, clean, pure alkaline water, pH 6.5 to 9, through atmospheric water generation (water from air)
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="max-w-[56ch] text-lg text-stone">
+                We propose a network of community drinking water stations using Atmospheric Water Generators (AWG). The
+                project aims to provide safe, clean, alkaline drinking water to economically disadvantaged communities,
+                rural populations, schools, hospitals, orphanages, old-age homes and other public institutions.
+              </p>
+              <p className="display mt-6 max-w-[24ch] text-[clamp(1.6rem,2.6vw,2.2rem)] text-forest">
+                No person should be deprived of safe drinking water because of poverty.
+              </p>
+              <h3 className="mt-10 text-xl font-semibold text-forest">Objectives</h3>
+              <ul className="mt-4 space-y-2.5">
+                {mission.objectives.map((o) => (
+                  <li key={o} className="flex gap-3 text-stone">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold text-forest">AWG water stations or single machines</h3>
+              <p className="mt-2 text-stone">A modular station using 1,000 litres a day Atmospheric Water Generators.</p>
+              <div className="mt-5 overflow-x-auto rounded-[1.5rem] border border-line bg-paper">
+                <table className="w-full min-w-[24rem] text-left">
+                  <caption className="sr-only">Proposed specification of a water station</caption>
+                  <tbody className="divide-y divide-line">
+                    {mission.station.map(([k, v]) => (
+                      <tr key={k}>
+                        <th scope="row" className="px-5 py-3 font-medium text-stone">{k}</th>
+                        <td className="px-5 py-3 font-semibold text-forest">{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm text-stone">
+                Actual production depends on temperature, humidity, operating conditions and power availability.
+              </p>
+              <div className="mt-6 rounded-[1.5rem] bg-forest p-6 text-paper">
+                <p className="text-paper/80">Estimated cost of one 1,000 litres a day machine</p>
+                <p className="display mt-1 text-5xl text-lime">₹45,00,000</p>
+                <p className="mt-2 text-paper/80">
+                  Includes the machine, civil works, storage, water treatment, transport, installation, staffing and a
+                  10-year AMC.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h3 className="text-xl font-semibold text-forest">Who the programme puts first</h3>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {mission.beneficiaries.map((b) => (
+                  <li key={b} className="flex gap-3 text-stone">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[2rem] bg-water p-7 md:p-9">
+              <h3 className="text-xl font-semibold text-forest">Donor and sponsorship opportunities</h3>
+              <p className="mt-2 text-stone">
+                We invite individuals, companies, institutions and charitable organisations to help fund the project.
+              </p>
+              <ul className="mt-4 space-y-2">
+                {mission.sponsor.map((t) => (
+                  <li key={t} className="flex gap-3 font-semibold text-forest">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-forest">
+                One machine, one community, thousands of litres of water: a lasting contribution to humanity.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href={waLink("Hello, I would like to sponsor the Community Water Security & Public Welfare Mission.")}>Sponsor on WhatsApp</ButtonLink>
+                <ButtonLink href="/donate" variant="outline">Donate</ButtonLink>
+              </div>
+            </div>
           </div>
         </div>
       </section>
