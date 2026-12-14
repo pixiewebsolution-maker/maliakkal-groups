@@ -3,14 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-/** Farms our FPO (Farmer Producer Organisations) work on. Landscapes only, no photos of people, by request. */
+/** Farms and crops of our FPO (Farmer Producer Organisations). The photos the client chose. */
 const slides = [
-  { image: "/images/site/farm-tea-hills.jpg", alt: "Rolling green hills covered in tea plantations, with a lone tree" },
-  { image: "/images/site/farm-rice-terraces.jpg", alt: "Bright green terraced rice fields on a hillside" },
-  { image: "/images/site/crop-rice.jpg", alt: "A green rice paddy field with young rice plants, and hills in the mist behind" },
-  { image: "/images/site/farm-banana.jpg", alt: "Banana trees with large green leaves in a plantation" },
-  { image: "/images/site/farm-crop-rows.jpg", alt: "Long rows of green vegetable crops seen from above" },
-  { image: "/images/site/farm-fields.jpg", alt: "Patchwork farm fields of different crops around a farmhouse, seen from above" },
+  { image: "/images/site/fpo-tea-terraces.jpg", alt: "Rows of bright green tea bushes on terraced hills" },
+  { image: "/images/site/fpo-grain-field.jpg", alt: "Ears of green grain ripening in a field" },
+  { image: "/images/site/fpo-grains-hands.jpg", alt: "Hands holding out different kinds of grains and millets over the soil" },
+  { image: "/images/site/fpo-crop-tractor.jpg", alt: "A tractor spraying a large green crop field at sunrise" },
 ];
 
 const EVERY_MS = 4500;
