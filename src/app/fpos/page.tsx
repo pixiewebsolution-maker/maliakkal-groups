@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { FarmCarousel } from "@/components/FarmCarousel";
+import { FarmPhotos } from "@/components/FarmPhotos";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 /** How we buy from FPO (Farmer Producer Organisations). */
 const terms: [string, string, string][] = [
-  ["Cost + 50%", "Fair price", "We will provide the verified production cost plus a 50% profit margin."],
-  ["Food & Foods", "Eligible products", "Raw materials for our five Food (Ready to Eat & Drink) products, and raw material for Foods (Ready to Cook). Each has its own tender, and both are only for FPO."],
+  ["Cost + 50%", "One Nation One Price", ""],
+  ["Food & Foods", "Eligible products", "Raw materials for our Food (Ready to Eat & Drink) products, and raw material for Foods (Ready to Cook). Each has its own tender, and both are only for Farmer Producer Organisations (FPO)."],
   ["LC", "Secure payment", "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms."],
 ];
 
@@ -30,15 +30,15 @@ const why: [string, string][] = [
   ["A fair margin", "The production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."],
   ["New FPO (Farmer Producer Organisations) are welcome worldwide", "No tender experience needed: choose 'Fresher' when you register."],
   ["Help to grow organically", "Through AgriBOI: organic farming practices, farm inputs and seedlings, and the Wednesday Market for local produce."],
-  ["A reply within 5 days", `We review every FPO registration and contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
+  ["A reply within 5 days", `We review every registration and contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
 ];
 
 const supply = [...foodProducts, "Raw material for Foods (Ready to Cook): millets and pulses, rice, vegetables and fruits"];
 
 const steps: [string, string][] = [
   ["Create an account", "With your name, mobile number and email."],
-  ["Register your FPO", "Choose 'Farmer Producer Organisation (FPO)' as your type. Add your FPO's registration number, number of farmer members, team and contact person."],
-  ["Upload your documents", `Your FPO registration certificate, the contact person's photo and biodata, your GST certificate and PAN. PDF, JPG or PNG, up to ${MAX_UPLOAD_MB} MB each.`],
+  ["Register your organisation", "Choose 'Farmer Producer Organisation (FPO)' as your type. Add its registration number, number of farmer members, team and contact person."],
+  ["Upload your documents", `Your Farmer Producer Organisation (FPO) registration certificate, the contact person's photo and biodata, your GST certificate and PAN. PDF, JPG or PNG, up to ${MAX_UPLOAD_MB} MB each.`],
   ["Apply for open tenders", "Give your offer and time to finish. Each tender says if an EMD or bank guarantee is needed."],
 ];
 
@@ -56,7 +56,7 @@ export default function FposPage() {
         image={sectors[0].image}
         alt={sectors[0].alt}
       >
-        <ButtonLink href="/register">Register your FPO</ButtonLink>
+        <ButtonLink href="/register">Register your Farmer Producer Organisation (FPO)</ButtonLink>
         <ButtonLink href="/tenders" variant="outline">See open tenders</ButtonLink>
       </PageHero>
 
@@ -65,7 +65,7 @@ export default function FposPage() {
         <dl data-reveal-stagger className="grid gap-4 md:grid-cols-3">
           {terms.map(([v, t, d]) => (
             <div key={t} className="flex flex-col-reverse justify-end gap-2 rounded-[1.5rem] border border-line bg-paper-2 p-7">
-              <dd className="text-stone">{d}</dd>
+              {d ? <dd className="text-stone">{d}</dd> : null}
               <dt>
                 <span className="display block text-5xl text-leaf">{v}</span>
                 <span className="mt-1 block text-lg font-semibold text-forest">{t}</span>
@@ -93,12 +93,12 @@ export default function FposPage() {
       <section className="container-x py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div data-reveal="zoom" className="shadow-card relative aspect-[4/3] self-center overflow-hidden rounded-[2rem]">
-            <FarmCarousel sizes="(min-width: 1024px) 45vw, 100vw" />
+            <FarmPhotos />
           </div>
           <div>
             <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">What FPO (Farmer Producer Organisations) can supply</h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
-              Our five Food (Ready to Eat & Drink) products, through the{" "}
+              Our Food (Ready to Eat & Drink) products, through the{" "}
               <Link href={tenderTracks.fpo.href} className="font-semibold underline decoration-leaf underline-offset-4">Food (FPO) tender</Link>
               , and raw material for Foods (Ready to Cook), through the{" "}
               <Link href={tenderTracks.foods.href} className="font-semibold underline decoration-leaf underline-offset-4">Foods (FPO) tender</Link>
@@ -121,7 +121,7 @@ export default function FposPage() {
 
       <section className="bg-paper-2">
         <div className="container-x py-20 md:py-28">
-          <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">How to register your FPO</h2>
+          <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">How to register your Farmer Producer Organisation (FPO)</h2>
           <ol data-reveal-stagger className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {steps.map(([t, d], i) => (
               <li key={t} className="lift rounded-[1.5rem] bg-paper p-7">
@@ -132,8 +132,8 @@ export default function FposPage() {
             ))}
           </ol>
           <div data-reveal className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/register">Register your FPO</ButtonLink>
-            <ButtonLink href={waLink("Hello, we are an FPO and would like to supply Maliakkal Groups.")} variant="outline">
+            <ButtonLink href="/register">Register your Farmer Producer Organisation (FPO)</ButtonLink>
+            <ButtonLink href={waLink("Hello, we are a Farmer Producer Organisation (FPO) and would like to supply Maliakkal Groups.")} variant="outline">
               Ask on WhatsApp
             </ButtonLink>
           </div>
@@ -142,7 +142,7 @@ export default function FposPage() {
 
       <section className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
-          <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">FPO questions</h2>
+          <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Farmer Producer Organisation (FPO) questions</h2>
           <p className="mt-5 max-w-[40ch] text-stone">
             Something else? Call or WhatsApp{" "}
             <a href={site.phoneHref} className="font-semibold whitespace-nowrap text-forest underline decoration-leaf underline-offset-4">

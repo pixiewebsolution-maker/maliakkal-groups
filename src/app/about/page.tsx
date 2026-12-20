@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
+import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
 import { divisions, photo, productLines, sectors, site, img } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ const aims = [
   { t: "Energy", d: "Provide solar and wind power to people everywhere, at the levels they need." },
   { t: "Water", d: "Make safe drinking water from the air with atmospheric water generators, where wells and pipelines fall short." },
   { t: "Food", d: "Make wholesome ready-to-eat and ready-to-cook food that families can afford." },
-  { t: "Agriculture (FPO)", d: "Organic crop cultivation, traditional farming practices and fair markets for farmers." },
+  { t: "Agriculture: Farmer Producer Organisation (FPO)", d: "Organic crop cultivation, traditional farming practices and fair markets for farmers." },
   { t: "Charity", d: "Use the income from every initiative primarily for the benefit of the poor." },
 ];
 
@@ -30,9 +31,10 @@ export default function AboutPage() {
     <>
       <PageHero
         title="A group built to serve"
-        intro={`First registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Serving since ${site.founded}, four divisions share that work from Mala, Thrissur.`}
-        image={photo("1559027615-cd4628902d4a")}
-        alt="A volunteer in a bright shirt helping at a community event"
+        intro={`First registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Four divisions share that work from Mala, Thrissur.`}
+        image="/images/site/janamithra-logo.png"
+        alt="The Janamithra logo: Boss of India, with doctor, engineer, lawyer, farmer, soldier, housewife, teacher, scientist and artist around it, and Janamithra written in English, Malayalam and Hindi"
+        contain
       >
         <ButtonLink href="/divisions">See our divisions</ButtonLink>
         <ButtonLink href="/contact" variant="outline">Contact us</ButtonLink>
@@ -120,17 +122,8 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-x pb-20 md:pb-28">
-        <div className="shadow-card rounded-[2rem] bg-forest p-8 text-paper md:p-14">
-          <div>
-            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)]">Mala Johnson</h2>
-            <p className="mt-1 text-lg font-semibold text-lime">DG, Maliakkal Foundation · Chairman of the Trust</p>
-            <p data-reveal className="mt-5 max-w-[60ch] text-paper/80">
-              Mala Johnson, DG of the Maliakkal Foundation, is the Chairman of the Trust. He guides the group&apos;s
-              charitable work, directing donations and the group&apos;s resources to the families who need them most.
-            </p>
-          </div>
-        </div>
+      <section aria-label="Leadership" className="container-x flex justify-center pb-16 md:pb-20">
+        <MalaJohnsonLogo />
       </section>
 
       <section className="bg-paper-2">

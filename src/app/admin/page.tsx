@@ -34,6 +34,7 @@ async function Overview() {
     ["New applications", o.newApps, "/admin/applications?status=submitted"],
     ["New Advisory Board registrations", o.newAdvisors, "/admin/advisory?status=submitted"],
     ["New BPL families", o.newBpl, "/admin/bpl?status=submitted"],
+    ["New complaints", o.newComplaints, "/admin/complaints?status=received"],
   ];
   return (
     <>

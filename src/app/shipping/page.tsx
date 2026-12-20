@@ -71,7 +71,7 @@ export default function ShippingPage() {
           body: (
             <p>
               Registered BPL families can collect their Food &amp; Foods packages at a participating local church,
-              under the supervision of our authorised Group 4 Security representatives. We tell you where and when to
+              under the supervision of our authorised Group 4S (Ex-Military Teams) representatives. We tell you where and when to
               collect.
             </p>
           ),

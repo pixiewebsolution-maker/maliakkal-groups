@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { advisorCategories, applicantTypes, bplProofs, contactChannels, productCategories, qualifications } from "./portal";
+import { advisorCategories, advisorDivisions, applicantTypes, bplProofs, complaintTopics, contactChannels, productCategories, qualifications } from "./portal";
 
 /** Turns FormData into a plain object. Blank fields become undefined; `multi` fields become arrays. */
 export function formToObject(form: FormData, multi: string[] = []) {
@@ -167,7 +167,7 @@ export function missingForSubmit(v: ProfileInput): FieldErrors {
   };
   need("applicantType", "Choose what kind of applicant you are.");
   if (v.applicantType === "other") need("applicantTypeOther", "Describe your organisation type.");
-  if (v.applicantType !== "individual") need("organisationName", "Enter your organisation or FPO name.");
+  if (v.applicantType !== "individual") need("organisationName", "Enter the name of your organisation or Farmer Producer Organisation (FPO).");
   need("teamName", "Enter your team name.");
   if (v.applicantType === "fpo") need("fpoMemberCount", "Enter the number of farmer members.");
   if (v.applicantType === "fpo" || v.applicantType === "company" || v.applicantType === "llp" || v.applicantType === "cooperative")
@@ -252,6 +252,7 @@ export const advisorSchema = z
     email: optEmail,
     category: z.enum(Object.keys(advisorCategories) as [keyof typeof advisorCategories], { error: "Choose the advisor category that suits you." }),
     categoryOther: optText(120),
+    division: z.enum(Object.keys(advisorDivisions) as [keyof typeof advisorDivisions], { error: "Choose the division you want to advise." }),
     qualification: required(200, "Enter your educational qualification.", 2),
     terms: z.literal("on", { error: "Read and accept the terms and conditions to continue." }),
   })
@@ -271,4 +272,15 @@ export const bplSchema = z.object({
   churchName: optText(160),
   notes: optText(1000),
   declaration: z.literal("on", { error: "Confirm the details are true to continue." }),
+});
+
+/* ---------------------------------------------------------- complaint cell */
+
+export const complaintSchema = z.object({
+  name: required(120, "Enter your full name.", 2),
+  phone: z.string({ error: "Enter a mobile number we can call." }).pipe(phone),
+  email: optEmail,
+  topic: z.enum(Object.keys(complaintTopics) as (keyof typeof complaintTopics)[], { error: "Choose what your complaint is about." }),
+  referenceNo: optText(80),
+  message: required(3000, "Tell us what happened, in a few words or more.", 10),
 });

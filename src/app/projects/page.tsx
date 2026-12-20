@@ -48,7 +48,7 @@ export default function ProjectsPage() {
           <li className="shadow-card flex flex-col justify-end rounded-[2rem] bg-forest p-7 text-paper md:col-span-2 md:p-9">
             <h2 data-reveal className="display text-4xl">Want to join a project?</h2>
             <p data-reveal className="mt-3 max-w-[52ch] text-paper/75">
-              Supply us as a registered vendor or FPO, join the Advisory Board, or ask us about AWG Water or an
+              Supply us as a registered vendor or Farmer Producer Organisation (FPO), join the Advisory Board, or ask us about AWG Water or an
               E-Generator for your building.
             </p>
             <Link href="/registration-portal" className="mt-6 inline-flex w-fit rounded-full bg-paper px-6 py-3 font-semibold text-forest hover:bg-lime">
@@ -62,7 +62,7 @@ export default function ProjectsPage() {
         <div className="container-x py-20 md:py-24">
           <h2 className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Who runs the projects</h2>
           <p className="mt-3 max-w-[52ch] text-stone">
-            Four partners share the work, from the farm to the family. Each has its own role and responsibilities.
+            From farm to family, everyone shares the work. Each has its own role and responsibilities.
           </p>
           <div className="mt-8">
             <ProjectTeam />

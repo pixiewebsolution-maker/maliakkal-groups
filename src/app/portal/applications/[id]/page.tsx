@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Card, Loading, PageTitle } from "@/components/portal/Shell";
 import { StatusBadge } from "@/components/portal/StatusBadge";
+import { StageTracker } from "@/components/StageTracker";
 import { DocumentList } from "@/components/portal/Documents";
 import { FeeBreakdown, PayFee } from "@/components/portal/PayFee";
 import { getMyApplication, isTenderOpen } from "@/lib/server/data";
@@ -57,6 +58,10 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/portal/applicat
           </p>
         </div>
       ) : null}
+
+      <Card className="mb-6">
+        <StageTracker kind="application" status={app.status} />
+      </Card>
 
       {awaitingFee ? (
         <Card className="mb-6 ring-2 ring-saffron/40">

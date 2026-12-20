@@ -55,15 +55,15 @@ export default function PricingPage() {
           body: (
             <>
               <p>
-                Five products in one bucket. To eat: noodles, dehydrated vegetable pickle and dehydrated mixed fruits. To
+                Everything in one kit. To eat: noodles, dehydrated vegetable pickle and dehydrated mixed fruits. To
                 drink: herbal immunity tea and herbal black coffee (made from dried jackfruit seeds).
               </p>
               <PriceTable
                 rows={[
                   ["Each product (MRP)", rupees(foodRange.itemPrice)],
-                  ["Five products", rupees(foodRange.itemPrice * 5)],
-                  ["Bucket and packaging", rupees(foodRange.bucketPrice)],
-                  ["Full package (all five products in one bucket)", rupees(foodRange.price)],
+                  [`${foodRange.readyToEat.length} packs × ${rupees(foodRange.itemPrice)}`, rupees(foodRange.itemPrice * 5)],
+                  ["Packing materials", rupees(foodRange.bucketPrice)],
+                  ["Full package (one kit)", rupees(foodRange.price)],
                   ["Full package for registered BPL families", rupees(foodRange.bplPrice)],
                 ]}
               />
@@ -75,15 +75,15 @@ export default function PricingPage() {
           body: (
             <>
               <p>
-                Raw material for Foods: four dehydrated items of {foods.weight} each: mixed millets and pulses, mixed rice (including black rice and
+                Raw material for Foods: dehydrated items of {foods.weight} each: mixed millets and pulses, mixed rice (including black rice and
                 Rakthashali), vegetables and fruits.
               </p>
               <PriceTable
                 rows={[
                   [`Each item (${foods.weight})`, rupees(foods.itemPrice)],
-                  ["Four items", rupees(foods.itemPrice * 4)],
-                  ["Bucket and packaging", rupees(foods.bucketPrice)],
-                  ["Full package (all four items in one bucket)", rupees(foods.price)],
+                  [`${foodRange.readyToCook.length} packs × ${rupees(foods.itemPrice)}`, rupees(foods.itemPrice * 4)],
+                  ["Packing materials", rupees(foods.bucketPrice)],
+                  ["Full package (one kit)", rupees(foods.price)],
                   ["Full package for registered BPL families", rupees(foods.bplPrice)],
                 ]}
               />

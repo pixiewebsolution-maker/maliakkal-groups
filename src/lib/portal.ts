@@ -108,7 +108,7 @@ export const documentKinds = {
   profile_photo: "Profile photo",
   biodata: "Biodata or CV",
   qualification: "Qualification certificate",
-  fpo_certificate: "FPO registration certificate",
+  fpo_certificate: "Farmer Producer Organisation (FPO) registration certificate",
   registration_certificate: "Registration or incorporation certificate",
   gst_certificate: "GST registration certificate",
   pan_card: "PAN card",
@@ -165,6 +165,15 @@ export const advisorCategories = {
 } as const;
 export type AdvisorCategory = keyof typeof advisorCategories;
 
+/** The four divisions a person can join the Advisory Board for, each shown on its own. */
+export const advisorDivisions = {
+  power: "Power",
+  water: "Water",
+  food: "Food (Ready to Eat & Drink)",
+  foods: "Foods (Ready to Cook)",
+} as const;
+export type AdvisorDivision = keyof typeof advisorDivisions;
+
 export const bplProofs = {
   ration_card_aay: "Ration card: yellow (AAY, Antyodaya)",
   ration_card_phh: "Ration card: pink (priority household, BPL)",
@@ -181,6 +190,78 @@ export const requestStatuses: Record<string, { label: string; tone: Tone }> = {
   approved: { label: "Approved", tone: "good" },
   rejected: { label: "Not approved", tone: "bad" },
 };
+
+/* ---------------------------------------------------------- complaint cell */
+
+export const complaintTopics = {
+  order: "Order or delivery",
+  payment: "Payment or refund",
+  tender: "Tender",
+  registration: "Registration",
+  donation: "Donation",
+  product: "Product or service",
+  other: "Something else",
+} as const;
+
+export const complaintStatuses: Record<string, { label: string; tone: Tone }> = {
+  received: { label: "Received", tone: "warn" },
+  in_progress: { label: "Being looked into", tone: "info" },
+  resolved: { label: "Resolved", tone: "good" },
+};
+
+/* ----------------------------------------------------------- current stage */
+
+export type StageKind = "registration" | "application" | "request" | "complaint";
+/** The steps, which one is current, and whether it ended badly (not approved, not selected or withdrawn). */
+export type Stage = { steps: string[]; current: number; done: boolean; bad: boolean; text: string };
+
+const stageSteps: Record<StageKind, string[]> = {
+  registration: ["Registration pending", "Submitted", "Waiting for approval", "Registration complete"],
+  application: ["Fee payment", "Submitted", "Waiting for approval", "Shortlisted", "Awarded"],
+  request: ["Submitted", "Waiting for approval", "Registration complete"],
+  complaint: ["Received", "Being looked into", "Resolved"],
+};
+
+/** For each status: the step it is at, and one line saying what happens next. */
+const stageAt: Record<StageKind, Record<string, [number, string]>> = {
+  registration: {
+    draft: [0, "Finish your registration and submit it."],
+    needs_changes: [0, "We need a change from you. Log in, update your registration and submit it again."],
+    submitted: [1, `We have your registration and will contact you within ${REPLY_DAYS} days.`],
+    under_review: [2, "Our team is checking your details and documents."],
+    approved: [3, "You are a registered vendor and can apply for open tenders."],
+  },
+  application: {
+    payment_pending: [0, "Pay the application fee to send your application to our team."],
+    submitted: [1, `We have your application and will contact you within ${REPLY_DAYS} days.`],
+    under_review: [2, "Our team is checking your application."],
+    shortlisted: [3, "You are on the shortlist. We will contact you about the next step."],
+    awarded: [4, "The tender is awarded to you. We will contact you about the purchase order."],
+  },
+  request: {
+    submitted: [0, `We have your registration and will contact you within ${REPLY_DAYS} days.`],
+    under_review: [1, "Our team is checking your details."],
+    approved: [2, "Your registration is approved."],
+  },
+  complaint: {
+    received: [0, "We have your complaint and will contact you within 48 hours."],
+    in_progress: [1, "Our team is looking into it."],
+    resolved: [2, "This complaint is closed. If it isn't settled, call us or send a new one with this number."],
+  },
+};
+
+export function stageFor(kind: StageKind, status: string): Stage {
+  const steps = stageSteps[kind];
+  if (status === "withdrawn") {
+    return { steps: ["Submitted", "Withdrawn"], current: 1, done: true, bad: true, text: "You withdrew this application." };
+  }
+  if (status === "rejected") {
+    const end = kind === "application" ? "Not selected" : "Not approved";
+    return { steps: ["Submitted", "Waiting for approval", end], current: 2, done: true, bad: true, text: "Call us if you'd like to know more." };
+  }
+  const [current, text] = stageAt[kind][status] ?? [0, ""];
+  return { steps, current, done: current === steps.length - 1, bad: false, text };
+}
 
 export const toneClass: Record<Tone, string> = {
   neutral: "bg-paper text-stone ring-line",
@@ -237,7 +318,7 @@ const COMMON_TERMS: [string, string][] = [
   ["Each tender's own terms", "Each tender notice and purchase order can add its own terms. Where they differ from these, the tender notice and purchase order apply."],
 ];
 
-/** The five Food products (ready to eat and drink) that FPO make for us. */
+/** The Food products (ready to eat and drink) that FPO make for us. */
 export const foodProducts = [
   "Herbal immunity tea",
   "Herbal black coffee (made from dried jackfruit seeds)",
@@ -255,18 +336,20 @@ export const tenderTracks = {
     key: "fpo",
     name: "Tender for Food (FPO)",
     /** A second line under the name, so the bracket stays short. */
-    sub: "Ready to Eat & Drink. Drinks: tea and black coffee.",
+    sub: "Ready to Eat & Drink. Drinks for immunity: tea and black coffee.",
+    /** A second short line under the name. */
+    life: "Long Shelf Life",
     short: "Food (FPO) tenders",
     cta: "Apply for Food tenders",
     href: "/tenders/fpo",
     categories: ["edible"] as ProductCategory[],
     intro:
-      "Only for FPO (Farmer Producer Organisations) that supply the raw materials to make our five Food (Ready to Eat & Drink) products: noodles, vegetable pickle and dehydrated mixed fruits to eat, and tea and black coffee to drink. We pay a fair price, and payment is secured by an Inland Letter of Credit.",
+      "Only for FPO (Farmer Producer Organisations) that supply the raw materials to make our Food (Ready to Eat & Drink) products: noodles, vegetable pickle and dehydrated mixed fruits to eat, and tea and black coffee to drink. With One Nation One Price, we pay the verified production cost plus a 50% profit margin, and payment is secured by an Inland Letter of Credit.",
     points: [
       ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
-      ["Items required", `Raw materials to make our five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}.`],
-      ["Fair price", "We will provide the verified production cost plus a 50% profit margin."],
-      ["Consultancy & Technical Support", "Available upon request."],
+      ["Items required", `Raw materials to make our Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}.`],
+      ["One Nation One Price", ""],
+      ["Consultancy & Technical Support", "We are ready to help 24×7."],
     ] as [string, string][],
     /** Shown on the FPO page and in the FPO tender application form. */
     benefits: [
@@ -282,7 +365,7 @@ export const tenderTracks = {
       ["Who can apply", "Registered FPO (Farmer Producer Organisations) and farmers' groups, including new FPO."],
       [
         "What you can supply",
-        `Raw materials to make our five Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}. Raw materials for Foods (Ready to Cook) are bought through the Foods (Ready to Cook) tender.`,
+        `Raw materials to make our Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}. Raw materials for Foods (Ready to Cook) are bought through the Foods (Ready to Cook) tender.`,
       ],
       DEHYDRATED_TERM,
       ["Price", "We pay the verified production cost plus a 50% profit margin. Give your production cost with your offer. Our team will check how it was worked out."],
@@ -294,7 +377,7 @@ export const tenderTracks = {
       ["Delivery", "Deliver to the place and within the time stated in the tender and the purchase order."],
       ["Supervision and CCTV", "Production is carried out under our approved supervision and quality control. Every manufacturing unit is watched by CCTV cameras."],
       ["Water sources", "Taking or using water from streams or other water sources without permission is not allowed."],
-      ["Consultancy and technical support", "Consultancy and technical support are available upon request."],
+      ["Consultancy and technical support", "Consultancy and technical support are available 24×7."],
       ...COMMON_TERMS,
     ] as [string, string][],
   },

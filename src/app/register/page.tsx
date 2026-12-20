@@ -14,7 +14,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      intro="Start here, then complete your vendor registration: your organisation or FPO, team, qualification, two referees and documents."
+      intro="Start here, then complete your vendor registration: your organisation or Farmer Producer Organisation (FPO), team, qualification, two referees and documents."
     >
       <RedirectIfSignedIn />
       <SignUpForm />

@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useState, startTransition, type FormEvent, type ReactNode } from "react";
+import { useActionState, useState, useSyncExternalStore, startTransition, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { submitAdvisor, submitBpl } from "@/lib/actions/registrations";
 import { FieldError, FormMessage, SelectField, SubmitButton, TextArea, TextField, inputClass } from "@/components/forms";
-import { ADVISORY_FEE, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, bplProofs } from "@/lib/portal";
+import { ADVISORY_FEE, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, advisorDivisions, bplProofs } from "@/lib/portal";
 import type { FormState } from "@/lib/validation";
 
 const fileClass = `${inputClass} file:mr-4 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-paper`;
@@ -62,7 +63,14 @@ function Done({ title, number, children }: { title: string; number: string; chil
       <CheckCircle2 className="h-10 w-10 text-leaf" aria-hidden />
       <h2 className="display mt-4 text-4xl text-forest">{title}</h2>
       <p className="mt-3 text-lg text-forest">
-        Your registration number is <strong className="whitespace-nowrap">{number}</strong>. Keep it for when we call.
+        Your registration number is <strong className="whitespace-nowrap">{number}</strong>. Please keep it.
+      </p>
+      <p className="mt-2 text-forest">
+        See how it&apos;s going any time on the{" "}
+        <Link href={`/track?no=${encodeURIComponent(number)}`} className="font-semibold underline decoration-leaf underline-offset-4">
+          Current Stage page
+        </Link>
+        .
       </p>
       <div className="mt-3 max-w-[60ch] text-stone">{children}</div>
     </div>
@@ -73,7 +81,15 @@ const box = "grid gap-5 rounded-[1.5rem] border border-line bg-paper-2 p-6 md:p-
 
 /* ---------------------------------------------------------- advisory board */
 
+const noSubscribe = () => () => {};
+/** The division picked on the home page cards (?division=power), read in the browser only. */
+function useLinkDivision() {
+  const d = useSyncExternalStore(noSubscribe, () => new URLSearchParams(window.location.search).get("division") ?? "", () => "");
+  return d in advisorDivisions ? d : "";
+}
+
 export function AdvisorForm() {
+  const division = useLinkDivision();
   const { state, action, onSubmit, v, e } = useForm(submitAdvisor);
   const [category, setCategory] = useState(v.category ?? "");
 
@@ -95,6 +111,15 @@ export function AdvisorForm() {
           <TextField name="phone" label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" defaultValue={v.phone} error={e.phone} />
           <TextField name="email" label="Email" type="email" autoComplete="email" optional defaultValue={v.email} error={e.email} />
         </div>
+        <SelectField
+          key={division}
+          name="division"
+          label="Division"
+          options={Object.entries(advisorDivisions)}
+          placeholder="Choose the division you want to advise"
+          defaultValue={v.division ?? division}
+          error={e.division}
+        />
         <div className="grid gap-5 sm:grid-cols-2">
           <SelectField
             name="category"
@@ -187,7 +212,7 @@ export function BplForm() {
 
       <section className={box}>
         <h2 className="display text-3xl text-forest">Anything else</h2>
-        <TextField name="churchName" label="Church that helped you register" optional hint="If a participating local church is helping you." defaultValue={v.churchName} error={e.churchName} />
+        <TextField name="churchName" label="Christian church that helped you register" optional hint="If a participating local Christian church is helping you." defaultValue={v.churchName} error={e.churchName} />
         <TextArea name="notes" label="Anything we should know" optional rows={3} hint="For example, someone in the family who is ill, elderly or has a disability." defaultValue={v.notes} error={e.notes} />
         <Agree name="declaration" error={e.declaration}>
           I confirm these details and documents are true. I understand the ₹24 support continues only while our team can

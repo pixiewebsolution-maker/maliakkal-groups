@@ -50,11 +50,11 @@ export async function submitAdvisor(_prev: FormState, form: FormData): Promise<F
   const v = parsed.data;
 
   const existing = await db.query.advisorRegistrations.findFirst({
-    where: and(eq(advisorRegistrations.phone, v.phone), inArray(advisorRegistrations.status, [...OPEN])),
+    where: and(eq(advisorRegistrations.phone, v.phone), eq(advisorRegistrations.division, v.division), inArray(advisorRegistrations.status, [...OPEN])),
     columns: { registrationNo: true },
   });
   if (existing) {
-    return { message: `This mobile number is already registered (${existing.registrationNo}). Call ${site.phone} if you need to change anything.`, values };
+    return { message: `This mobile number is already registered for this division (${existing.registrationNo}). Call ${site.phone} if you need to change anything.`, values };
   }
 
   const registrationNo = await nextNumber("ADV");
@@ -67,6 +67,7 @@ export async function submitAdvisor(_prev: FormState, form: FormData): Promise<F
       email: v.email ?? null,
       category: v.category,
       categoryOther: v.category === "other" ? (v.categoryOther ?? null) : null,
+      division: v.division,
       qualification: v.qualification,
       termsAccepted: true,
     })
@@ -89,7 +90,7 @@ export async function submitAdvisor(_prev: FormState, form: FormData): Promise<F
     await sendMail({
       to: v.email,
       subject: `Advisory Board registration received: ${registrationNo}`,
-      text: `Hello ${v.name},\n\nThank you for registering for the Trust Advisory Board. Your registration number is ${registrationNo}.\n\nOur team will contact you within ${REPLY_DAYS} days. Once we confirm your application, the non-refundable registration fee of ${ADVISORY_FEE} is paid online or by bank transfer.`,
+      text: `Hello ${v.name},\n\nThank you for registering for the Trust Advisory Board. Your registration number is ${registrationNo}.\n\nOur team will contact you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce we confirm your application, the non-refundable registration fee of ${ADVISORY_FEE} is paid online or by bank transfer.`,
     });
   }
   return { ok: true, message: registrationNo };
@@ -164,7 +165,7 @@ export async function submitBpl(_prev: FormState, form: FormData): Promise<FormS
     await sendMail({
       to: v.email,
       subject: `BPL family registration received: ${registrationNo}`,
-      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Once your family is verified, you can buy the full Food (Ready to Eat & Drink) package for ₹24.`,
+      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce your family is verified, you can buy the full Food (Ready to Eat & Drink) package for ₹24.`,
     });
   }
   return { ok: true, message: registrationNo };

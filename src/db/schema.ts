@@ -103,6 +103,10 @@ export const documentKindEnum = pgEnum("document_kind", [
 /** Advisory Board and BPL family registrations: sent in by the public, then reviewed by an admin. */
 export const requestStatusEnum = pgEnum("request_status", ["submitted", "under_review", "approved", "rejected"]);
 
+export const complaintTopicEnum = pgEnum("complaint_topic", ["order", "payment", "tender", "registration", "donation", "product", "other"]);
+
+export const complaintStatusEnum = pgEnum("complaint_status", ["received", "in_progress", "resolved"]);
+
 export const advisorCategoryEnum = pgEnum("advisor_category", [
   "legal",
   "finance",
@@ -367,6 +371,8 @@ export const advisorRegistrations = pgTable(
     email: text("email"),
     category: advisorCategoryEnum("category").notNull(),
     categoryOther: text("category_other"),
+    /** power, water, food or foods. Empty on registrations made before the board was split by division. */
+    division: text("division"),
     qualification: text("qualification").notNull(),
     termsAccepted: boolean("terms_accepted").notNull().default(false),
     status: requestStatusEnum("status").notNull().default("submitted"),
@@ -408,6 +414,32 @@ export const bplRegistrations = pgTable(
     updatedAt: updatedAt(),
   },
   (t) => [index("bpl_registrations_status_idx").on(t.status, t.createdAt), index("bpl_registrations_phone_idx").on(t.phone)],
+);
+
+/** Complaint Cell: complaints from customers, vendors and anyone else. No account needed. */
+export const complaints = pgTable(
+  "complaints",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    complaintNo: text("complaint_no").notNull().unique(),
+    name: text("name").notNull(),
+    phone: text("phone").notNull(),
+    email: text("email"),
+    topic: complaintTopicEnum("topic").notNull(),
+    /** The order, registration, tender or payment number it is about, if they have one. */
+    referenceNo: text("reference_no"),
+    message: text("message").notNull(),
+    status: complaintStatusEnum("status").notNull().default("received"),
+    /** Shown to the person when they check the current stage. */
+    reply: text("reply"),
+    /** Only admins see this. */
+    adminNote: text("admin_note"),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    reviewedBy: uuid("reviewed_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("complaints_status_idx").on(t.status, t.createdAt)],
 );
 
 export const documents = pgTable(

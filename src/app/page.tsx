@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, MessageCircle } from "lucide-react";
@@ -8,8 +9,11 @@ import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 import { PackGallery } from "@/components/PackGallery";
 import { ProjectTeam } from "@/components/ProjectTeam";
-import { FarmCarousel } from "@/components/FarmCarousel";
-import { divisions, foodItems, foodRange, homeFaqs, photo, registrations, shares, site, waLink, img } from "@/lib/site";
+import { FarmPhotos } from "@/components/FarmPhotos";
+import { BrandCard } from "@/components/Logo";
+import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
+import { divisions, foodRange, homeFaqs, photo, registrations, shares, waLink, img } from "@/lib/site";
+import { advisorDivisions } from "@/lib/portal";
 
 const tenderRegistration = {
   name: "Tender registration",
@@ -26,7 +30,9 @@ const buyPackages = [
     name: "Food",
     kind: "(Ready to Eat & Drink)",
     /** Shown right after the bracket, so no one wonders what the drinks are. */
-    note: "Tea & Black Coffee to drink",
+    note: "Immunity Tea & Immunity Black Coffee",
+    life: "Long Shelf Life",
+    plain: "Open the pack and eat or drink. No cooking needed.",
     set: f.set,
     itemPrice: f.itemPrice,
     price: f.price,
@@ -37,13 +43,15 @@ const buyPackages = [
     ],
     sum: [
       [`${f.readyToEat.length} packs × ₹${f.itemPrice}`, `₹${f.readyToEat.length * f.itemPrice}`],
-      ["Bucket and packaging", `₹${f.bucketPrice}`],
+      ["Packing materials", `₹${f.bucketPrice}`],
     ] as [string, string][],
   },
   {
     name: "Foods",
     kind: "(Ready to Cook)",
-    note: "Raw materials for Foods",
+    note: "Raw Material of Natural Food",
+    life: null,
+    plain: "Cook it at home: millets, pulses, rice, vegetables and fruits.",
     set: f.foods.set,
     itemPrice: f.foods.itemPrice,
     price: f.foods.price,
@@ -51,37 +59,71 @@ const buyPackages = [
     groups: [{ title: `Raw material for Foods, ${f.foods.weight} each`, items: f.readyToCook }],
     sum: [
       [`${f.readyToCook.length} packs × ₹${f.foods.itemPrice}`, `₹${f.readyToCook.length * f.foods.itemPrice}`],
-      ["Bucket and packaging", `₹${f.foods.bucketPrice}`],
+      ["Packing materials", `₹${f.foods.bucketPrice}`],
     ] as [string, string][],
   },
 ];
 
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const tea = foodRange.teaIngredients;
 
-/** What you get in each package, as three columns under the hero's buttons. */
-const inThePackage: [string, string[]][] = [
-  ["To eat", foodItems.eat.map(capital)],
-  ["To drink", foodItems.drink.map(capital)],
-  ["To cook", foodItems.cook.map(capital)],
+/**
+ * What you get in each package, as three columns under the hero's buttons: each item, with what's in it in brackets.
+ * The Ready to Cook brackets use only the words printed on each pack.
+ */
+const inThePackage: [string, [string, string][]][] = [
+  [
+    "Ready to Eat",
+    [
+      ["Noodles", "traditional rice and green jackfruit powder"],
+      ["Vegetable pickle", "24 dehydrated vegetables"],
+      ["Dehydrated mixed fruits", "24 varieties of fruits, including jackfruit"],
+    ],
+  ],
+  [
+    "Ready to Drink",
+    [
+      ["Herbal immunity tea", `${tea.length} herbs and spices: ${tea.map(([n]) => n).join(", ")}`],
+      ["Herbal black coffee", "made from dried jackfruit seeds, with 23 herbs, including mint leaf and stevia"],
+    ],
+  ],
+  [
+    "Ready to Cook",
+    [
+      ["Mixed millets and pulses", "a blend of multiple millet varieties"],
+      ["Mixed rice", "black rice, Rakthashali and other rice varieties"],
+      ["Dehydrated vegetables", "a mixed vegetable blend"],
+      ["Dehydrated fruits", "assorted fruits"],
+    ],
+  ],
+];
+
+/** The four projects in the hero heading, each with the words beside it. */
+const heroLines: [string, string][] = [
+  ["Food", "Ready to Eat & Drink • Immunity Tea & Immunity Black Coffee"],
+  ["Foods", "Ready to Cook • Raw Material of Natural Food"],
+  ["Power", "Renewable Energy • Solar and Wind"],
+  ["Water", "Clean Alkaline Water from the Air"],
 ];
 
 export default function Home() {
   return (
     <>
       {/* Hero: the heading and what we do side by side from the same top line, then the two actions underneath both. */}
-      <section className="container-x grid gap-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-x-16 lg:gap-y-10 lg:pt-16 lg:pb-24">
-        {/* One line per project, so the brackets always stay with their word. */}
-        <h1 className="rise display text-[clamp(2.7rem,5vw,4.8rem)] text-forest">
-          <span className="block">
-            Food <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Eat &amp; Drink)</span>
-            <span className="mt-1 mb-2 block text-[0.36em] leading-tight text-leaf">– Drink: Tea &amp; Black Coffee</span>
-          </span>
-          <span className="block">
-            Foods <span className="text-[0.48em] whitespace-nowrap text-leaf">(Ready to Cook)</span>,
-            <span className="mt-1 mb-2 block text-[0.36em] leading-tight text-leaf">– Raw Materials for Foods</span>
-          </span>
-          <span className="block">Power &amp; Water</span>
-          <span className="block">for public</span>
+      <section className="container-x grid gap-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[2.1fr_1fr] lg:items-start lg:gap-x-12 lg:gap-y-10 lg:pt-16 lg:pb-24">
+        {/* Three columns (pointer, name, bracket), so each lines up down the page and sits level with its row. */}
+        <h1 className="rise display grid grid-cols-[auto_auto_1fr] items-center gap-x-[0.14em] sm:gap-x-[0.2em] gap-y-[0.08em] text-[clamp(2.7rem,5vw,4.5rem)] text-forest">
+          {heroLines.map(([name, what]) => (
+            <Fragment key={name}>
+              <svg viewBox="0 0 10 12" aria-hidden className="mt-[0.08em] h-[0.3em] w-[0.25em] fill-saffron">
+                <path d="M0 0 10 6 0 12Z" />
+              </svg>
+              <span>{name} </span>
+              {/* One line each; only phones are too narrow for that. */}
+              <span className="text-[0.34em] leading-[1.25] text-balance text-leaf sm:pt-[0.4em] sm:text-[0.39em] sm:whitespace-nowrap lg:text-[max(0.285em,1.05rem)]">
+                ({what})
+              </span>
+            </Fragment>
+          ))}
         </h1>
         <p className="rise-1 max-w-[46ch] text-xl text-ink lg:pt-2">
           <span className="block">Food is ready to eat and drink.</span>
@@ -106,10 +148,12 @@ export default function Home() {
                 <dt className="display text-2xl text-forest">{k}</dt>
                 <dd>
                   <ul className="mt-2 space-y-1.5 text-stone">
-                    {items.map((i) => (
-                      <li key={i} className="flex gap-2">
+                    {items.map(([name, inside]) => (
+                      <li key={name} className="flex gap-2">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                        {i}
+                        <span>
+                          <span className="font-semibold text-forest">{name}</span> <span className="text-sm">({inside})</span>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -155,14 +199,14 @@ export default function Home() {
               ))}
             </ul>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/register" variant="light">Register your FPO</ButtonLink>
+              <ButtonLink href="/register" variant="light">Register your Farmer Producer Organisation (FPO)</ButtonLink>
               <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
             </div>
           </div>
-          {/* A landscape frame, so the FPO photos are shown whole instead of cropped and stretched to the text's height. */}
+          {/* On wide screens the four photos stack down the full height of the text, each still a wide landscape. */}
           <div className="px-6 pb-8 md:px-14 md:pb-14 lg:pt-14 lg:pr-14 lg:pl-0">
-            <div data-reveal="zoom" className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem]">
-              <FarmCarousel sizes="(min-width: 1024px) 40vw, 100vw" />
+            <div data-reveal="zoom" className="relative aspect-[3/2] w-full overflow-hidden rounded-[1.5rem] lg:aspect-auto lg:h-full">
+              <FarmPhotos stack sizes="(min-width: 1024px) 36vw, 45vw" />
             </div>
           </div>
         </div>
@@ -175,14 +219,14 @@ export default function Home() {
         items={["Food (Ready to Eat & Drink) & Foods (Ready to Cook)", "One Nation One Price", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
       />
 
-      {/* Who we are */}
+      {/* About us */}
       <section className="bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div data-reveal="zoom" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] lg:aspect-auto">
-            <Image src={img(photo("1469571486292-0ba58a3f068b"))} alt="Many hands held together, painted red in the shape of a heart" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          <div data-reveal="zoom" className="shadow-card self-center rounded-[2rem] bg-white p-6 md:p-10">
+            <BrandCard className="h-auto w-full" sizes="(min-width: 1024px) 36vw, 85vw" />
           </div>
           <div className="flex flex-col justify-center">
-            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Who we are</h2>
+            <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">About Us</h2>
             <p data-reveal className="mt-6 max-w-[60ch] text-lg">
               We make natural, organic food with no harmful chemicals. With{" "}
               <strong className="text-forest">One Nation, One Price</strong>, good food costs the same for everyone, in
@@ -197,13 +241,12 @@ export default function Home() {
               join us by buying shares.
             </p>
             <p data-reveal className="mt-4 max-w-[60ch] text-stone">
-              Can&apos;t register online? A participating local church will help you. Our work is managed by the Group 4S
-              team, for a fair and hunger-free society.
+              Can&apos;t register online? A participating local Christian church will help you. Our work is managed by Group 4S
+              (Ex-Military Teams), for a fair and hunger-free society.
             </p>
             <p data-reveal className="display mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Nation. One Price.</p>
-            <dl data-reveal-stagger className="mt-10 grid grid-cols-3 gap-x-8 gap-y-6 border-t border-line pt-8">
+            <dl data-reveal-stagger className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8">
               {[
-                [String(site.founded), "Serving since"],
                 ["4", "Ventures"],
                 ["24×7", "Customer care"],
               ].map(([v, l]) => (
@@ -220,17 +263,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Buy Food & Foods: one bucket, one meal. For everyday buyers, kept apart from the FPO tenders. */}
+      {/* Buy Food & Foods: one kit, one meal. For everyday buyers, kept apart from the FPO tenders. */}
       <section id="buy" aria-labelledby="buy-heading" className="scroll-mt-28 container-x py-20 md:py-28">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
             <h2 id="buy-heading" data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
-            <p className="display mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One bucket, one meal</p>
+            <p className="display mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Kit, One Meal</p>
           </div>
           <div className="max-w-[52ch] text-lg text-stone lg:pt-2">
             <p className="text-xl text-forest">
-              Buy a package for your family, or buy it and donate it to a family in need. Each package comes in its own
-              bucket, and you can see everything in it below.
+              Buy a kit for your family, or buy it and donate it to a family in need. You can see everything in each kit
+              below.
             </p>
             <p className="mt-3">
               Every pack is sealed with <strong className="text-forest">retort technology</strong>, then heated inside the
@@ -245,25 +288,65 @@ export default function Home() {
           {buyPackages.map((p) => (
             <article key={p.name} data-reveal className="shadow-card grid overflow-hidden rounded-[2rem] bg-paper-2 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
               <div className="bg-[#eceef0] p-5 md:p-7">
+                {/* Says which kit the picture is, so Food and Foods aren't mixed up. */}
+                <p className="display mb-4 text-center text-[clamp(1.5rem,2.2vw,1.9rem)] text-forest">
+                  {p.name} <span className="whitespace-nowrap text-leaf">{p.kind}</span>
+                </p>
                 <PackGallery packs={[{ name: p.set.alt.split(":")[0], image: p.set.image, alt: p.set.alt }]} itemClass="mx-auto w-full max-w-md" sizes="(min-width: 768px) 36vw, 92vw" />
                 <p className="mt-3 text-center text-sm text-stone">Tap the picture to see it full size.</p>
+                {/* The price worked out as a sum: packs + packing materials = the full kit. */}
+                <div className="mt-6 rounded-[1.5rem] bg-forest p-5 text-paper sm:p-6">
+                  <dl className="grid max-w-md grid-cols-[1.5rem_1fr_auto] items-baseline gap-x-2 gap-y-1.5 text-paper/85">
+                    {p.sum.map(([k, v], n) => (
+                      <div key={k} className="contents">
+                        <span aria-hidden className="text-lg font-semibold text-lime">{n > 0 ? "+" : ""}</span>
+                        <dt>{k}</dt>
+                        <dd className="text-right font-semibold text-paper">{v}</dd>
+                      </div>
+                    ))}
+                    <span aria-hidden className="col-span-3 my-1.5 border-t border-paper/30" />
+                    <div className="contents">
+                      <span aria-hidden className="text-lg font-semibold text-lime">=</span>
+                      <dt className="font-semibold text-paper">Full kit total</dt>
+                      <dd className="display text-right text-4xl leading-none text-lime sm:text-5xl">₹{p.price}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-4 text-paper/85">
+                    Or buy any single item for <strong className="text-paper">₹{p.itemPrice}</strong>.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3 border-t border-paper/15 pt-5">
+                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price}.`)} variant="light">Click to purchase, ₹{p.price}</ButtonLink>
+                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price} and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
+                  </div>
+                </div>
+                <p className="mt-4 text-stone">
+                  Registered BPL families pay <strong className="text-forest">₹{p.bplPrice}</strong> for the full kit.
+                </p>
               </div>
               <div className="flex flex-col p-7 md:p-10">
                 <h3 className="display text-5xl text-forest">{p.name}</h3>
+                {/* Written the same way as the hero: (what it is • what it holds). */}
                 <p className="mt-1 text-lg font-semibold text-leaf">
-                  {p.kind} <span className="whitespace-nowrap text-forest">– {p.note}</span>
+                  ({p.kind.slice(1, -1)} • {p.note})
                 </p>
-                <p className="mt-3 text-stone">
-                  Buy the full package, or any single item for <strong className="text-forest">₹{p.itemPrice}</strong>.
+                {p.life ? <p className="mt-1 font-semibold text-forest">{p.life}</p> : null}
+                <p className="mt-3 text-lg text-forest">{p.plain}</p>
+                <p className="mt-1 text-stone">
+                  Buy the full kit, or any single item for <strong className="text-forest">₹{p.itemPrice}</strong>.
                 </p>
                 <div className={`mt-6 grid gap-6 ${p.groups.length > 1 ? "xl:grid-cols-2" : ""}`}>
-                  {p.groups.map((g) => (
+                  {p.groups.map((g, gi) => {
+                    // Numbered straight through both lists, 1 to 5 for Food.
+                    const before = p.groups.slice(0, gi).reduce((n, x) => n + x.items.length, 0);
+                    return (
                     <div key={g.title}>
                       <h4 className="font-semibold text-forest">{g.title}</h4>
-                      <ul className="mt-3 space-y-3">
-                        {g.items.map((i) => (
+                      <ol start={before + 1} className="mt-3 space-y-3">
+                        {g.items.map((i, n) => (
                           <li key={i.name} className="flex gap-3">
-                            <Check className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />
+                            <span className="display grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-lg text-forest" aria-hidden>
+                              {before + n + 1}
+                            </span>
                             <span>
                               <span className="block font-semibold text-forest">{i.name}</span>
                               <span className="text-stone">{i.text}</span>
@@ -271,38 +354,17 @@ export default function Home() {
                                 href={waLink(`Hello, I would like to buy one ${i.name} (${p.name} ${p.kind}) for ₹${p.itemPrice}.`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1.5 inline-block font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 hover:text-leaf"
+                                className="mt-1 block w-fit font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 hover:text-leaf"
                               >
                                 Buy this item, ₹{p.itemPrice}
                               </a>
                             </span>
                           </li>
                         ))}
-                      </ul>
+                      </ol>
                     </div>
-                  ))}
-                </div>
-                <div className="mt-8 grid gap-5 rounded-[1.5rem] bg-forest p-6 text-paper sm:grid-cols-[1fr_auto] sm:items-end">
-                  <dl className="space-y-1.5 text-paper/85">
-                    {p.sum.map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-6">
-                        <dt>{k}</dt>
-                        <dd className="font-semibold text-paper">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="sm:text-right">
-                    <span className="display block text-6xl leading-none text-lime">₹{p.price}</span>
-                    <span className="text-sm text-paper/75">the full package</span>
-                    <span className="mt-2 block text-paper/85">Single item: <strong className="text-paper">₹{p.itemPrice}</strong></span>
-                  </p>
-                </div>
-                <p className="mt-4 text-stone">
-                  Registered BPL families pay <strong className="text-forest">₹{p.bplPrice}</strong> for the full package.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} package for ₹${p.price}.`)}>Buy the full package, ₹{p.price}</ButtonLink>
-                  <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} package for ₹${p.price} and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
+                    );
+                  })}
                 </div>
               </div>
             </article>
@@ -311,8 +373,8 @@ export default function Home() {
 
         <div data-reveal className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-water p-7 md:flex-row md:items-center md:justify-between md:p-10">
           <p className="max-w-[56ch] text-lg text-forest">
-            A BPL family? Register online or through a participating local church under the supervision of our
-            authorised Group 4 Security representatives. The buy buttons open WhatsApp with your order, and our team replies.
+            A BPL family? Register online or through a participating local Christian church under the supervision of our
+            authorised Group 4S (Ex-Military Teams) representatives. The buy buttons open WhatsApp with your order, and our team replies.
           </p>
           <div className="flex shrink-0 flex-wrap gap-3">
             <ButtonLink href="/registration-portal/bpl-family">Register a BPL family</ButtonLink>
@@ -362,7 +424,7 @@ export default function Home() {
           <div>
             <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">Who runs the projects</h2>
             <p className="mt-3 max-w-[52ch] text-paper/75">
-              Four partners share the work, from the farm to the family. Each has its own role and responsibilities.
+              From farm to family, everyone shares the work. Each has its own role and responsibilities.
             </p>
             <div className="mt-8">
               <ProjectTeam dark />
@@ -371,19 +433,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="container-x py-20 md:py-28">
-        <div className="shadow-card rounded-[2rem] bg-paper-2 p-8 md:p-14">
-          <div>
-            <h2 data-reveal className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Mala Johnson</h2>
-            <p className="mt-1 text-lg font-semibold text-leaf">DG, Maliakkal Foundation · Chairman of the Trust</p>
-            <p data-reveal className="mt-5 max-w-[60ch] text-stone">
-              Mala Johnson, DG of the Maliakkal Foundation, is the Chairman of the Trust. He leads the group&apos;s
-              charitable work, directing donations and the group&apos;s resources to families who need safe drinking
-              water, fair food prices and care.
-            </p>
-          </div>
-        </div>
+      {/* Leadership: the small logo only. */}
+      <section aria-label="Leadership" className="container-x flex justify-center py-14 md:py-16">
+        <MalaJohnsonLogo />
       </section>
 
       {/* Get involved */}
@@ -398,7 +450,7 @@ export default function Home() {
             <ol data-reveal-stagger className="mt-10 space-y-6">
               {[
                 ["Choose how to take part", "Tender registration, the Advisory Board, a BPL family, or share investment."],
-                ["Pay the fee", "For tenders: ₹2,024 + 18% GST for each tender you apply for, paid online. Advisory Board: ₹2,024 after we confirm."],
+                ["Pay the Fee for Tenders", "₹2,024 + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024, after we confirm."],
                 ["Hear back from our team", "We review every application and call you with next steps."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-5">
@@ -412,7 +464,34 @@ export default function Home() {
             </ol>
           </div>
           <ul data-reveal-stagger className="grid content-start gap-4">
-            {[tenderRegistration, ...registrations].map((r) => (
+            {[tenderRegistration, ...registrations].map((r) =>
+              r.href === "/registration-portal/advisory-board" ? (
+              // The Advisory Board, with Power, Water, Food and Foods shown as four separate choices.
+              <li key={r.name} className="rounded-[1.5rem] border border-line bg-paper-2 p-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="display text-3xl text-forest">{r.name}</h3>
+                  <p className="display text-3xl text-leaf">{r.fee}</p>
+                </div>
+                <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
+                <p className="mt-2 text-sm text-stone/80">{r.note}</p>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {Object.entries(advisorDivisions).map(([key, label]) => (
+                    <li key={key}>
+                      <Link
+                        href={`${r.href}?division=${key}`}
+                        className="lift group flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-paper p-5 hover:border-leaf/50"
+                      >
+                        <span className="display text-2xl leading-tight text-forest group-hover:text-leaf">
+                          {label.split(" (")[0]}
+                          {label.includes("(") ? <span className="block text-base text-leaf">({label.split(" (")[1]}</span> : null}
+                        </span>
+                        <span className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">Register</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+              ) : (
               <li key={r.name}>
                 <Link href={r.href} className="lift group block rounded-[1.5rem] border border-line bg-paper-2 p-7 hover:border-leaf/50">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -426,7 +505,8 @@ export default function Home() {
                   </span>
                 </Link>
               </li>
-            ))}
+              ),
+            )}
             <li id="shares" className="scroll-mt-28 rounded-[1.5rem] bg-forest p-7 text-paper">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 className="display text-3xl text-lime">Share investment</h3>

@@ -9,7 +9,7 @@ import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
   description:
-    "Food (Ready to Eat & Drink): five products at ₹24 each, individually packed in one bucket for a complete meal, ₹124. Foods (Ready to Cook): four dehydrated items, 1 kg each at ₹124, ₹524 for the full package. Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods.",
+    "Food (Ready to Eat & Drink): ₹24 each, individually packed in one kit for a complete meal, ₹124. Foods (Ready to Cook): dehydrated items, 1 kg each at ₹124, ₹524 for the full package. Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods.",
   alternates: { canonical: "/projects/food" },
 };
 
@@ -23,7 +23,7 @@ const priceRows: [string, string][] = [
 const foodsRules = {
   making: [
     "Every product is dehydrated before it is packed.",
-    "The range is four items: mixed millets and pulses, mixed rice, vegetables and fruits.",
+    "The range: mixed millets and pulses, mixed rice, vegetables and fruits.",
     "Everything is retort packed.",
     "Quality, quantity, hygiene and food safety are kept up through production and packing.",
   ],
@@ -37,7 +37,7 @@ const foodsRules = {
   ],
   label: [
     ["Manufactured for", "Maliakkal Groups"],
-    ["Manufactured by", "The FPO that made it"],
+    ["Manufactured by", "The Farmer Producer Organisation (FPO) that made it"],
     ["Ingredients", "The complete list"],
     ["Other details", "Every product and maker detail the law requires"],
   ] as [string, string][],
@@ -63,7 +63,7 @@ export default function FoodPage() {
     <>
       <PageHero
         title="Food (Ready to Eat & Drink) & Foods (Ready to Cook)"
-        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is five products at ${rupees(f.itemPrice)} each, for a complete meal. Foods (Ready to Cook) is four dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)}, ${rupees(f.foods.price)} for the full package. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}, and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)}.`}
+        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is ${rupees(f.itemPrice)} an item, for a complete meal. Foods (Ready to Cook) is dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)}, ${rupees(f.foods.price)} for the full package. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}, and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)}.`}
         image={photo("1589778655375-3e622a9fc91c")}
         alt="A thali of rice, flatbread and small bowls of curries"
       >
@@ -92,9 +92,10 @@ export default function FoodPage() {
         <div className="grid items-end gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Food (Ready to Eat &amp; Drink)</h2>
+            <p className="mt-1 text-lg font-semibold text-forest">Long Shelf Life. Immunity Tea &amp; Immunity Black Coffee.</p>
             <p className="mt-1 text-lg font-semibold text-leaf">Website: food.maliakkalgroup.com</p>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
-              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in one bucket. It contains five varieties of packed food, sufficient for{" "}
+              Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in one kit. The Food kit has both food and drinks, enough for{" "}
               <strong className="text-forest">a single meal</strong>. Each product costs {rupees(f.itemPrice)}, and every
               one is retort packed, so it keeps without a fridge.
             </p>
@@ -271,7 +272,7 @@ export default function FoodPage() {
             </ul>
             <p className="mt-6 flex gap-2.5 rounded-[1.5rem] border border-leaf/30 bg-lime/20 p-5 text-forest">
               <Church className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />
-              <span>Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.</span>
+              <span>Register online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives.</span>
             </p>
           </div>
         </div>

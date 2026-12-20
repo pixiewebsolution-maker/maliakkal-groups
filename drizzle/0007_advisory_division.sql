@@ -1,0 +1,1 @@
+ALTER TABLE "advisor_registrations" ADD COLUMN "division" text;

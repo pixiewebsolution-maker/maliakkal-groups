@@ -6,7 +6,7 @@ import { Card, Loading, PageTitle } from "@/components/portal/Shell";
 import { StatusBadge } from "@/components/portal/StatusBadge";
 import { RequestDetail } from "@/components/admin/RequestDetail";
 import { getAdvisor } from "@/lib/server/admin-data";
-import { advisorCategories, formatDateTime, type AdvisorCategory } from "@/lib/portal";
+import { advisorCategories, advisorDivisions, formatDateTime, type AdvisorCategory, type AdvisorDivision } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Advisory Board registration" };
 
@@ -47,6 +47,7 @@ async function Detail({ params }: { params: PageProps<"/admin/advisory/[id]">["p
         rows={[
           ["Mobile", a.phone],
           ["Email", a.email ?? "Not given"],
+          ["Division", a.division ? advisorDivisions[a.division as AdvisorDivision] : "Not chosen (registered before divisions)"],
           ["Advisor category", a.category === "other" ? `Other: ${a.categoryOther ?? ""}` : advisorCategories[a.category as AdvisorCategory]],
           ["Educational qualification", a.qualification],
           ["Terms and conditions", a.termsAccepted ? "Accepted" : "Not accepted"],

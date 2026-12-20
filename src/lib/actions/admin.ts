@@ -4,14 +4,14 @@ import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
-import { activities, advisorRegistrations, applications, bplRegistrations, documents, profiles, tenders, users } from "@/db/schema";
+import { activities, advisorRegistrations, applications, bplRegistrations, complaints, documents, profiles, tenders, users } from "@/db/schema";
 import { requireAdmin } from "@/lib/server/auth";
 import { sendMail, siteUrl } from "@/lib/server/mail";
 import { nextNumber } from "@/lib/server/numbers";
 import { storage } from "@/lib/server/storage";
 import { UploadError, isFile, saveUpload } from "@/lib/server/uploads";
 import { announceTender } from "@/lib/server/tender-publish";
-import { ADVISORY_FEE, applicationStatuses, contactChannels, registrationStatuses, requestStatuses, type ContactChannel } from "@/lib/portal";
+import { ADVISORY_FEE, applicationStatuses, complaintStatuses, contactChannels, registrationStatuses, requestStatuses, type ContactChannel } from "@/lib/portal";
 import { formToObject, tenderSchema, zodErrors, type FormState } from "@/lib/validation";
 
 const uuidOk = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
@@ -337,4 +337,36 @@ ${next}` });
   }
   revalidatePath(kind === "advisor" ? `/admin/advisory/${id}` : `/admin/bpl/${id}`);
   return { ok: true, message: `Status set to ${label}.${emailed ? " They have been emailed." : ""}` };
+}
+
+/* ---------------------------------------------------------- complaint cell */
+
+const COMPLAINT_STATUSES = ["received", "in_progress", "resolved"] as const;
+
+/** Sets the stage of a complaint, with a reply the person can see and a note they can't. */
+export async function setComplaintStatus(_prev: FormState, form: FormData): Promise<FormState> {
+  const admin = await requireAdmin();
+  const id = String(form.get("id") ?? "");
+  const status = String(form.get("status") ?? "") as (typeof COMPLAINT_STATUSES)[number];
+  const reply = String(form.get("reply") ?? "").trim().slice(0, 3000);
+  const note = String(form.get("note") ?? "").trim().slice(0, 3000);
+  if (!uuidOk(id) || !COMPLAINT_STATUSES.includes(status)) return { message: "Choose a stage." };
+
+  const [row] = await db
+    .update(complaints)
+    .set({ status, reply: reply || null, adminNote: note || null, reviewedAt: new Date(), reviewedBy: admin.id })
+    .where(eq(complaints.id, id))
+    .returning({ no: complaints.complaintNo, name: complaints.name, email: complaints.email });
+  if (!row) return { message: "Complaint not found." };
+
+  const label = complaintStatuses[status].label;
+  if (form.get("notify") === "on" && row.email) {
+    await sendMail({
+      to: row.email,
+      subject: `Your complaint ${row.no}: ${label}`,
+      text: `Hello ${row.name},\n\nYour complaint ${row.no} is now: ${label}.${reply ? `\n\n${reply}` : ""}\n\nCheck the current stage: ${siteUrl()}/track`,
+    });
+  }
+  revalidatePath(`/admin/complaints/${id}`);
+  return { ok: true, message: `Stage set to ${label}.` };
 }

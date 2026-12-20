@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Card, Loading, PageTitle } from "@/components/portal/Shell";
 import { StatusBadge } from "@/components/portal/StatusBadge";
+import { StageTracker } from "@/components/StageTracker";
 import { canApply, getMyApplications, getMyRegistration, getMyUpdates, getOpenTenders } from "@/lib/server/data";
 import { REPLY_DAYS, contactWays, formatDate, formatDateTime, productCategories, registrationStatuses } from "@/lib/portal";
 
@@ -55,7 +56,10 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/portal">[
             <StatusBadge kind="registration" status={status} />
           </div>
           {profile?.registrationNo ? <p className="mt-2 text-stone">Registration number {profile.registrationNo}</p> : null}
-          <p className="mt-3 text-forest">{info?.text}</p>
+          <div className="mt-5">
+            <StageTracker kind="registration" status={status} />
+          </div>
+          {status === "rejected" ? <p className="mt-3 text-forest">{info?.text}</p> : null}
           {profile?.reviewNote && (status === "needs_changes" || status === "rejected") ? (
             <p className="mt-3 rounded-xl bg-saffron/10 p-4 whitespace-pre-line text-forest">{profile.reviewNote}</p>
           ) : null}

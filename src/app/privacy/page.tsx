@@ -40,7 +40,7 @@ export default function PrivacyPage() {
                   postal address.
                 </li>
                 <li>
-                  <strong className="text-forest">Tender portal:</strong> your organisation or FPO details, GST and PAN
+                  <strong className="text-forest">Tender portal:</strong> your organisation or Farmer Producer Organisation (FPO) details, GST and PAN
                   numbers, qualification and biodata, tender experience, the names and phone numbers of two referees,
                   bank details for returning an EMD, your tender applications, and the documents you upload (such as your
                   photo, certificates, and EMD or bank guarantee proof).
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
                 <li>with delivery partners, such as couriers and India Post, to deliver your order</li>
                 <li>with our hosting provider, DigitalOcean, which stores the website&apos;s data for us</li>
                 <li>
-                  with our project partners, such as Group 4S, who check BPL registrations, and Pixie Webs, who run the
+                  with our project partners, such as Group 4S (Ex-Military Teams), who check BPL registrations, and Pixie Webs, who run the
                   website and tender portal, only as far as their work needs
                 </li>
                 <li>with government authorities, when the law requires it</li>

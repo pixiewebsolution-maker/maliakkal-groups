@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const steps = [
   ["Create an account", "With your name, mobile number and email."],
-  ["Complete your registration", "Organisation or FPO, team, qualification and biodata, two referees, GST and your documents."],
+  ["Complete your registration", "Organisation or Farmer Producer Organisation (FPO), team, qualification and biodata, two referees, GST and your documents."],
   ["Apply for tenders", "Give your offer, time to finish and EMD or bank guarantee. Payment is by purchase order with 100% inland LC."],
   ["Hear from us in 5 days", `We contact you within ${REPLY_DAYS} days by telephone, WhatsApp, email or post.`],
 ];
@@ -27,7 +27,7 @@ const steps = [
 const needs = [
   "Profile photo",
   "Biodata or CV, and qualification details",
-  "FPO, company or society registration certificate",
+  "Farmer Producer Organisation (FPO), company or society registration certificate",
   "GST certificate and PAN",
   "Contact details and team name",
   "Two referees with phone numbers",
@@ -40,7 +40,7 @@ export default function RegistrationPortalPage() {
     <>
       <PageHero
         title="Tender registration portal"
-        intro="We buy our five Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw material for Foods (Ready to Cook) also from FPO, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
+        intro="We buy our Food (Ready to Eat & Drink) products from FPO (Farmer Producer Organisations), raw material for Foods (Ready to Cook) also from FPO, and electricity, water, land, vehicles, machinery and other needs from registered vendors. Register once online, then apply for any open tender."
         image="/images/site/registration.jpg"
         alt="Illustration of two people shaking hands"
       >

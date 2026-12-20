@@ -17,7 +17,7 @@ const OUT = "public/images/opt";
 const WIDTHS = [256, 384, 640, 828, 1080, 1280, 1920];
 
 // Images with small text (posters, infographics, product shots) get a higher quality.
-const SHARP_TEXT = new Set(["brand-logo", "bucket-we-serve", "awg-machine-1000l", "e-gen", "food-range-packs", "foods-range-packs", "food-bucket-set", "foods-bucket-set", "food-pack-tea", "food-pack-coffee", "food-pack-noodles", "food-pack-pickle", "food-pack-fruits", "foods-pack-millets", "foods-pack-rice", "foods-pack-vegetables", "foods-pack-fruits", "why-water", "alkaline-benefits", "alkaline-water-poster", "water-filter-plant", "iboi-fresh-chicken", "registration", "fpo-grain-field", "fpo-grains-hands", "fpo-tea-terraces", "fpo-crop-tractor"]);
+const SHARP_TEXT = new Set(["brand-logo", "bucket-we-serve", "awg-machine-1000l", "e-gen", "food-range-packs", "foods-range-packs", "food-bucket-set", "foods-bucket-set", "food-pack-tea", "food-pack-coffee", "food-pack-noodles", "food-pack-pickle", "food-pack-fruits", "foods-pack-millets", "foods-pack-rice", "foods-pack-vegetables", "foods-pack-fruits", "why-water", "alkaline-benefits", "alkaline-water-poster", "water-filter-plant", "iboi-fresh-chicken", "registration", "fpo-grains-hands", "fpo-tea-terraces", "fpo-vegetable-farm", "fpo-fruit-orchard", "fpo-millet-field", "mala-johnson-logo", "janamithra-logo"]);
 
 // Photos that need their own settings. The water-drops texture is all fine detail, which
 // compresses badly, and it is only ever shown as a small 4:3 card.

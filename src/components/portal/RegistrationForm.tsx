@@ -45,7 +45,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
     startTransition(() => action(data));
   }
 
-  const organisationLabel = type === "fpo" ? "FPO name" : type === "individual" ? "Business or trade name" : "Organisation name";
+  const organisationLabel = type === "fpo" ? "Farmer Producer Organisation (FPO) name" : type === "individual" ? "Business or trade name" : "Organisation name";
 
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-6">
@@ -68,7 +68,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
         <TextField name="yearEstablished" label="Year established" type="number" min={1900} inputMode="numeric" optional defaultValue={s("yearEstablished")} error={e.yearEstablished} />
         <TextField
           name="registrationNumber"
-          label={type === "fpo" ? "FPO registration number" : "Registration or CIN number"}
+          label={type === "fpo" ? "Farmer Producer Organisation (FPO) registration number" : "Registration or CIN number"}
           optional={!["fpo", "company", "llp", "cooperative"].includes(type)}
           defaultValue={s("registrationNumber")}
           error={e.registrationNumber}
@@ -164,7 +164,7 @@ export function RegistrationForm({ initial }: { initial: FormValues }) {
           name="productCategories"
           type="checkbox"
           label="Products"
-          hint="FPO tenders are for our five Food (Ready to Eat & Drink) products. Foods (Ready to Cook) tenders are for raw materials. Other tenders cover everything else."
+          hint="Farmer Producer Organisation (FPO) tenders are for our Food (Ready to Eat & Drink) products. Foods (Ready to Cook) tenders are for raw materials. Other tenders cover everything else."
           options={Object.entries(productCategories)}
           defaultValue={a("productCategories")}
           error={e.productCategories}

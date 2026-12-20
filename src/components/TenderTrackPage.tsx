@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
 import { VendorButtons } from "./VendorButtons";
 import { OpenTenders } from "./TenderList";
-import { ONLY_WAY, TenderName, tenderSub } from "./TenderTracks";
+import { ONLY_WAY, TenderName, tenderLife, tenderSub } from "./TenderTracks";
 import { tenderTracks, type TenderTrack } from "@/lib/portal";
 
 /** A page for one kind of tender: what it's for, its open tenders, and its terms and conditions. `project` is shown beside the points, such as the E-Generator on the Power page. */
@@ -20,6 +20,7 @@ export function TenderTrackPage({ track, project }: { track: TenderTrack; projec
           <TenderName name={track.name} bracketClass="text-leaf" />
         </h1>
         {tenderSub(track) ? <p className="rise-1 mt-3 text-xl font-semibold text-leaf">{tenderSub(track)}</p> : null}
+        {tenderLife(track) ? <p className="rise-1 mt-1 text-lg font-semibold text-forest">{tenderLife(track)}</p> : null}
         <p className="rise-1 mt-5 max-w-[60ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
         <p className="rise-1 mt-3 max-w-[60ch] text-lg text-stone">{track.intro}</p>
         <div className="rise-2 mt-7 flex flex-wrap gap-3">
@@ -34,7 +35,7 @@ export function TenderTrackPage({ track, project }: { track: TenderTrack; projec
           <dl className={`grid gap-4 rounded-[2rem] p-6 sm:grid-cols-2 md:p-8 xl:grid-cols-4 ${dark ? "bg-forest text-paper" : "bg-water text-forest"}`}>
             {track.points.map(([t, d]) => (
               <div key={t} className="flex flex-col-reverse justify-end gap-1">
-                <dd className={dark ? "text-paper/80" : "text-stone"}>{d}</dd>
+                {d ? <dd className={dark ? "text-paper/80" : "text-stone"}>{d}</dd> : null}
                 <dt className={`display text-2xl ${dark ? "text-lime" : "text-forest"}`}>{t}</dt>
               </div>
             ))}

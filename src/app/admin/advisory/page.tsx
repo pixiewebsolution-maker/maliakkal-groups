@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/portal/StatusBadge";
 import { Table, td } from "@/components/admin/Table";
 import { FilterBar, FilterButtons, FilterSearch, FilterSelect } from "@/components/admin/Filters";
 import { listAdvisors, type RequestFilters } from "@/lib/server/admin-data";
-import { advisorCategories, formatDate, requestStatuses, type AdvisorCategory } from "@/lib/portal";
+import { advisorCategories, advisorDivisions, formatDate, requestStatuses, type AdvisorCategory, type AdvisorDivision } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Advisory Board" };
 
@@ -39,7 +39,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/advis
         {rows.length} registration{rows.length === 1 ? "" : "s"}
       </p>
       {rows.length ? (
-        <Table caption="Advisory Board registrations" head={["Name", "Category", "Qualification", "Registered", "Status"]} minWidth="46rem">
+        <Table caption="Advisory Board registrations" head={["Name", "Division", "Category", "Qualification", "Registered", "Status"]} minWidth="46rem">
           {rows.map((r) => (
             <tr key={r.id}>
               <td className={td}>
@@ -49,6 +49,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/advis
                 <span className="block text-sm text-stone">{r.phone}</span>
                 <span className="block text-sm text-stone">{r.registrationNo}</span>
               </td>
+              <td className={`${td} text-sm`}>{r.division ? advisorDivisions[r.division as AdvisorDivision] : "Not chosen"}</td>
               <td className={`${td} text-sm`}>
                 {advisorCategories[r.category as AdvisorCategory]}
                 {r.categoryOther ? <span className="block text-stone">{r.categoryOther}</span> : null}

@@ -36,7 +36,7 @@ export default function TermsPage() {
           body: (
             <ul>
               <li>
-                <strong>Food (Ready to Eat &amp; Drink)</strong> means our five packed products: noodles, vegetable pickle and
+                <strong>Food (Ready to Eat &amp; Drink)</strong> means our packed products: noodles, vegetable pickle and
                 dehydrated mixed fruits to eat, and herbal immunity tea and herbal black coffee to drink.
               </li>
               <li>
@@ -44,17 +44,17 @@ export default function TermsPage() {
                 rice, dehydrated vegetables and dehydrated fruits, 1 kg each.
               </li>
               <li>
-                <strong>Package</strong> means all the products of Food or of Foods, given together in one bucket.
+                <strong>Package</strong> means all the products of Food or of Foods, given together as one kit.
               </li>
               <li>
-                <strong>FPO</strong> means a Farmer Producer Organisation. Our Food and Foods tenders are only for FPO.
+                <strong>FPO</strong> means a Farmer Producer Organisation. Our Food and Foods tenders are only for Farmer Producer Organisations (FPO).
               </li>
               <li>
                 <strong>Tender</strong> means our invitation to supply goods or services, published on this website.
                 Applying for a tender is the only way to supply us.
               </li>
               <li>
-                <strong>Vendor</strong> means an FPO, company, firm or person registered on our Tender Registration page.
+                <strong>Vendor</strong> means a Farmer Producer Organisation (FPO), company, firm or person registered on our Tender Registration page.
               </li>
               <li>
                 <strong>BPL family</strong> means a family below the poverty line that has registered with us and whose

@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { addNote, logContact, setApplicationStatus, setRegistrationStatus, setRequestStatus } from "@/lib/actions/admin";
+import { addNote, logContact, setApplicationStatus, setComplaintStatus, setRegistrationStatus, setRequestStatus } from "@/lib/actions/admin";
 import { ChoiceGroup, FormMessage, SelectField, SubmitButton, TextArea } from "@/components/forms";
-import { applicationStatuses, contactChannels, registrationStatuses, requestStatuses } from "@/lib/portal";
+import { applicationStatuses, complaintStatuses, contactChannels, registrationStatuses, requestStatuses } from "@/lib/portal";
 import type { FormState } from "@/lib/validation";
 
 function useResetOnSuccess(state: FormState) {
@@ -101,6 +101,28 @@ export function RequestStatusForm({ kind, id, status, note, hasEmail }: { kind: 
         <label className="flex items-center gap-2.5">
           <input type="checkbox" name="notify" defaultChecked className="h-4.5 w-4.5 accent-forest" />
           <span className="text-forest">Email them when approved or not approved</span>
+        </label>
+      ) : null}
+      <FormMessage state={state} />
+      <SubmitButton pendingText="Saving…">Save</SubmitButton>
+    </form>
+  );
+}
+
+/** Set a complaint's stage and reply to the person who sent it. */
+export function ComplaintStatusForm({ id, status, reply, note, hasEmail }: { id: string; status: string; reply: string | null; note: string | null; hasEmail: boolean }) {
+  const [state, action] = useActionState(setComplaintStatus, undefined);
+  const options = Object.entries(complaintStatuses).map(([k, v]) => [k, v.label] as [string, string]);
+  return (
+    <form action={action} className="space-y-4">
+      <input type="hidden" name="id" value={id} />
+      <SelectField name="status" label="Stage" options={options} defaultValue={status} key={status} />
+      <TextArea name="reply" label="Reply" hint="They see this when they check the current stage." defaultValue={reply ?? ""} />
+      <TextArea name="note" label="Internal note" hint="Only admins see this." rows={2} defaultValue={note ?? ""} />
+      {hasEmail ? (
+        <label className="flex items-center gap-2.5">
+          <input type="checkbox" name="notify" defaultChecked className="h-4.5 w-4.5 accent-forest" />
+          <span className="text-forest">Email them the stage and reply</span>
         </label>
       ) : null}
       <FormMessage state={state} />

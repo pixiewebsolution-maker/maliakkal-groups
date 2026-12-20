@@ -9,7 +9,7 @@ const roles: [string, string][] = [
   ["Panchayat Jawans", "Jawans who work with the farmers in every panchayat."],
 ];
 
-const about = "Standing with retired military personnel and Farmer Producer Organisations (FPO) worldwide.";
+const about = "With retired military personnel and Farmer Producer Organisations (FPO) worldwide.";
 
 const joinText = "Hello, I would like to join Kissan Ki Jawan.";
 
@@ -24,7 +24,14 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
         <div className="container-x flex flex-col gap-6 py-10 md:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 id="kisan-ki-jawan-band" className="display text-[clamp(1.9rem,3.6vw,2.8rem)] leading-none text-forest">Our Motive</h2>
-            <p className="display mt-2 text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.9] text-saffron-2">Kissan Ki Jawan</p>
+            <p className="display mt-2 text-[clamp(2.6rem,6vw,4.2rem)] leading-[0.9] text-saffron-2">
+              Kissan Ki Jawan{" "}
+              {/* The dot moves with the Hindi, so it never sits alone at the end of a line. */}
+              <span className="whitespace-nowrap">
+                <span className="text-[0.55em] text-forest">•</span>{" "}
+                <span lang="hi" className="font-sans text-[0.5em] font-bold">किसान की जवान</span>
+              </span>
+            </p>
             <p className="mt-3 max-w-[60ch] text-lg text-forest">
               {about}
             </p>

@@ -8,8 +8,8 @@ import { foodRange } from "@/lib/site";
 
 /** The packs each tender's raw materials go into, shown on the Food and Foods tender cards. */
 const packsFor: Partial<Record<TenderTrack["key"], { packs: { name: string; image: string; alt: string }[]; cols: 2 | 3; label: string }>> = {
-  fpo: { packs: foodRange.readyToEat.map(({ name, image, alt }) => ({ name, image, alt })), cols: 3, label: "The five Food (Ready to Eat & Drink) products" },
-  foods: { packs: foodRange.readyToCook.map(({ name, image, alt }) => ({ name, image, alt })), cols: 2, label: "The four Foods (Ready to Cook) products" },
+  fpo: { packs: foodRange.readyToEat.map(({ name, image, alt }) => ({ name, image, alt })), cols: 3, label: "The Food (Ready to Eat & Drink) products" },
+  foods: { packs: foodRange.readyToCook.map(({ name, image, alt }) => ({ name, image, alt })), cols: 2, label: "The Foods (Ready to Cook) products" },
 };
 
 const looks: Record<TenderTrack["key"], { card: string; title: string; bracket: string; tick: string; text: string; num: string; dark: boolean }> = {
@@ -20,20 +20,23 @@ const looks: Record<TenderTrack["key"], { card: string; title: string; bracket: 
   others: { card: "bg-lime/30 text-forest", title: "text-forest", bracket: "text-leaf", tick: "text-leaf", text: "text-stone", num: "bg-forest text-lime", dark: false },
 };
 
-/** A tender's name with its bracket, e.g. "(Ready to Cook)", set smaller so the main words lead. With `stacked`, the bracket gets its own line. */
+/** A tender's name with its bracket, e.g. "(FPO)", set smaller so the main words lead. With `stacked`, a long bracket gets its own line; a short one, such as "(FPO)", always stays beside the name. */
 export function TenderName({ name, bracketClass = "", stacked = false }: { name: string; bracketClass?: string; stacked?: boolean }) {
   const i = name.indexOf(" (");
   if (i < 0) return <>{name}</>;
   return (
     <>
       {name.slice(0, i)}{" "}
-      <span className={`${stacked ? "mt-2 block text-[0.6em]" : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
+      <span className={`${stacked && name.length - i > 8 ? "mt-2 block text-[0.6em]" : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
     </>
   );
 }
 
 /** The line under a tender's name, such as "Ready to Eat & Drink. Drinks: tea and black coffee." */
 export const tenderSub = (t: TenderTrack) => ("sub" in t ? t.sub : null);
+
+/** A second short line under the name, such as "Long Shelf Life". */
+export const tenderLife = (t: TenderTrack) => ("life" in t ? t.life : null);
 
 /** Says plainly that a tender is the only way in. Shown under "Apply for tenders". */
 export const ONLY_WAY = "Applying for a tender is the only way to take part. There is no other way to supply us or join our projects as a supplier.";
@@ -46,18 +49,24 @@ export const ONLY_WAY = "Applying for a tender is the only way to take part. The
 export function TenderTracks({ className = "", beside = {}, only }: { className?: string; beside?: Partial<Record<TenderTrack["key"], ReactNode>>; only?: TenderTrack["key"][] }) {
   const all = Object.values(tenderTracks);
   const shown = only ? all.filter((t) => only.includes(t.key)) : all;
+  /** Food and Foods only: both are just for FPO (Farmer Producer Organisations). */
+  const fpoOnly = shown.every((t) => t.key === "fpo" || t.key === "foods");
   const rest = only ? all.filter((t) => !only.includes(t.key)) : [];
   return (
     <section aria-labelledby="tender-tracks" className={className}>
       <div className="container-x py-16 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">Apply for tenders</h2>
+            <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">
+              {fpoOnly ? <>Apply for Tenders <span className="text-[0.7em] whitespace-nowrap text-leaf">(FPO)</span></> : "Apply for Tenders"}
+            </h2>
             <p className="mt-2 max-w-[44ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
           </div>
           <div className="max-w-[46ch]">
             <p className="text-lg text-stone">
-              FPO (Farmer Producer Organisations), farmers and suppliers can apply. Choose your tender below and apply online.
+              {fpoOnly
+                ? "Only Farmer Producer Organisations (FPO) can apply for the Food and Foods tenders. Choose yours below and apply online."
+                : "Farmer Producer Organisations (FPO) can apply for the Food and Foods tenders, and suppliers for the others. Choose your tender below and apply online."}
             </p>
             <p className="mt-3 inline-block rounded-2xl bg-saffron/10 px-4 py-2.5 text-forest ring-1 ring-saffron/30">
               <strong>Tender registration fee:</strong> {FEE_TEXT} for each tender application, paid online.
@@ -86,13 +95,14 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                     </h3>
                   </div>
                   {tenderSub(t) ? <p className={`mt-4 text-lg font-semibold ${l.dark ? "text-paper" : "text-forest"}`}>{tenderSub(t)}</p> : null}
+                  {tenderLife(t) ? <p className={`mt-1 font-semibold ${l.tick}`}>{tenderLife(t)}</p> : null}
                   {t.points.length > 0 && (
                     <ul className="mt-6 space-y-3">
                       {t.points.map(([p, d]) => (
                         <li key={p} className="flex gap-2.5">
                           <Check className={`mt-1 h-4 w-4 shrink-0 ${l.tick}`} aria-hidden />
                           <span>
-                            <strong className="font-semibold">{p}:</strong> <span className={l.text}>{d}</span>
+                            <strong className="font-semibold">{d ? `${p}:` : p}</strong> {d ? <span className={l.text}>{d}</span> : null}
                           </span>
                         </li>
                       ))}

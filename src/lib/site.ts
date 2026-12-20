@@ -33,7 +33,7 @@ export const site = {
   description:
     "Maliakkal Groups works in renewable energy, drinking water from air (AWG), and ready-to-eat and ready-to-cook food to improve the livelihood of common people in India and abroad.",
   url: "https://www.maliakkalgroup.com",
-  /** Year shown as "Serving since". */
+  /** For the copyright line in the footer and search engines. Not shown as "Serving since", by request. */
   founded: 2026,
   /** The only phone number on the site: calls and WhatsApp. */
   phone: PHONE,
@@ -98,6 +98,7 @@ export const nav: NavLink[] = [
       { href: "/tenders/power", label: "Tender for Power (Renewable Energy)" },
       { href: "/tenders/water", label: "Tender for Water (Water from Air)" },
       { href: "/tenders", label: "All tenders" },
+      { href: "/track", label: "Check Current Stage" },
     ],
   },
   { href: "/registration-portal/advisory-board", label: "Advisory Board" },
@@ -112,6 +113,8 @@ export const moreNav = [
   { href: "/projects/food", label: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)" },
   { href: "/fpos", label: "FPO (Farmer Producer Organisations)" },
   { href: "/registration-portal/bpl-family", label: "BPL Family Registration" },
+  { href: "/track", label: "Check Current Stage" },
+  { href: "/complaints", label: "Complaint Cell" },
   { href: "/contact", label: "Contact Us" },
 ];
 
@@ -122,6 +125,7 @@ export const legalNav = [
   { href: "/refunds", label: "Cancellation & Refund Policy" },
   { href: "/shipping", label: "Shipping & Delivery Policy" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/complaints", label: "Complaint Cell" },
   { href: "/feedback", label: "Feedback" },
   { href: "/faq", label: "FAQ" },
 ];
@@ -166,8 +170,8 @@ export const divisions: Division[] = [
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
     summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
-    body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local church.",
-    points: ["Order online", "Or through participating local churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
+    body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local Christian church.",
+    points: ["Order online", "Or through participating local Christian churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
     image: photo("1542838132-92c53300491e"),
     alt: "Neatly arranged vegetables on the shelves of a grocery store",
   },
@@ -177,7 +181,7 @@ export const divisions: Division[] = [
     badge: "DG",
     org: "Maliakkal Foundation",
     summary: "Public charitable trust (under construction), serving the deserving community with drinking water, food and livelihood.",
-    body: "A public charitable trust, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation and Chairman of the Trust, it directs donations to where they are needed most.",
+    body: "A public charitable trust, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation, it directs donations to where they are needed most.",
     points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 for BPL families"],
     image: photo("1488521787991-ed7bbaae773c"),
     alt: "A group of smiling children posing together",
@@ -200,16 +204,16 @@ export const sectors = [
     name: "Food",
     web: "food.maliakkalgroup.com",
     kind: "(Ready to Eat & Drink)",
-    text: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
+    text: "₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-range-packs.jpg",
-    alt: "The five Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
+    alt: "The Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
   },
   {
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "(Ready to Cook)",
-    text: "Four dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
+    text: "Dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
@@ -239,16 +243,16 @@ export const projects = [
   {
     slug: "food",
     name: "Food (Ready to Eat & Drink)",
-    short: "Five products at ₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
+    short: "₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-range-packs.jpg",
     fit: "contain",
-    alt: "The five Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
+    alt: "The Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
   },
   {
     slug: "foods",
     name: "Foods (Ready to Cook)",
-    short: "Four dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
+    short: "Dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     fit: "contain",
@@ -314,9 +318,9 @@ export const managementDivisions = {
     ["Power", "Renewable energy solutions."],
     ["Water", "Production of clean, alkaline drinking water from air."],
     ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination."],
-    ["Group 4S (Retired Military Personnel)", "Management, supervision, monitoring and security."],
+    ["Group 4S (Ex-Military Teams)", "Management, supervision, monitoring and security."],
     ["Pixie Webs", "Administration & consultancy."],
-    ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating churches."],
+    ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating Christian churches."],
     ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors."],
   ] as [string, string][],
 };
@@ -334,25 +338,25 @@ export const projectTeam: { org: string; role: string; duties: string[] }[] = [
     ],
   },
   {
-    org: "Group 4S",
+    org: "Group 4S (Ex-Military Teams)",
     role: "Management and supervision",
     duties: [
       "Supervise production units and quality control",
       "Check raw materials, water sources, production and packing",
-      "Supervise BPL registrations at participating churches",
+      "Supervise BPL registrations at participating Christian churches",
     ],
   },
   {
-    org: "Pixie Webs",
+    org: "Pixie Webs Group",
     role: "Administration and consultation",
     duties: [
       "Run the website, the tender portal and online registrations",
-      "Handle vendor, FPO and BPL family records",
+      "Handle vendor, Farmer Producer Organisation (FPO) and BPL family records",
       "Give consultation and technical support on request",
     ],
   },
   {
-    org: "Churches worldwide",
+    org: "Christian Churches worldwide",
     role: "Charity distribution points",
     duties: [
       "Act as distribution points for Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
@@ -368,7 +372,7 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. Five products for ₹124 in a bucket.", href: "/projects/food" },
+  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹124.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
@@ -411,7 +415,7 @@ export const foodRange = {
   /** The five packs and the bucket, shown together: the bucket behind, the packs in front. */
   set: { image: "/images/site/food-bucket-set.jpg", alt: "The Food (Ready to Eat & Drink) set: the bucket behind, and in front the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
   bplPrice: 24,
-  /** Foods (Ready to Cook): four items of 1 kg each. */
+  /** Foods (Ready to Cook): items of 1 kg each. */
   foods: {
     itemPrice: 124,
     weight: "1 kg",
@@ -497,11 +501,11 @@ export const foodRange = {
     },
   ],
   /** Foods (Ready to Cook): four items, 1 kg each. */
-  foodsDescription: "Four dehydrated items produced by Farmer Producer Organisations (FPO): mixed millets and pulses, mixed rice, vegetables and fruits. All are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
+  foodsDescription: "Dehydrated items produced by Farmer Producer Organisations (FPO): mixed millets and pulses, mixed rice, vegetables and fruits. All are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
   foodsDetails: [
     ["Price per item", "₹124"],
     ["Net weight per item", "1 kg"],
-    ["Full package (all four items)", "₹524"],
+    ["Full package (every item)", "₹524"],
     ["Registered BPL families", "₹124 for the full package"],
     ["Product type", "Ready to cook"],
     ["Packaging", "Retort packaging"],
@@ -585,7 +589,7 @@ export const registrations = [
     name: "BPL family",
     fee: "₹24",
     note: "For the full Food (Ready to Eat & Drink) package, for life, once your documents are verified",
-    text: "For families below the poverty line. Register online or through a participating local church under the supervision of our authorised Group 4 Security representatives.",
+    text: "For families below the poverty line. Register online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives.",
     href: "/registration-portal/bpl-family",
   },
 ];
@@ -607,11 +611,11 @@ export const bankDetailsFile = { file: "/assets/bank-details.pdf", size: "97 KB"
 export const homeFaqs = [
   {
     q: "What is Maliakkal International Group Pvt. Ltd?",
-    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson, Chairman of the Trust), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (Ready to Eat & Drink) at food.maliakkalgroup.com, and Foods (Ready to Cook) at foods.maliakkalgroup.com.",
+    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (Ready to Eat & Drink) at food.maliakkalgroup.com, and Foods (Ready to Cook) at foods.maliakkalgroup.com.",
   },
   {
     q: "Can FPO (Farmer Producer Organisations) supply to Maliakkal Groups?",
-    a: "Yes. Farmer Producer Organisations are welcome. Register on the tender portal as an FPO, upload your FPO registration certificate, and apply for open FPO tenders for food items. We contact every applicant within 5 days.",
+    a: "Yes. Farmer Producer Organisations are welcome. Register on the tender portal as a Farmer Producer Organisation (FPO), upload your registration certificate, and apply for open tenders for food items. We contact every applicant within 5 days.",
   },
   {
     q: "Can I use the documents in the downloads list?",
@@ -626,11 +630,11 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "The full package, all five products in one bucket, is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
+    a: "The full package, with every Food product in one kit, is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
   },
   {
     q: "How do BPL families get the package for ₹24?",
-    a: `Register your family online or through a participating local church under the supervision of our authorised Group 4 Security representatives, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
+    a: `Register your family online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
   },
   {
     q: "How long does the food keep?",
@@ -657,23 +661,19 @@ export const productFaqs = [
 export const moreFaqs = {
   fpos: [
     {
-      q: "Can an FPO register on the tender portal?",
+      q: "Can a Farmer Producer Organisation (FPO) register on the tender portal?",
       a: "Yes. Farmer Producer Organisations, whether registered as a producer company or a co-operative, can register. Choose 'Farmer Producer Organisation (FPO)' as your applicant type when you fill in your registration.",
     },
     {
-      q: "What does an FPO need to register?",
-      a: "Your FPO's name, registration number and number of farmer members; a team name and contact person; the contact person's photo, qualification and biodata; two referees; and your FPO registration certificate. Add your GST certificate, PAN, and bank details for EMD refunds.",
+      q: "What does a Farmer Producer Organisation (FPO) need to register?",
+      a: "Your organisation's name, registration number and number of farmer members; a team name and contact person; the contact person's photo, qualification and biodata; two referees; and your FPO registration certificate. Add your GST certificate, PAN, and bank details for EMD refunds.",
     },
     {
       q: "What can FPO (Farmer Producer Organisations) supply?",
-      a: "Our five Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, vegetables and fruits, through the Foods (FPO) tender for raw material for Foods (Ready to Cook). Both tenders are only for FPO. Choose them under 'What you supply' in your registration.",
+      a: "Our Food (Ready to Eat & Drink) products (herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits) through the FPO tender for Food (Ready to Eat & Drink), and raw materials for Foods (Ready to Cook), such as millets, rice, vegetables and fruits, through the Foods (FPO) tender for raw material for Foods (Ready to Cook). Both tenders are only for Farmer Producer Organisations (FPO). Choose them under 'What you supply' in your registration.",
     },
     {
-      q: "What price do you pay FPO (Farmer Producer Organisations)?",
-      a: "We will provide the verified production cost plus a 50% profit margin.",
-    },
-    {
-      q: "We are a new FPO with no tender experience. Can we apply?",
+      q: "We are a new Farmer Producer Organisation (FPO) with no tender experience. Can we apply?",
       a: "Yes. Choose 'Fresher' in your registration. We review every registration, and new FPO (Farmer Producer Organisations) are welcome.",
     },
     {
@@ -695,11 +695,11 @@ export const moreFaqs = {
   accounts: [
     {
       q: "How do I register for tenders?",
-      a: "Create an account on the Tender Registration page, then complete your vendor registration: organisation or FPO details, team name, qualification and biodata, two referees, GST, and your documents. Submit it, and we contact you within 5 days by telephone, WhatsApp, email or post.",
+      a: "Create an account on the Tender Registration page, then complete your vendor registration: organisation or Farmer Producer Organisation (FPO) details, team name, qualification and biodata, two referees, GST, and your documents. Submit it, and we contact you within 5 days by telephone, WhatsApp, email or post.",
     },
     {
       q: "What do your tenders ask for?",
-      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are five kinds, each with its own terms: tenders for FPO (Farmer Producer Organisations) for our five Food (Ready to Eat & Drink) products, tenders for Foods (Ready to Cook) raw materials, tenders for power (electricity), tenders for water, and tenders for others, such as land, vehicles and machinery.",
+      a: "Each tender lists the product, quantity, time to finish and the EMD or bank guarantee needed. Payment is by product purchase order with 100% inland letter of credit (LC). There are five kinds, each with its own terms: tenders for FPO (Farmer Producer Organisations) for our Food (Ready to Eat & Drink) products, tenders for Foods (Ready to Cook) raw materials, tenders for power (electricity), tenders for water, and tenders for others, such as land, vehicles and machinery.",
     },
     {
       q: "I'm new to tenders. Can I still apply?",
