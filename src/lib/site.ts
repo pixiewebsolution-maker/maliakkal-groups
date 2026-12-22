@@ -149,6 +149,8 @@ export type Division = {
   badge?: string;
   /** Shown after the badge, for a division named after its head (Mala Johnson, DG, Maliakkal Foundation). */
   org?: string;
+  /** A short line under the name, such as "(Except Transport and Taxes)". */
+  note?: string;
   summary: string;
   body: string;
   points: string[];
@@ -169,6 +171,7 @@ export const divisions: Division[] = [
   {
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
+    note: "(Except Transport and Taxes)",
     summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
     body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local Christian church.",
     points: ["Order online", "Or through participating local Christian churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
@@ -190,7 +193,7 @@ export const divisions: Division[] = [
     slug: "maliakkal-international-group",
     name: "Maliakkal International Group",
     badge: "Pvt. Ltd",
-    summary: "The company behind our trade and manufacturing in India and abroad.",
+    summary: "The leading group of companies.",
     body: "Maliakkal International Group Pvt. Ltd runs manufacturing and supply, including AWG Water and the E-Generator, and works with vendors under supply agreements.",
     points: ["Manufacturing and supply", "Water generators and E-Generators", "Supply agreements with vendors"],
     image: photo("1521791136064-7986c2920216"),
@@ -464,7 +467,7 @@ export const foodRange = {
       kind: "drink",
       image: "/images/site/food-pack-tea.jpg",
       alt: "The Immunity Tea pack: ready to drink, 100 ml, ₹24, with its list of ingredients",
-      text: "A blend of 21 herbs and spices, led by tulsi, ginger, amla and lemongrass.",
+      text: "21 herbs and spices: Tulsi, Ginger, Amla, Lemongrass, Cinnamon, Turmeric, Licorice Root, Moringa Leaves, Hibiscus, Orange Peel, Black Pepper, Green Tea, Cardamom, Cloves, Fennel Seeds, Coriander Seeds, Ashwagandha Root, Neem Leaves, Brahmi, Rose Petals, Black Cumin (Kalonji)",
       points: ["21 herbs and spices", "Tulsi, ginger, amla and lemongrass", "With green tea", "Full ingredients below"],
     },
     {

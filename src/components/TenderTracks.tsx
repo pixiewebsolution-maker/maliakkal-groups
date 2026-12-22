@@ -23,8 +23,8 @@ const looks: Record<TenderTrack["key"], { card: string; title: string; bracket: 
 
 /** An extra line on the small cards for the other tenders. */
 const restNote: Partial<Record<TenderTrack["key"], { text: string; className: string }>> = {
-  power: { text: "(Only FPO)", className: "text-[0.7em] text-leaf" },
-  water: { text: "(Only FPO)", className: "text-[0.7em] text-leaf" },
+  power: { text: "Only Farmer Producer Organisations (FPO)", className: "text-[0.7em] text-leaf" },
+  water: { text: "Only Farmer Producer Organisations (FPO)", className: "text-[0.7em] text-leaf" },
   others: { text: "(Except Power & Water and Food & Foods)", className: "text-[0.7em] text-leaf" },
 };
 
@@ -127,7 +127,7 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                     </div>
                   ) : null}
                   <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
-                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>Click here to {t.cta.charAt(0).toLowerCase() + t.cta.slice(1)}</ButtonLink>
+                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
                     <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>
                   </div>
                 </div>
@@ -150,8 +150,10 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                       </span>
                       <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                     </span>
-                    <span className="mt-auto inline-flex w-fit items-center rounded-full bg-forest px-5 py-2.5 font-semibold text-paper transition-colors group-hover:bg-leaf">
-                      Click here
+                    {/* Looks the same on every card, and stays dark green when pointed at. */}
+                    <span className="mt-auto inline-flex w-fit flex-wrap items-center gap-x-1.5 rounded-full bg-forest px-6 py-3 text-[0.98rem] font-semibold text-paper">
+                      <span className="whitespace-nowrap">Click here -</span>
+                      <span>{t.cta}</span>
                     </span>
                   </Link>
                 </li>

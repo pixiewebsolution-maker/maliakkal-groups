@@ -11,6 +11,9 @@ const styles: Record<Variant, string> = {
   "outline-light": "border-2 border-paper/70 text-paper hover:bg-paper hover:text-forest",
 };
 
+/** Every button starts with "Click here -", as the client asked. */
+const CLICK_HERE = <span className="whitespace-nowrap">Click here -</span>;
+
 export function ButtonLink({
   href,
   children,
@@ -24,16 +27,18 @@ export function ButtonLink({
   className?: string;
   external?: boolean;
 }) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.98rem] font-semibold transition-[background-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgb(19_58_42/0.6)] active:translate-y-0 ${styles[variant]} ${className}`;
+  const cls = `inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 rounded-full px-6 py-3 text-center text-[0.98rem] font-semibold transition-[background-color,color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-14px_rgb(19_58_42/0.6)] active:translate-y-0 ${styles[variant]} ${className}`;
   if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
     return (
       <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {CLICK_HERE}
         {children}
       </a>
     );
   }
   return (
     <Link href={href} className={cls}>
+      {CLICK_HERE}
       {children}
     </Link>
   );

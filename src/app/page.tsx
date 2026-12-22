@@ -1,10 +1,9 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
-import { Marquee } from "@/components/Marquee";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
 import { PackGallery } from "@/components/PackGallery";
@@ -149,16 +148,16 @@ export default function Home() {
                   {k} <span className="text-[0.75em] whitespace-nowrap text-leaf">(Retort Packing)</span>
                 </dt>
                 <dd>
-                  <ul className="mt-2 space-y-1.5 text-stone">
-                    {items.map(([name, inside]) => (
-                      <li key={name} className="flex gap-2">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+                  <ol className="mt-2 space-y-1.5 text-stone">
+                    {items.map(([name, inside], n) => (
+                      <li key={name} className="flex gap-2.5">
+                        <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-forest">{n + 1}</span>
                         <span>
                           <span className="font-semibold text-forest">{name}</span> <span className="text-sm">({inside})</span>
                         </span>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </dd>
               </div>
             ))}
@@ -216,11 +215,6 @@ export default function Home() {
 
       <TenderTracks only={["fpo", "foods"]} />
 
-      <Marquee
-        label="Our divisions"
-        items={["Food (Ready to Eat & Drink) & Foods (Ready to Cook)", "One Nation One Price", "Mala Johnson, DG, Maliakkal Foundation", "Maliakkal International Group"]}
-      />
-
       {/* About us */}
       <section className="bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -276,6 +270,16 @@ export default function Home() {
 
       {/* Buy Food & Foods: one kit, one meal. For everyday buyers, kept apart from the FPO tenders. */}
       <section id="buy" aria-labelledby="buy-heading" className="scroll-mt-28 container-x py-20 md:py-28">
+        <div data-reveal className="mb-12 flex flex-col gap-5 rounded-[2rem] bg-water p-7 md:flex-row md:items-center md:justify-between md:p-10">
+          <p className="max-w-[56ch] text-lg text-forest">
+            A BPL family? Register online or through a participating local Christian church under the supervision of our
+            authorised Group 4S (Ex-Military Teams) representatives. The buy buttons open WhatsApp with your order, and our team replies.
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <ButtonLink href="/registration-portal/bpl-family">Register a BPL family</ButtonLink>
+            <ButtonLink href="/projects/food" variant="outline">See every pack</ButtonLink>
+          </div>
+        </div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
             <h2 id="buy-heading" data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
@@ -326,7 +330,7 @@ export default function Home() {
                     Or buy any single item for <strong className="text-paper">₹{p.itemPrice}</strong>.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3 border-t border-paper/15 pt-5">
-                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price}.`)} variant="light">Click to purchase, ₹{p.price}</ButtonLink>
+                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price}.`)} variant="light">Purchase, ₹{p.price}</ButtonLink>
                     <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price} and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
                   </div>
                 </div>
@@ -381,17 +385,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-
-        <div data-reveal className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-water p-7 md:flex-row md:items-center md:justify-between md:p-10">
-          <p className="max-w-[56ch] text-lg text-forest">
-            A BPL family? Register online or through a participating local Christian church under the supervision of our
-            authorised Group 4S (Ex-Military Teams) representatives. The buy buttons open WhatsApp with your order, and our team replies.
-          </p>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <ButtonLink href="/registration-portal/bpl-family">Register a BPL family</ButtonLink>
-            <ButtonLink href="/projects/food" variant="outline">See every pack</ButtonLink>
-          </div>
-        </div>
       </section>
 
       {/* Divisions */}
@@ -410,6 +403,11 @@ export default function Home() {
                 href={`/divisions#${d.slug}`}
                 className="group grid items-center gap-5 py-7 md:grid-cols-[1.25fr_1.3fr_auto] md:gap-10"
               >
+                {d.slug === "maliakkal-foundation" ? (
+                  <span className="transition-[translate] duration-300 group-hover:translate-x-2">
+                    <MalaJohnsonLogo className="w-64 md:w-72" />
+                  </span>
+                ) : (
                 <span className={`display text-[clamp(2rem,3.6vw,3rem)] text-forest transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-leaf ${d.org ? "normal-case" : ""}`}>
                   {d.name}
                   {d.badge ? (
@@ -418,7 +416,9 @@ export default function Home() {
                     </span>
                   ) : null}
                   {d.org ? <span className="mt-1 block text-[0.6em] text-leaf">{d.org}</span> : null}
+                  {d.note ? <span className="mt-1 block text-[0.55em] text-leaf">{d.note}</span> : null}
                 </span>
+                )}
                 <span className="max-w-[46ch] text-stone">{d.summary}</span>
                 <span className="relative hidden h-24 w-36 overflow-hidden rounded-2xl md:block">
                   <Image src={img(d.image, 400)} alt="" fill sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
