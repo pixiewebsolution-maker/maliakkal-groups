@@ -46,7 +46,7 @@ export default function PricingPage() {
       intro={
         <p>
           These are the prices for everything you can buy or pay for from {site.legalName} (trading as {site.name}).
-          All prices are in Indian Rupees (₹). With One Nation One Price, Food &amp; Foods cost the same everywhere.
+          All prices are in Indian Rupees (₹). With One Nation One Price (Except Transport and Taxes), Food &amp; Foods cost the same everywhere.
         </p>
       }
       sections={[

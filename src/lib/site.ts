@@ -94,8 +94,8 @@ export const nav: NavLink[] = [
     /** A drop-down: registration first, then each tender on its own page. */
     children: [
       { href: "/registration-portal", label: "Tender registration" },
-      { href: "/tenders/fpo", label: "Tender for Food (Only FPO)" },
-      { href: "/tenders/foods-raw-materials", label: "Tender for Foods (Only FPO)" },
+      { href: "/tenders/fpo", label: "Tender for Food (Only. FPO)" },
+      { href: "/tenders/foods-raw-materials", label: "Tender for Foods (Only. FPO)" },
       { href: "/tenders/power", label: "Tender for Power (Renewable Energy)" },
       { href: "/tenders/water", label: "Tender for Water (Water from Air)" },
       { href: "/tenders", label: "All tenders" },
@@ -173,8 +173,8 @@ export const divisions: Division[] = [
     slug: "one-nation-one-price-24",
     name: "One Nation One Price",
     note: "(Except Transport and Taxes)",
-    summary: "One Nation, One Price — ensuring uniform and affordable pricing for our products, especially Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
-    body: "One Nation One Price means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local Christian church.",
+    summary: "One Nation, One Price (Except Transport and Taxes) — ensuring uniform and affordable pricing for our products, especially Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
+    body: "One Nation One Price (Except Transport and Taxes) means a customer in Kerala and a customer in Punjab pay the same fair price for the same product. Order online, or, if you can't register online, through a participating local Christian church.",
     points: ["Order online", "Or through participating local Christian churches", "Registered vendors and FPO (Farmer Producer Organisations)", "One fair price across India"],
     image: photo("1542838132-92c53300491e"),
     alt: "Neatly arranged vegetables on the shelves of a grocery store",
@@ -184,8 +184,8 @@ export const divisions: Division[] = [
     name: "Mala Johnson",
     badge: "DG",
     org: "Maliakkal Foundation",
-    summary: "Public charitable trust (under construction), serving the deserving community with drinking water, food and livelihood.",
-    body: "A public charitable trust, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation, it directs donations to where they are needed most.",
+    summary: "Public charitable trust, NGO (under construction), serving the deserving community with drinking water, food and livelihood.",
+    body: "A public charitable trust and NGO, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation, it directs donations to where they are needed most.",
     points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 for BPL families"],
     image: photo("1488521787991-ed7bbaae773c"),
     alt: "A group of smiling children posing together",
@@ -437,7 +437,7 @@ export const foodRange = {
     "More than 22 herbs that build immunity",
     "Retort packed, with a proposed shelf life of 5 to 25 years",
     "Fully organic, natural and chemical-free",
-    "One Nation One Price: the same price worldwide",
+    "One Nation One Price (Except Transport and Taxes): the same price worldwide",
     "₹24 for the whole package for registered BPL families",
   ],
   /** Herbal immunity tea: every ingredient and its share of the blend. Adds up to 100%. */
@@ -640,7 +640,7 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "The full package, with every Food product in one kit, is ₹148, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
+    a: "The full package, with every Food product in one kit, is ₹148, the same price everywhere: One Nation One Price (Except Transport and Taxes). Registered BPL families pay just ₹24 for the whole package.",
   },
   {
     q: "How do BPL families get the package for ₹24?",

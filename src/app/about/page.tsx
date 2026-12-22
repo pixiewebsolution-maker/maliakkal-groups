@@ -136,6 +136,7 @@ export default function AboutPage() {
                   <li key={d.slug} className="flex items-center justify-between gap-4 py-4">
                     <a href={`/divisions#${d.slug}`} className="text-lg font-semibold text-forest hover:text-leaf">
                       {d.name}
+                      {d.note ? <span className="block text-base font-medium text-stone">{d.note}</span> : null}
                       {d.org ? <span className="block text-base font-medium text-stone">DG, {d.org}</span> : null}
                     </a>
                     {d.badge ? <span className="display rounded-full bg-leaf px-3 py-0.5 text-lg text-white">{d.badge}</span> : null}

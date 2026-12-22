@@ -27,7 +27,7 @@ const restNote: Partial<Record<TenderTrack["key"], { text: string; className: st
   others: { text: "(Except Power & Water and Food & Foods)", className: "text-[0.7em] text-leaf" },
 };
 
-/** A tender's name with its bracket, e.g. "(Only FPO)", set smaller so the main words lead. With `stacked`, a long bracket gets its own line; an FPO bracket always stays beside the name. */
+/** A tender's name with its bracket, e.g. "(Only. FPO)", set smaller so the main words lead. With `stacked`, a long bracket gets its own line; an FPO bracket always stays beside the name. */
 export function TenderName({ name, bracketClass = "", stacked = false }: { name: string; bracketClass?: string; stacked?: boolean }) {
   const i = name.indexOf(" (");
   if (i < 0) return <>{name}</>;

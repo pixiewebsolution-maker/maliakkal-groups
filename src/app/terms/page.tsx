@@ -141,6 +141,11 @@ export default function TermsPage() {
                 <Link href="/refunds" className={legalLink}>Cancellation &amp; Refund Policy</Link> says.
               </p>
               <p>
+                Insurance is compulsory for everyone who applies for a tender. You must insure everything connected with
+                your work for us: your farmers, your workers, your machinery and equipment, your premises, your materials
+                and stock, and goods on the way to us. You arrange and pay for this insurance yourself.
+              </p>
+              <p>
                 Each kind of tender has its own terms and conditions, shown on its page and accepted when you apply. If
                 those terms and these terms differ, the tender&apos;s own terms apply to that tender. Paying the fee does
                 not guarantee that your application will be accepted. Our decision on every application is final.

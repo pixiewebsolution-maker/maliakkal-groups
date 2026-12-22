@@ -28,7 +28,7 @@ export default function DivisionsPage() {
                   href={`#${d.slug}`}
                   className="inline-flex items-stretch overflow-hidden rounded-full border border-forest/15 bg-paper-2 text-sm font-semibold whitespace-nowrap text-forest transition-colors hover:border-leaf sm:text-base"
                 >
-                  <span className="px-3 py-2 sm:px-4">{d.name}</span>
+                  <span className="px-3 py-2 whitespace-normal sm:px-4">{d.name}{d.note ? ` ${d.note}` : null}</span>
                   {d.badge ? <span className="display grid place-items-center bg-leaf px-3 text-white">{d.badge}</span> : null}
                   {d.org ? <span className="px-3 py-2 sm:px-4">{d.org}</span> : null}
                 </a>
@@ -81,7 +81,7 @@ export default function DivisionsPage() {
                     href={waLink(`Hello, I would like to know more about ${d.org ?? d.name}${d.badge === "24" ? " 24" : ""}.`)}
                     variant={dark ? "light" : "primary"}
                   >
-                    Ask about {d.org ? `the ${d.org}` : d.name}
+                    Ask about {d.org ? `the ${d.org}` : d.name}{d.note ? ` ${d.note}` : null}
                   </ButtonLink>
                 </div>
               </div>

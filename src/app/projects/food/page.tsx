@@ -149,7 +149,7 @@ export default function FoodPage() {
                 </div>
               </dl>
             </div>
-            <p className="mt-4 text-sm text-paper/70">The same price everywhere: One Nation One Price.</p>
+            <p className="mt-4 text-sm text-paper/70">The same price everywhere: One Nation One Price (Except Transport and Taxes).</p>
           </li>
         </ul>
 

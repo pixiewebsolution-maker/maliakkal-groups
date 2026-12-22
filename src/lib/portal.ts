@@ -301,16 +301,16 @@ const FEE_TERM: [string, string] = [
   "Application fee",
   `Each tender application costs ${FEE_TEXT}, paid online. The fee is not refunded.`,
 ];
-/** Compulsory for every vendor, on every kind of tender. */
 /** Food and Foods raw materials: vegetables, fruits and anything else perishable must be fully dehydrated. */
 const DEHYDRATED_TERM: [string, string] = [
   "Dehydrated only",
   "Vegetables and fruits must be 100% dehydrated. Any other perishable item must also be dehydrated before it is supplied. Fresh perishable items are not accepted.",
 ];
 
+/** Compulsory for every applicant, on every kind of tender. */
 const INSURANCE_TERM: [string, string] = [
   "Insurance (compulsory)",
-  "Insurance is compulsory. You must insure everything connected with your work for us, such as your premises, machinery, materials, stock, goods on the way to us, and the people who work for you. Arrange and pay for this insurance yourself, keep it valid until the work is complete, and show the policy whenever we ask. Any loss or damage that is not insured is your responsibility.",
+  "Insurance is compulsory for everyone who applies for a tender. You must insure everything connected with your work for us: your farmers, your workers, your machinery and equipment, your premises, your materials and stock, and goods on the way to us. Arrange and pay for this insurance yourself, keep it valid until the work is complete, and show the policy whenever we ask. Any loss or damage that is not insured is your responsibility.",
 ];
 const COMMON_TERMS: [string, string][] = [
   ["True information", "Every detail and document you give must be true. A false detail can lead to your application or order being cancelled."],
@@ -334,7 +334,7 @@ export const foodProducts = [
 export const tenderTracks = {
   fpo: {
     key: "fpo",
-    name: "Tender for Food (Only FPO)",
+    name: "Tender for Food (Only. FPO)",
     /** A second line under the name, so the bracket stays short. */
     sub: "Ready to Eat & Drink retort packed food products. Drinks for immunity: tea and black coffee.",
     /** A second short line under the name. */
@@ -344,11 +344,11 @@ export const tenderTracks = {
     href: "/tenders/fpo",
     categories: ["edible"] as ProductCategory[],
     intro:
-      "Only for FPO (Farmer Producer Organisations) that supply the raw materials to make our Food (Ready to Eat & Drink) products: noodles, vegetable pickle and dehydrated mixed fruits to eat, and tea and black coffee to drink. With One Nation One Price, we pay the verified production cost plus a 50% profit margin, and payment is secured by an Inland Letter of Credit.",
+      "Only for FPO (Farmer Producer Organisations) that supply the raw materials to make our Food (Ready to Eat & Drink) products: noodles, vegetable pickle and dehydrated mixed fruits to eat, and tea and black coffee to drink. With One Nation One Price (Except Transport and Taxes), we pay the verified production cost plus a 50% profit margin, and payment is secured by an Inland Letter of Credit.",
     points: [
-      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
+      ["Who can apply", "Only. FPO (Farmer Producer Organisations)."],
       ["Items required", `Raw materials to make our Food (Ready to Eat & Drink) products: ${foodProducts.join(", ").toLowerCase().replace(/, ([^,]*)$/, " and $1")}.`],
-      ["One Nation One Price", ""],
+      ["One Nation One Price (Except Transport and Taxes)", ""],
       ["Consultancy & Technical Support", "We are ready to help 24×7."],
     ] as [string, string][],
     /** Shown on the FPO page and in the FPO tender application form. */
@@ -383,7 +383,7 @@ export const tenderTracks = {
   },
   foods: {
     key: "foods",
-    name: "Tender for Foods (Only FPO)",
+    name: "Tender for Foods (Only. FPO)",
     sub: "Raw Material for Foods (Ready to Cook).",
     short: "Foods (FPO) tenders",
     cta: "Apply for Foods tenders",
@@ -392,7 +392,7 @@ export const tenderTracks = {
     intro:
       "Only for FPO (Farmer Producer Organisations) that supply the raw material for Foods (Ready to Cook): millets and pulses, rice, vegetables and fruits.",
     points: [
-      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
+      ["Who can apply", "Only. FPO (Farmer Producer Organisations)."],
       ["Items required", "Raw material for Foods (Ready to Cook): millets and pulses, rice (such as black rice and Rakthashali), and 100% dehydrated vegetables and fruits. Anything perishable must be dehydrated."],
     ] as [string, string][],
     terms: [
@@ -419,7 +419,7 @@ export const tenderTracks = {
     intro:
       "Only for FPO (Farmer Producer Organisations) that can supply, install and maintain electricity for our projects: solar, wind, battery generators such as the E-Generator, and energy storage.",
     points: [
-      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
+      ["Who can apply", "Only. FPO (Farmer Producer Organisations)."],
       ["Items required", "Renewable energy from sun and wind, and battery storage."],
     ] as [string, string][],
     terms: [
@@ -447,7 +447,7 @@ export const tenderTracks = {
     intro:
       "Only for FPO (Farmer Producer Organisations) that can supply, install and maintain what our water project needs: atmospheric water generators (AWG), water purification, and bottling.",
     points: [
-      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
+      ["Who can apply", "Only. FPO (Farmer Producer Organisations)."],
       ["Items required", "AWG machines that make drinking water from air, and water purification and bottling."],
     ] as [string, string][],
     terms: [

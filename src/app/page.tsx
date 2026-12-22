@@ -11,7 +11,7 @@ import { ProjectTeam } from "@/components/ProjectTeam";
 import { FarmPhotos } from "@/components/FarmPhotos";
 import { greenFpo } from "@/components/Fpo";
 import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
-import { advisoryTermsPdf, divisions, foodRange, homeFaqs, photo, registrations, waLink, img } from "@/lib/site";
+import { advisoryTermsPdf, divisions, foodRange, homeFaqs, registrations, waLink, img } from "@/lib/site";
 import { advisorDivisions } from "@/lib/portal";
 
 /** The two packages you can buy, with what's in each and how the price adds up. */
@@ -226,7 +226,7 @@ export default function Home() {
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">About Us</h2>
             <p data-reveal className="mt-6 max-w-[60ch] text-lg">
               We make natural, organic food with no harmful chemicals. With{" "}
-              <strong className="text-forest">One Nation, One Price</strong>, good food costs the same for everyone, in
+              <strong className="text-forest">One Nation, One Price (Except Transport and Taxes)</strong>, good food costs the same for everyone, in
               India and abroad.
             </p>
             <p data-reveal className="mt-4 max-w-[60ch] text-stone">
@@ -241,7 +241,9 @@ export default function Home() {
               Can&apos;t register online? A participating local Christian church will help you. Our work is managed by Group 4S
               (Ex-Military Teams), for a fair and hunger-free society.
             </p>
-            <p data-reveal className="display mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Nation. One Price.</p>
+            <p data-reveal className="display mt-6 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">
+              One Nation. One Price. <span className="inline-block text-[0.75em]">(Except Transport and Taxes)</span>
+            </p>
             <dl data-reveal-stagger className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8">
               {[
                 ["4", "Ventures"],
@@ -527,7 +529,7 @@ export default function Home() {
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Questions people ask</h2>
             <div className="shadow-card mt-10 overflow-hidden rounded-[1.5rem] bg-forest text-paper">
               <div data-reveal="zoom" className="relative aspect-[16/10]">
-                <Image src={img(photo("1542601906990-b4d3fb778b09"), 800)} alt="Two cupped hands holding a young green plant" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+                <Image src={img("/images/site/need-an-answer.png", 800)} alt="Young children standing with empty cooking pots" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
               </div>
               <div className="p-7">
                 <p className="text-lg font-semibold">Need an answer today?</p>
@@ -546,9 +548,9 @@ export default function Home() {
       {/* Donate */}
       <section className="container-x py-20 md:py-28">
         <div className="shadow-card relative isolate overflow-hidden rounded-[2rem] bg-forest">
-          <Image src={img("/images/site/help-others.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/40 to-transparent" />
-          <div className="flex min-h-[32rem] flex-col justify-end p-8 md:p-14">
+          <Image src={img("/images/site/help-others.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-65" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/30 to-transparent" />
+          <div className="flex min-h-[32rem] flex-col justify-end p-8 md:p-14 [&_p]:[text-shadow:0_1px_12px_rgb(0_0_0/0.6)]">
             <p className="display text-[clamp(4.5rem,15vw,12rem)] leading-[0.82] text-paper">Help others</p>
             <p className="display mt-3 text-[clamp(1.6rem,3.5vw,2.6rem)] text-lime">For poor families</p>
             <div data-reveal className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 
 /** How we buy from FPO (Farmer Producer Organisations). */
 const terms: [string, string, string][] = [
-  ["Cost + 50%", "One Nation One Price", ""],
+  ["Cost + 50%", "One Nation One Price (Except Transport and Taxes)", ""],
   ["Food & Foods", "Eligible products", "Raw materials for our Food (Ready to Eat & Drink) products, and raw material for Foods (Ready to Cook). Each has its own tender, and both are only for Farmer Producer Organisations (FPO)."],
   ["LC", "Secure payment", "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms."],
 ];
 
 const why: [string, string][] = [
   ["Sell straight to us", "No middlemen between your farmers and our Food (Ready to Eat & Drink) & Foods (Ready to Cook) range, so more of the price stays with the people who grow it."],
-  ["One Nation One Price", "We sell at the same fair price in every state, so we buy steadily from farmers' groups across India."],
+  ["One Nation One Price (Except Transport and Taxes)", "We sell at the same fair price in every state, so we buy steadily from farmers' groups across India."],
   ["A fair margin", "The production cost plus a 50% profit margin for the producer, paid securely through a Letter of Credit (LC)."],
   ["New FPO (Farmer Producer Organisations) are welcome worldwide", "No tender experience needed: choose 'Fresher' when you register."],
   ["Help to grow organically", "Through AgriBOI: organic farming practices, farm inputs and seedlings, and the Wednesday Market for local produce."],
