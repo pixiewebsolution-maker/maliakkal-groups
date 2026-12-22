@@ -192,8 +192,8 @@ export default function Home() {
               ))}
             </ol>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/fpos#register" variant="light" plain><span>For registering your Farmer Producer Organisation (<span className="text-leaf">FPO</span>) click here</span></ButtonLink>
-              <ButtonLink href="/fpos" variant="light" plain>If you want details click here</ButtonLink>
+              {/* One button: the details and the sign-up form are both on the FPO page. */}
+              <ButtonLink href="/fpos" variant="light" plain><span>If you want details or for registering your Farmer Producer Organisation (<span className="text-leaf">FPO</span>) click here</span></ButtonLink>
             </div>
           </div>
           {/* On wide screens the four photos stack down the full height of the text, each still a wide landscape. */}

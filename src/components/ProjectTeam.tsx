@@ -15,17 +15,8 @@ export function ProjectTeam({ dark = false }: { dark?: boolean }) {
         const num = lead ? "bg-forest text-lime" : dark ? "bg-lime text-forest" : "bg-forest text-lime";
         return (
           <li key={t.org} className={`flex flex-col rounded-[1.5rem] p-6 md:p-7 ${card}`}>
-            <h3 className="display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight">
-              {/* The bracket and "worldwide" stay together on one line. */}
-              {t.org.includes(" (") ? (
-                <>
-                  {t.org.slice(0, t.org.indexOf(" ("))}{" "}
-                  <span className="sm:whitespace-nowrap">{t.org.slice(t.org.indexOf(" (") + 1)}</span>
-                </>
-              ) : (
-                t.org
-              )}
-            </h3>
+            {/* Sized so "Group 4S (Ex-Military Teams) worldwide" stays on one line on a computer. */}
+            <h3 className="display text-[clamp(1.5rem,2.2vw,1.9rem)] leading-tight text-balance">{t.org}</h3>
             <ol className="mt-4 space-y-2">
               {/* The partner's role comes first, as a point like the duties below it, all numbered. */}
               <li className="flex gap-2.5">

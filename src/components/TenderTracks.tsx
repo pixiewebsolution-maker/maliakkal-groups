@@ -126,11 +126,10 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                     </div>
                   ) : null}
                   <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
-                    {/* Both buttons look the same and open the same page: the tender, with its terms further down. */}
+                    {/* One button: applying, the terms and the details are all on the tender's own page. */}
                     <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"} plain>
-                      Click here to {t.cta.charAt(0).toLowerCase() + t.cta.slice(1)}
+                      <span>Click here to {t.cta.charAt(0).toLowerCase() + t.cta.slice(1)}, terms &amp; conditions and details</span>
                     </ButtonLink>
-                    <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "light" : "primary"}>Terms &amp; conditions and details</ButtonLink>
                   </div>
                 </div>
                 {extra}
