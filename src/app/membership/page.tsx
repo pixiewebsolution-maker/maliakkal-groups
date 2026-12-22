@@ -7,7 +7,7 @@ import { site, waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Membership Includes Share Investment",
   description:
-    "Individuals above 18 can become members of Maliakkal Groups by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share. Up to 45% annual profit share, subject to actual profits.",
+    "Individuals above 18 can become members of Maliakkal Groups by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share (Except Transport and Taxes). Up to 45% annual profit share, subject to actual profits.",
   alternates: { canonical: "/membership" },
 };
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const facts: [string, string, string][] = [
   ["Eligibility", "18+", "Individuals above 18 can become members."],
   ["Membership", "Shares", "Instead of a membership fee, members buy shares."],
-  ["Proposed share value", "1.24 paise to ₹1.24 lakh", "Per share."],
+  ["Proposed share value", "1.24 paise to ₹1.24 lakh", "Per share (Except Transport and Taxes)."],
   ["Shareholders", "1,24,000", "Up to 1,24,000 individuals can invest, with no limit on the number of shares each person buys."],
   ["Payment methods", "Cheque or digital", "Pay by cheque or by digital payment."],
   ["Annual profit share", "Up to 45%", "Subject to actual profits."],

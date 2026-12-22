@@ -100,7 +100,7 @@ export function FeeBreakdown() {
   const f = APPLICATION_FEE;
   return (
     <dl className="grid max-w-sm grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-forest">
-      <dt>Application fee</dt>
+      <dt>Application fee (Except Transport and Taxes)</dt>
       <dd className="text-right tabular-nums">{formatPaise(f.base)}</dd>
       <dt>GST ({f.gstRate}%)</dt>
       <dd className="text-right tabular-nums">{formatPaise(f.gst)}</dd>

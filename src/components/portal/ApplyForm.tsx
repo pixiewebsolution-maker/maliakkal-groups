@@ -36,7 +36,7 @@ export function ApplyForm({ tenderId, category, emdAmount, bgPercent, completion
       <input type="hidden" name="tenderId" value={tenderId} />
       <div className="rounded-[1.5rem] bg-water p-5 text-forest md:px-8">
         <p className="font-semibold">
-          Application fee: {formatPaise(APPLICATION_FEE.base)} + {APPLICATION_FEE.gstRate}% GST = {formatPaise(APPLICATION_FEE.total)}
+          Application fee: {formatPaise(APPLICATION_FEE.base)} (Except Transport and Taxes) + {APPLICATION_FEE.gstRate}% GST = {formatPaise(APPLICATION_FEE.total)}
         </p>
         <p className="mt-1 text-sm">
           {feeOnline

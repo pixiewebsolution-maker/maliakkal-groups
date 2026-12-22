@@ -9,7 +9,7 @@ import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
   description:
-    "Food (Ready to Eat & Drink): ₹24 each, individually packed in one kit for a complete meal, ₹148. Foods (Ready to Cook): dehydrated items, 1 kg each at ₹124, ₹524 for the full package. Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods.",
+    "Food (Ready to Eat & Drink): ₹24 each, individually packed in one kit for a complete meal, ₹148 (Except Transport and Taxes). Foods (Ready to Cook): dehydrated items, 1 kg each at ₹124, ₹524 for the full package (Except Transport and Taxes). Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods (Except Transport and Taxes).",
   alternates: { canonical: "/projects/food" },
 };
 
@@ -63,14 +63,14 @@ export default function FoodPage() {
     <>
       <PageHero
         title="Food (Ready to Eat & Drink) & Foods (Ready to Cook)"
-        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is ${rupees(f.itemPrice)} an item, for a complete meal. Foods (Ready to Cook) is dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)}, ${rupees(f.foods.price)} for the full package. Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)}, and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)}.`}
+        intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is ${rupees(f.itemPrice)} (Except Transport and Taxes) an item, for a complete meal. Foods (Ready to Cook) is dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)} (Except Transport and Taxes), ${rupees(f.foods.price)} for the full package (Except Transport and Taxes). Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)} (Except Transport and Taxes), and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)} (Except Transport and Taxes).`}
         image={photo("1589778655375-3e622a9fc91c")}
         alt="A thali of rice, flatbread and small bowls of curries"
       >
         <ButtonLink href={orderLink}>Order on WhatsApp</ButtonLink>
         <ButtonLink href="/projects/food-security" variant="outline">Global Food Security Mission</ButtonLink>
         <ButtonLink href="#bpl" variant="outline">
-          BPL families: {rupees(f.bplPrice)}
+          BPL families: {rupees(f.bplPrice)} (Except Transport and Taxes)
         </ButtonLink>
       </PageHero>
 
@@ -96,7 +96,7 @@ export default function FoodPage() {
             <p className="mt-1 text-lg font-semibold text-leaf">Website: food.maliakkalgroup.com</p>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-stone">
               Food (Ready to Eat & Drink) &amp; Foods (Ready to Cook) are given out in one kit. The Food kit has both food and drinks, enough for{" "}
-              <strong className="text-forest">a single meal</strong>. Each product costs {rupees(f.itemPrice)}, and every
+              <strong className="text-forest">a single meal</strong>. Each product costs {rupees(f.itemPrice)} (Except Transport and Taxes), and every
               one is retort packed, so it keeps without a fridge.
             </p>
             <p className="mt-4 flex max-w-[52ch] gap-2.5 font-semibold text-forest">
@@ -131,7 +131,9 @@ export default function FoodPage() {
           ))}
           <li className="flex flex-col justify-between rounded-[1.5rem] bg-forest p-6 text-paper">
             <div>
-              <h3 className="text-xl font-semibold text-lime">Price</h3>
+              <h3 className="text-xl font-semibold text-lime">
+                Price <span className="block text-base font-normal text-paper/85">(Except Transport and Taxes)</span>
+              </h3>
               <dl className="mt-3 divide-y divide-paper/15">
                 {priceRows.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4 py-2">
@@ -333,7 +335,8 @@ export default function FoodPage() {
           <div className="shadow-card rounded-[2rem] bg-forest p-8 text-paper md:p-10">
             <h2 data-reveal className="display text-4xl">For BPL families</h2>
             <p className="display mt-6 text-7xl text-lime">{rupees(f.bplPrice)}</p>
-            <p className="mt-2 text-lg">for the full Food (Ready to Eat & Drink) package</p>
+            <p className="mt-2 text-lg">(Except Transport and Taxes)</p>
+            <p className="text-lg">for the full Food (Ready to Eat & Drink) package</p>
             <ul className="mt-6 space-y-2.5">
               {bplBenefits.map((b) => (
                 <li key={b} className="flex gap-2.5 text-paper/85">

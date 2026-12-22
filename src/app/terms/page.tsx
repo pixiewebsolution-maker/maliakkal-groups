@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalContact, LegalPage, legalLink } from "@/components/LegalPage";
 import { site } from "@/lib/site";
-import { ADVISORY_FEE, FEE_TEXT } from "@/lib/portal";
+import { ADVISORY_FEE_TEXT, FEE_TEXT } from "@/lib/portal";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -114,6 +114,7 @@ export default function TermsPage() {
             <>
               <p>
                 All prices are in Indian Rupees (₹). Where GST applies, the price shown says whether it is included.
+                Food &amp; Foods prices are (Except Transport and Taxes).
                 We try to keep every price on the website correct; if a price is shown wrongly, we will tell you before
                 we accept your payment or order, and you can cancel.
               </p>
@@ -158,13 +159,13 @@ export default function TermsPage() {
           body: (
             <>
               <p>
-                Trust Advisory Board registration has a non-refundable fee of {ADVISORY_FEE}, paid on enrolment after we
+                Trust Advisory Board registration has a non-refundable fee of {ADVISORY_FEE_TEXT}, paid on enrolment after we
                 confirm your application. Registering or paying does not guarantee a position on the Board.
               </p>
               <p>
                 There is no charge to register a BPL family. Once we have checked your documents and approved the
-                registration, the family can buy the full Food (Ready to Eat &amp; Drink) package for ₹24 and the full
-                Foods (Ready to Cook) package for ₹124.
+                registration, the family can buy the full Food (Ready to Eat &amp; Drink) package for ₹24 (Except Transport and Taxes) and the full
+                Foods (Ready to Cook) package for ₹124 (Except Transport and Taxes).
               </p>
             </>
           ),

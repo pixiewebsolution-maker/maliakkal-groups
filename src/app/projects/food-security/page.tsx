@@ -18,7 +18,7 @@ const programmes = [
     name: "Food supply programme",
     objective:
       "To establish a large-scale processed food preservation and storage network, to support affordable food distribution to Below Poverty Line (BPL) families worldwide.",
-    text: "A proposed five-year food security initiative, supported by international donors, philanthropic organisations, CSR foundations and private-sector partners. The proposed selling price is ₹24 per food packet, subject to product specifications and cost feasibility for BPL families.",
+    text: "A proposed five-year food security initiative, supported by international donors, philanthropic organisations, CSR foundations and private-sector partners. The proposed selling price is ₹24 (Except Transport and Taxes) per food packet, subject to product specifications and cost feasibility for BPL families.",
   },
   {
     name: "Food material storage programme",
@@ -138,7 +138,7 @@ export default function FoodSecurityPage() {
           <div>
             <h2 className="display text-[clamp(2.4rem,5vw,4rem)]">Proposed food products</h2>
             <p className="mt-4 max-w-[46ch] text-lg text-paper/80">
-              The food supply programme will start with these products, at a proposed ₹24 a packet.
+              The food supply programme will start with these products, at a proposed ₹24 (Except Transport and Taxes) a packet.
             </p>
             <ol className="mt-8 space-y-3">
               {products.map((p, i) => (

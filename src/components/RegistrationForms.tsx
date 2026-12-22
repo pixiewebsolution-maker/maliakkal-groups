@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { submitAdvisor, submitBpl } from "@/lib/actions/registrations";
 import { FieldError, FormMessage, SelectField, SubmitButton, TextArea, TextField, inputClass } from "@/components/forms";
-import { ADVISORY_FEE, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, advisorDivisions, bplProofs } from "@/lib/portal";
+import { ADVISORY_FEE_TEXT, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, advisorDivisions, bplProofs } from "@/lib/portal";
 import type { FormState } from "@/lib/validation";
 
 const fileClass = `${inputClass} file:mr-4 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-paper`;
@@ -97,7 +97,7 @@ export function AdvisorForm() {
     return (
       <Done title="Registration sent" number={state.message}>
         We&apos;ll contact you within {REPLY_DAYS} days. Once we confirm your application, the non-refundable registration
-        fee of {ADVISORY_FEE} is paid online or by bank transfer.
+        fee of {ADVISORY_FEE_TEXT} is paid online or by bank transfer.
       </Done>
     );
   }
@@ -145,7 +145,7 @@ export function AdvisorForm() {
           <a href="#terms" className="font-semibold underline decoration-leaf underline-offset-4">
             Trust Advisory Board terms and conditions
           </a>{" "}
-          on this page, including the non-refundable registration fee of {ADVISORY_FEE}.
+          on this page, including the non-refundable registration fee of {ADVISORY_FEE_TEXT}.
         </Agree>
       </section>
 
@@ -164,7 +164,7 @@ export function BplForm() {
     return (
       <Done title="Family registered" number={state.message}>
         Our team will check your documents and call you within {REPLY_DAYS} days. Once your family is verified, you can
-        buy the full Food (Ready to Eat & Drink) package for ₹24.
+        buy the full Food (Ready to Eat & Drink) package for ₹24 (Except Transport and Taxes).
       </Done>
     );
   }
@@ -215,7 +215,7 @@ export function BplForm() {
         <TextField name="churchName" label="Christian church that helped you register" optional hint="If a participating local Christian church is helping you." defaultValue={v.churchName} error={e.churchName} />
         <TextArea name="notes" label="Anything we should know" optional rows={3} hint="For example, someone in the family who is ill, elderly or has a disability." defaultValue={v.notes} error={e.notes} />
         <Agree name="declaration" error={e.declaration}>
-          I confirm these details and documents are true. I understand the ₹24 support continues only while our team can
+          I confirm these details and documents are true. I understand the ₹24 (Except Transport and Taxes) support continues only while our team can
           verify the family&apos;s eligibility.
         </Agree>
       </section>

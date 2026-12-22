@@ -147,7 +147,7 @@ async function ApplyBox({ tenderId, refNo, category, open, opensOn }: { tenderId
   return (
     <>
       <p className="text-lg font-semibold">You can apply for this tender.</p>
-      <p className="mt-1 text-paper/80">Application fee: {formatPaise(APPLICATION_FEE.base)} + {APPLICATION_FEE.gstRate}% GST ({formatPaise(APPLICATION_FEE.total)}), paid online.</p>
+      <p className="mt-1 text-paper/80">Application fee: {formatPaise(APPLICATION_FEE.base)} (Except Transport and Taxes) + {APPLICATION_FEE.gstRate}% GST ({formatPaise(APPLICATION_FEE.total)}), paid online.</p>
       <p className="mt-2 text-paper/80">
         Read the{" "}
         <Link href={`${trackFor(category).href}#terms`} className="font-semibold text-paper underline decoration-lime underline-offset-4">

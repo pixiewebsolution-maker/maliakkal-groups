@@ -8,7 +8,7 @@ import { nextNumber } from "@/lib/server/numbers";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { clientInfo } from "@/lib/server/session";
 import { UploadError, isFile, saveUpload } from "@/lib/server/uploads";
-import { ADVISORY_FEE, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, bplProofs } from "@/lib/portal";
+import { ADVISORY_FEE_TEXT, MAX_UPLOAD_MB, REPLY_DAYS, advisorCategories, bplProofs } from "@/lib/portal";
 import { site } from "@/lib/site";
 import { advisorSchema, bplSchema, formToObject, zodErrors, type FormState } from "@/lib/validation";
 
@@ -90,7 +90,7 @@ export async function submitAdvisor(_prev: FormState, form: FormData): Promise<F
     await sendMail({
       to: v.email,
       subject: `Advisory Board registration received: ${registrationNo}`,
-      text: `Hello ${v.name},\n\nThank you for registering for the Trust Advisory Board. Your registration number is ${registrationNo}.\n\nOur team will contact you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce we confirm your application, the non-refundable registration fee of ${ADVISORY_FEE} is paid online or by bank transfer.`,
+      text: `Hello ${v.name},\n\nThank you for registering for the Trust Advisory Board. Your registration number is ${registrationNo}.\n\nOur team will contact you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce we confirm your application, the non-refundable registration fee of ${ADVISORY_FEE_TEXT} is paid online or by bank transfer.`,
     });
   }
   return { ok: true, message: registrationNo };
@@ -165,7 +165,7 @@ export async function submitBpl(_prev: FormState, form: FormData): Promise<FormS
     await sendMail({
       to: v.email,
       subject: `BPL family registration received: ${registrationNo}`,
-      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce your family is verified, you can buy the full Food (Ready to Eat & Drink) package for ₹24.`,
+      text: `Hello ${v.headName},\n\nWe have your family's registration. Your registration number is ${registrationNo}.\n\nOur team will check your documents and call you within ${REPLY_DAYS} days. Check the current stage any time: ${siteUrl()}/track\n\nOnce your family is verified, you can buy the full Food (Ready to Eat & Drink) package for ₹24 (Except Transport and Taxes).`,
     });
   }
   return { ok: true, message: registrationNo };

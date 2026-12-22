@@ -153,6 +153,8 @@ export function requiredDocuments(p: { applicantType?: string | null; gstNumber?
 
 /** Non-refundable Advisory Board registration fee, paid after we confirm the application. */
 export const ADVISORY_FEE = "₹2,024";
+/** The same fee inside a sentence, with the client's price note. */
+export const ADVISORY_FEE_TEXT = `${ADVISORY_FEE} (Except Transport and Taxes)`;
 
 export const advisorCategories = {
   legal: "Legal",
@@ -294,7 +296,7 @@ export const formatBytes = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math
 /* ------------------------------------------------------------ tender types */
 
 /** The tender application fee, as shown to vendors. */
-export const FEE_TEXT = "₹2,024 + 18% GST (₹2,388.32)";
+export const FEE_TEXT = "₹2,024 (Except Transport and Taxes) + 18% GST = ₹2,388.32";
 const LC_PAYMENT =
   "100% payment secured through an Inland Letter of Credit (LC) issued by our bank, subject to the agreed banking terms.";
 const FEE_TERM: [string, string] = [
@@ -355,7 +357,7 @@ export const tenderTracks = {
     benefits: [
       "If you produce under our supervision and control, we give you the organic pesticides, technology, machinery and fertilisers you need, on approved requests.",
       "We buy your products at the verified production cost plus a 50% profit margin.",
-      "Anyone who wants to take part in the projects can invest in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share.",
+      "Anyone who wants to take part in the projects can invest in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share (Except Transport and Taxes).",
       "If you don't have a project yet, we will offer you a suitable one.",
       "Food (Ready to Eat & Drink) & Foods (Ready to Cook) are the projects running now.",
       "Every manufacturing unit is watched by CCTV cameras.",

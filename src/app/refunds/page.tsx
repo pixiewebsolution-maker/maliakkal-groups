@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalContact, LegalPage, legalLink } from "@/components/LegalPage";
 import { site } from "@/lib/site";
-import { ADVISORY_FEE, FEE_TEXT } from "@/lib/portal";
+import { ADVISORY_FEE_TEXT, FEE_TEXT } from "@/lib/portal";
 
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy",
@@ -36,11 +36,11 @@ export default function RefundsPage() {
                 </thead>
                 <tbody className="divide-y divide-line align-top">
                   <tr>
-                    <th scope="row" className="py-3 pr-4 font-semibold text-forest">Tender application fee ({FEE_TEXT})</th>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-forest">Tender application fee: {FEE_TEXT}</th>
                     <td className="py-3">No, once the application is submitted. Duplicate or failed payments are refunded.</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="py-3 pr-4 font-semibold text-forest">Advisory Board registration ({ADVISORY_FEE})</th>
+                    <th scope="row" className="py-3 pr-4 font-semibold text-forest">Advisory Board registration: {ADVISORY_FEE_TEXT}</th>
                     <td className="py-3">No. Duplicate or failed payments are refunded.</td>
                   </tr>
                   <tr>
@@ -76,7 +76,7 @@ export default function RefundsPage() {
           title: "Advisory Board registration fee",
           body: (
             <p>
-              The Advisory Board registration fee of {ADVISORY_FEE} is paid only after we confirm your application, and
+              The Advisory Board registration fee of {ADVISORY_FEE_TEXT} is paid only after we confirm your application, and
               it is not refunded.
             </p>
           ),

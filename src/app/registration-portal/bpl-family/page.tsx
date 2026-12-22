@@ -7,7 +7,7 @@ import { bplBenefits, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "BPL family registration",
-  description: "Families below the poverty line can register for meals and essential food products at ₹24, for life, once their documents are verified.",
+  description: "Families below the poverty line can register for meals and essential food products at ₹24 (Except Transport and Taxes), for life, once their documents are verified.",
   alternates: { canonical: "/registration-portal/bpl-family" },
 };
 
@@ -22,7 +22,7 @@ export default function BplFamilyPage() {
     <>
       <SimpleHero
         title="BPL family registration"
-        intro="Families below the poverty line can buy the full Food (Ready to Eat & Drink) package for just ₹24. Register online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives. Once we've verified your documents, the support continues for life."
+        intro="Families below the poverty line can buy the full Food (Ready to Eat & Drink) package for just ₹24 (Except Transport and Taxes). Register online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives. Once we've verified your documents, the support continues for life."
       />
 
       <section className="container-x grid gap-10 pb-20 md:pb-28 lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)] lg:gap-14">
@@ -31,7 +31,7 @@ export default function BplFamilyPage() {
           <div className="rounded-[1.5rem] bg-forest p-7 text-paper">
             <p className="text-paper/75">After verification</p>
             <p className="display mt-1 text-5xl text-lime">₹24</p>
-            <p className="mt-1 text-sm text-paper/75">for the full Food (Ready to Eat & Drink) package.</p>
+            <p className="mt-1 text-sm text-paper/75">(Except Transport and Taxes) for the full Food (Ready to Eat & Drink) package.</p>
             <ul className="mt-5 space-y-2 border-t border-paper/15 pt-5 text-sm">
               {bplBenefits.map((b) => (
                 <li key={b} className="flex gap-2.5">

@@ -186,7 +186,7 @@ export const divisions: Division[] = [
     org: "Maliakkal Foundation",
     summary: "Public charitable trust, NGO (under construction), serving the deserving community with drinking water, food and livelihood.",
     body: "A public charitable trust and NGO, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation, it directs donations to where they are needed most.",
-    points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 for BPL families"],
+    points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 (Except Transport and Taxes) for BPL families"],
     image: photo("1488521787991-ed7bbaae773c"),
     alt: "A group of smiling children posing together",
   },
@@ -208,7 +208,7 @@ export const sectors = [
     name: "Food",
     web: "food.maliakkalgroup.com",
     kind: "(Ready to Eat & Drink)",
-    text: "₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
+    text: "₹24 (Except Transport and Taxes) each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed, with a proposed shelf life of 5 to 25 years.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-range-packs.jpg",
     alt: "The Food (Ready to Eat & Drink) packs: immunity tea, herbal black coffee, noodles, vegetable pickle and dehydrated mixed fruits, each ₹24",
@@ -217,7 +217,7 @@ export const sectors = [
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "(Ready to Cook)",
-    text: "Dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
+    text: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
@@ -247,7 +247,7 @@ export const projects = [
   {
     slug: "food",
     name: "Food (Ready to Eat & Drink)",
-    short: "₹24 each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
+    short: "₹24 (Except Transport and Taxes) each: herbal immunity tea, herbal black coffee (made from dried jackfruit seeds), noodles, pickle and dehydrated mixed fruits. Retort packed.",
     href: "/projects/food#ready-to-eat",
     image: "/images/site/food-range-packs.jpg",
     fit: "contain",
@@ -256,7 +256,7 @@ export const projects = [
   {
     slug: "foods",
     name: "Foods (Ready to Cook)",
-    short: "Dehydrated items, 1 kg each at ₹124: mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 for the full package, ₹124 for registered BPL families. Retort packed.",
+    short: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     fit: "contain",
@@ -301,9 +301,9 @@ export const projects = [
 /** Share investment, shown on the home page, the membership page and the Power page. */
 export const shares = {
   value: "1.24 paise to ₹1.24 lakh",
-  text: "The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share.",
+  text: "The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share (Except Transport and Taxes).",
   facts: [
-    ["Proposed share value", "1.24 paise to ₹1.24 lakh per share"],
+    ["Proposed share value", "1.24 paise to ₹1.24 lakh per share (Except Transport and Taxes)"],
     ["Who can invest", "Individuals above 18"],
     ["Annual profit share", "Up to 45%, subject to actual profits"],
     ["How to pay", "Cheque or digital payment"],
@@ -378,7 +378,7 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹148.", href: "/projects/food" },
+  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹148 (Except Transport and Taxes).", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
@@ -438,7 +438,7 @@ export const foodRange = {
     "Retort packed, with a proposed shelf life of 5 to 25 years",
     "Fully organic, natural and chemical-free",
     "One Nation One Price (Except Transport and Taxes): the same price worldwide",
-    "₹24 for the whole package for registered BPL families",
+    "₹24 (Except Transport and Taxes) for the whole package for registered BPL families",
   ],
   /** Herbal immunity tea: every ingredient and its share of the blend. Adds up to 100%. */
   teaIngredients: [
@@ -509,25 +509,25 @@ export const foodRange = {
   /** Foods (Ready to Cook): four items, 1 kg each. */
   foodsDescription: "Dehydrated items produced by Farmer Producer Organisations (FPO): mixed millets and pulses, mixed rice, vegetables and fruits. All are dehydrated and packed using suitable retort packaging technology to preserve their quality.",
   foodsDetails: [
-    ["Price per item", "₹124"],
+    ["Price per item", "₹124 (Except Transport and Taxes)"],
     ["Net weight per item", "1 kg"],
-    ["Full package (every item)", "₹524"],
-    ["Registered BPL families", "₹124 for the full package"],
+    ["Full package (every item)", "₹524 (Except Transport and Taxes)"],
+    ["Registered BPL families", "₹124 (Except Transport and Taxes) for the full package"],
     ["Product type", "Ready to cook"],
     ["Packaging", "Retort packaging"],
   ] as [string, string][],
   readyToCook: [
-    { name: "Mixed millets & pulses", text: "Dehydrated. 1 kg, ₹124.", image: "/images/site/foods-pack-millets.jpg", alt: "The Foods (Ready to Cook) Mixed Millets & Pulses pack: 1 kg, ₹124" },
-    { name: "Mixed dehydrated rice", text: "Including black rice and Rakthashali. 1 kg, ₹124.", image: "/images/site/foods-pack-rice.jpg", alt: "The Foods (Ready to Cook) Mixed Rice pack, with black rice and Rakthashali: 1 kg, ₹124" },
-    { name: "Dehydrated vegetables", text: "1 kg, ₹124.", image: "/images/site/foods-pack-vegetables.jpg", alt: "The Foods (Ready to Cook) Dehydrated Vegetables pack: 1 kg, ₹124" },
-    { name: "Dehydrated fruits", text: "1 kg, ₹124.", image: "/images/site/foods-pack-fruits.jpg", alt: "The Foods (Ready to Cook) Dehydrated Fruits pack: 1 kg, ₹124" },
+    { name: "Mixed millets & pulses", text: "Dehydrated. 1 kg, ₹124 (Except Transport and Taxes).", image: "/images/site/foods-pack-millets.jpg", alt: "The Foods (Ready to Cook) Mixed Millets & Pulses pack: 1 kg, ₹124" },
+    { name: "Mixed dehydrated rice", text: "Including black rice and Rakthashali. 1 kg, ₹124 (Except Transport and Taxes).", image: "/images/site/foods-pack-rice.jpg", alt: "The Foods (Ready to Cook) Mixed Rice pack, with black rice and Rakthashali: 1 kg, ₹124" },
+    { name: "Dehydrated vegetables", text: "1 kg, ₹124 (Except Transport and Taxes).", image: "/images/site/foods-pack-vegetables.jpg", alt: "The Foods (Ready to Cook) Dehydrated Vegetables pack: 1 kg, ₹124" },
+    { name: "Dehydrated fruits", text: "1 kg, ₹124 (Except Transport and Taxes).", image: "/images/site/foods-pack-fruits.jpg", alt: "The Foods (Ready to Cook) Dehydrated Fruits pack: 1 kg, ₹124" },
   ],
 };
 
 /** What registered BPL families get, and the rules. */
 export const bplBenefits = [
-  "The full Food (Ready to Eat & Drink) package for ₹24",
-  "The full Foods (Ready to Cook) package for ₹124",
+  "The full Food (Ready to Eat & Drink) package for ₹24 (Except Transport and Taxes)",
+  "The full Foods (Ready to Cook) package for ₹124 (Except Transport and Taxes)",
   "Registration is needed to get this price",
   "Send valid BPL documents when you register",
   "Packages are given based on the number of family members registered",
@@ -640,11 +640,11 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "The full package, with every Food product in one kit, is ₹148, the same price everywhere: One Nation One Price (Except Transport and Taxes). Registered BPL families pay just ₹24 for the whole package.",
+    a: "The full package, with every Food product in one kit, is ₹148 (Except Transport and Taxes), the same price everywhere: One Nation One Price (Except Transport and Taxes). Registered BPL families pay just ₹24 (Except Transport and Taxes) for the whole package.",
   },
   {
-    q: "How do BPL families get the package for ₹24?",
-    a: `Register your family online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24. Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
+    q: "How do BPL families get the package for ₹24 (Except Transport and Taxes)?",
+    a: `Register your family online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives, with valid documents such as your BPL ration card. Registration is required. Once we've checked the documents, you can buy the full package for ₹24 (Except Transport and Taxes). Packages are given based on the number of family members registered. Questions? Call or WhatsApp ${PHONE}.`,
   },
   {
     q: "How long does the food keep?",
@@ -698,7 +698,7 @@ export const moreFaqs = {
     },
     {
       q: "Are registration fees refundable?",
-      a: "No. Registration fees, such as ₹2,024 for the Advisory Board, are not refundable.",
+      a: "No. Registration fees, such as ₹2,024 (Except Transport and Taxes) for the Advisory Board, are not refundable.",
     },
   ],
 

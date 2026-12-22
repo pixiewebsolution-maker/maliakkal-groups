@@ -31,7 +31,7 @@ export default function PowerPage() {
             <HandCoins className="h-8 w-8 text-lime" aria-hidden />
             <h2 className="display mt-4 text-4xl">Investor shares</h2>
             <p className="mt-3 text-paper/80">
-              Take part in the Power project by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share. The share terms
+              Take part in the Power project by investing in shares. The proposed share value ranges from 1.24 paise to ₹1.24 lakh per share (Except Transport and Taxes). The share terms
               are being finalised, so tell us you&apos;re interested and we&apos;ll contact you as soon as they&apos;re ready.
             </p>
             <div className="mt-auto flex flex-wrap gap-3 pt-8">

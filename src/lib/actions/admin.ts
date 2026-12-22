@@ -11,7 +11,7 @@ import { nextNumber } from "@/lib/server/numbers";
 import { storage } from "@/lib/server/storage";
 import { UploadError, isFile, saveUpload } from "@/lib/server/uploads";
 import { announceTender } from "@/lib/server/tender-publish";
-import { ADVISORY_FEE, applicationStatuses, complaintStatuses, contactChannels, registrationStatuses, requestStatuses, type ContactChannel } from "@/lib/portal";
+import { ADVISORY_FEE_TEXT, applicationStatuses, complaintStatuses, contactChannels, registrationStatuses, requestStatuses, type ContactChannel } from "@/lib/portal";
 import { formToObject, tenderSchema, zodErrors, type FormState } from "@/lib/validation";
 
 const uuidOk = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
@@ -329,8 +329,8 @@ export async function setRequestStatus(_prev: FormState, form: FormData): Promis
       status === "rejected"
         ? `We're sorry, your ${what} ${row.no} was not approved. Call us if you'd like to know more.`
         : kind === "advisor"
-          ? `Your ${what} ${row.no} is approved. Our team will contact you about paying the non-refundable registration fee of ${ADVISORY_FEE} and your role on the board.`
-          : `Your ${what} ${row.no} is approved. Your family can now buy the full Food (Ready to Eat & Drink) package for ₹24. Quote your registration number when you order.`;
+          ? `Your ${what} ${row.no} is approved. Our team will contact you about paying the non-refundable registration fee of ${ADVISORY_FEE_TEXT} and your role on the board.`
+          : `Your ${what} ${row.no} is approved. Your family can now buy the full Food (Ready to Eat & Drink) package for ₹24 (Except Transport and Taxes). Quote your registration number when you order.`;
     emailed = await sendMail({ to: row.email, subject: `Your ${what} ${row.no}: ${label}`, text: `Hello ${row.name},
 
 ${next}` });

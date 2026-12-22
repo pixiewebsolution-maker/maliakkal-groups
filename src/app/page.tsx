@@ -120,7 +120,7 @@ export default function Home() {
           <span className="block">Food is ready to eat and drink.</span>
           Foods is ready to cook. We also make clean alkaline drinking water from the air, purified by oxidation
           cleaning, and power. Our aim is one complete meal for everyone, especially poor families, who get the full
-          Food (Ready to Eat &amp; Drink) package for just ₹24.
+          Food (Ready to Eat &amp; Drink) package for just ₹24 (Except Transport and Taxes).
         </p>
         <div className="rise-2 lg:col-span-2">
           <div className="flex flex-wrap items-center gap-3">
@@ -304,6 +304,9 @@ export default function Home() {
                 <p className="mt-3 text-center text-sm text-stone">Tap the picture to see it full size.</p>
                 {/* The price worked out as a sum: packs + packing materials = the full kit. */}
                 <div className="mt-6 rounded-[1.5rem] bg-forest p-5 text-paper sm:p-6">
+                  <p className="mb-3 font-semibold text-paper">
+                    Price <span className="font-normal text-paper/85">(Except Transport and Taxes)</span>
+                  </p>
                   <dl className="grid max-w-md grid-cols-[1.5rem_1fr_auto] items-baseline gap-x-2 gap-y-1.5 text-paper/85">
                     {p.sum.map(([k, v], n) => (
                       <div key={k} className="contents">
@@ -315,7 +318,9 @@ export default function Home() {
                     <span aria-hidden className="col-span-3 my-1.5 border-t border-paper/30" />
                     <div className="contents">
                       <span aria-hidden className="text-lg font-semibold text-lime">=</span>
-                      <dt className="font-semibold text-paper">Full kit total</dt>
+                      <dt className="font-semibold text-paper">
+                        Full kit total <span className="block text-sm font-normal text-paper/85">(Except Transport and Taxes)</span>
+                      </dt>
                       <dd className="display text-right text-4xl leading-none text-lime sm:text-5xl">₹{p.price}</dd>
                     </div>
                   </dl>
@@ -323,12 +328,12 @@ export default function Home() {
                     Or buy any single item for <strong className="text-paper">₹{p.itemPrice}</strong> (Except Transport and Taxes).
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3 border-t border-paper/15 pt-5">
-                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price}.`)} variant="light">Purchase, ₹{p.price}</ButtonLink>
-                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price} and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
+                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price} (Except Transport and Taxes).`)} variant="light">Purchase, ₹{p.price} (Except Transport and Taxes)</ButtonLink>
+                    <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price} (Except Transport and Taxes) and donate it to a family in need.`)} variant="donate">Buy &amp; donate</ButtonLink>
                   </div>
                 </div>
                 <p className="mt-4 text-stone">
-                  Registered BPL families pay <strong className="text-forest">₹{p.bplPrice}</strong> for the full kit.
+                  Registered BPL families pay <strong className="text-forest">₹{p.bplPrice}</strong> (Except Transport and Taxes) for the full kit.
                 </p>
               </div>
               <div className="flex flex-col p-7 md:p-10">
@@ -340,7 +345,7 @@ export default function Home() {
                 {p.life ? <p className="mt-1 font-semibold text-forest">{p.life}</p> : null}
                 <p className="mt-3 text-lg text-forest">{p.plain}</p>
                 <p className="mt-1 text-stone">
-                  Buy the full kit, or any single item for <strong className="text-forest">₹{p.itemPrice}</strong>.
+                  Buy the full kit, or any single item for <strong className="text-forest">₹{p.itemPrice}</strong> (Except Transport and Taxes).
                 </p>
                 <div className={`mt-6 grid gap-6 ${p.groups.length > 1 ? "xl:grid-cols-2" : ""}`}>
                   {p.groups.map((g, gi) => {
@@ -359,12 +364,12 @@ export default function Home() {
                               <span className="block font-semibold text-forest">{i.name}</span>
                               <span className="text-stone">{i.text}</span>
                               <a
-                                href={waLink(`Hello, I would like to buy one ${i.name} (${p.name} ${p.kind}) for ₹${p.itemPrice}.`)}
+                                href={waLink(`Hello, I would like to buy one ${i.name} (${p.name} ${p.kind}) for ₹${p.itemPrice} (Except Transport and Taxes).`)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="mt-1 block w-fit font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 hover:text-leaf"
                               >
-                                Buy this item, ₹{p.itemPrice}
+                                Buy this item, ₹{p.itemPrice} (Except Transport and Taxes)
                               </a>
                             </span>
                           </li>
@@ -457,7 +462,7 @@ export default function Home() {
             <ol data-reveal-stagger className="mt-10 space-y-6">
               {[
                 ["Choose how to take part", "Tender registration, the Advisory Board, a BPL family, or share investment."],
-                ["Pay the Fee for Tenders", "₹2,024 + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024, after we confirm."],
+                ["Pay the Fee for Tenders", "₹2,024 (Except Transport and Taxes) + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024 (Except Transport and Taxes), after we confirm."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-5">
                   <span className="display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-lime text-2xl text-forest">{i + 1}</span>
@@ -476,7 +481,9 @@ export default function Home() {
               <li key={r.name} className="rounded-[1.5rem] border border-line bg-paper-2 p-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="display text-3xl text-forest">{r.name}</h3>
-                  <p className="display text-3xl text-leaf">{r.fee}</p>
+                  <p className="display text-3xl text-leaf">
+                    {r.fee} <span className="inline-block text-base">(Except Transport and Taxes)</span>
+                  </p>
                 </div>
                 <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
                 <p className="mt-2 text-sm text-stone/80">{r.note}</p>
@@ -507,7 +514,9 @@ export default function Home() {
                 <Link href={r.href} className="lift group block rounded-[1.5rem] border border-line bg-paper-2 p-7 hover:border-leaf/50">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="display text-3xl text-forest group-hover:text-leaf">{r.name}</h3>
-                    {r.fee ? <p className="display text-3xl text-leaf">{r.fee}</p> : null}
+                    {r.fee ? <p className="display text-3xl text-leaf">
+                    {r.fee} <span className="inline-block text-base">(Except Transport and Taxes)</span>
+                  </p> : null}
                   </div>
                   <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
                   {r.fee ? <p className="mt-2 text-sm text-stone/80">{r.note}</p> : null}

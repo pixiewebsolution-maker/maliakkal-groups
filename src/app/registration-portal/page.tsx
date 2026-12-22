@@ -118,6 +118,7 @@ export default function RegistrationPortalPage() {
                 {r.fee ? (
                   <>
                     <p className="display mt-4 text-5xl text-leaf">{r.fee}</p>
+                    <p className="mt-1 font-semibold text-leaf">(Except Transport and Taxes)</p>
                     <p className="mt-1 text-sm text-stone">{r.note}</p>
                   </>
                 ) : null}

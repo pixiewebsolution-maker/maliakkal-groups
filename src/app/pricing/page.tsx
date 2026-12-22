@@ -12,15 +12,17 @@ export const metadata: Metadata = {
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** A two-column price table: what you pay for, and the price. */
-function PriceTable({ rows }: { rows: [string, string][] }) {
+/** A two-column price table: what you pay for, and the price. `note` goes in brackets beside the word Price. */
+function PriceTable({ rows, note }: { rows: [string, string][]; note?: string }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-base">
         <thead>
           <tr className="border-b-2 border-forest/30 text-forest">
             <th scope="col" className="py-2 pr-4 font-semibold">Item</th>
-            <th scope="col" className="py-2 text-right font-semibold">Price</th>
+            <th scope="col" className="py-2 text-right font-semibold">
+              Price{note ? <span className="block text-sm font-normal text-stone sm:ml-1 sm:inline">{note}</span> : null}
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line align-top">
@@ -59,6 +61,7 @@ export default function PricingPage() {
                 drink: herbal immunity tea and herbal black coffee (made from dried jackfruit seeds).
               </p>
               <PriceTable
+                note="(Except Transport and Taxes)"
                 rows={[
                   ["Each product (MRP)", rupees(foodRange.itemPrice)],
                   [`${foodRange.readyToEat.length} packs × ${rupees(foodRange.itemPrice)}`, rupees(foodRange.itemPrice * 5)],
@@ -79,6 +82,7 @@ export default function PricingPage() {
                 Rakthashali), vegetables and fruits.
               </p>
               <PriceTable
+                note="(Except Transport and Taxes)"
                 rows={[
                   [`Each item (${foods.weight})`, rupees(foods.itemPrice)],
                   [`${foodRange.readyToCook.length} packs × ${rupees(foods.itemPrice)}`, rupees(foods.itemPrice * 4)],
@@ -97,7 +101,7 @@ export default function PricingPage() {
               <p>Paid online for each tender application.</p>
               <PriceTable
                 rows={[
-                  ["Application fee", formatPaise(fee.base)],
+                  ["Application fee (Except Transport and Taxes)", formatPaise(fee.base)],
                   [`GST (${fee.gstRate}%)`, formatPaise(fee.gst)],
                   ["Total for each application", formatPaise(fee.total)],
                 ]}
@@ -110,7 +114,7 @@ export default function PricingPage() {
           body: (
             <PriceTable
               rows={[
-                ["Trust Advisory Board registration (paid on enrolment)", ADVISORY_FEE],
+                ["Trust Advisory Board registration, paid on enrolment (Except Transport and Taxes)", ADVISORY_FEE],
                 ["BPL family registration", "No charge"],
                 ["Vendor registration on the tender portal", "No charge"],
               ]}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SimpleHero } from "@/components/SimpleHero";
 import { AdvisorForm } from "@/components/RegistrationForms";
-import { ADVISORY_FEE, REPLY_DAYS, advisorCategories } from "@/lib/portal";
+import { ADVISORY_FEE, ADVISORY_FEE_TEXT, REPLY_DAYS, advisorCategories } from "@/lib/portal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ const terms: [string, string][] = [
   ["No approval or signing authority", "Members cannot approve, sign or commit the Trust to any contract, agreement, transaction, expense, appointment or other legal or financial obligation."],
   ["Suggestions and guidance", "Members may propose ideas, give strategic guidance, find opportunities and share information and resources. The Trust considers them at its discretion."],
   ["Reviews and discussions", "Members may be invited to review plans, projects, proposals and policies. Taking part is advisory and is never final approval."],
-  ["Registration fee", `A non-refundable registration fee of ${ADVISORY_FEE} is paid on enrolment. It does not guarantee any job, payment, financial benefit, ownership, position or decision-making authority.`],
+  ["Registration fee", `A non-refundable registration fee of ${ADVISORY_FEE_TEXT} is paid on enrolment. It does not guarantee any job, payment, financial benefit, ownership, position or decision-making authority.`],
   ["The fee is never refunded", "Not on resignation, withdrawal, termination, removal, suspension or any other end of membership, whatever the reason."],
   ["Leaving the board", "The Trust may end, suspend or remove a membership when it considers it necessary, and will tell the member. A member may resign at any time by telling the Trust, with no notice period."],
   ["After membership ends", "The former member must no longer present themselves as a member or representative of the Trust Advisory Board, and has no further rights from membership."],
@@ -49,6 +49,7 @@ export default function AdvisoryBoardPage() {
           <div className="rounded-[1.5rem] bg-forest p-7 text-paper">
             <p className="text-paper/75">Registration fee</p>
             <p className="display mt-1 text-5xl text-lime">{ADVISORY_FEE}</p>
+            <p className="mt-1">(Except Transport and Taxes)</p>
             <p className="mt-1 text-sm text-paper/75">Non-refundable. Paid online or by bank transfer after we confirm your application.</p>
           </div>
           <div className="rounded-[1.5rem] border border-line bg-paper-2 p-7">
