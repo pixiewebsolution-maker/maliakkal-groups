@@ -546,7 +546,7 @@ export default function Home() {
       {/* Donate */}
       <section className="container-x py-20 md:py-28">
         <div className="shadow-card relative isolate overflow-hidden rounded-[2rem] bg-forest">
-          <Image src={img(photo("1488521787991-ed7bbaae773c"), 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+          <Image src={img("/images/site/help-others.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/40 to-transparent" />
           <div className="flex min-h-[32rem] flex-col justify-end p-8 md:p-14">
             <p className="display text-[clamp(4.5rem,15vw,12rem)] leading-[0.82] text-paper">Help others</p>
