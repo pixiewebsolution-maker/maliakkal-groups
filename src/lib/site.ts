@@ -93,8 +93,8 @@ export const nav: NavLink[] = [
     /** A drop-down: registration first, then each tender on its own page. */
     children: [
       { href: "/registration-portal", label: "Tender registration" },
-      { href: "/tenders/fpo", label: "Tender for Food (FPO)" },
-      { href: "/tenders/foods-raw-materials", label: "Tender for Foods (FPO)" },
+      { href: "/tenders/fpo", label: "Tender for Food (Only FPO)" },
+      { href: "/tenders/foods-raw-materials", label: "Tender for Foods (Only FPO)" },
       { href: "/tenders/power", label: "Tender for Power (Renewable Energy)" },
       { href: "/tenders/water", label: "Tender for Water (Water from Air)" },
       { href: "/tenders", label: "All tenders" },

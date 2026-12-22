@@ -334,9 +334,9 @@ export const foodProducts = [
 export const tenderTracks = {
   fpo: {
     key: "fpo",
-    name: "Tender for Food (FPO)",
+    name: "Tender for Food (Only FPO)",
     /** A second line under the name, so the bracket stays short. */
-    sub: "Ready to Eat & Drink. Drinks for immunity: tea and black coffee.",
+    sub: "Ready to Eat & Drink retort packed food products. Drinks for immunity: tea and black coffee.",
     /** A second short line under the name. */
     life: "Long Shelf Life",
     short: "Food (FPO) tenders",
@@ -383,7 +383,7 @@ export const tenderTracks = {
   },
   foods: {
     key: "foods",
-    name: "Tender for Foods (FPO)",
+    name: "Tender for Foods (Only FPO)",
     sub: "Raw Material for Foods (Ready to Cook).",
     short: "Foods (FPO) tenders",
     cta: "Apply for Foods tenders",
@@ -417,12 +417,13 @@ export const tenderTracks = {
     href: "/tenders/power",
     categories: ["fuel_energy"] as ProductCategory[],
     intro:
-      "For companies, firms and contractors who can supply, install and maintain electricity for our projects: solar, wind, battery generators such as the E-Generator, and energy storage.",
+      "Only for FPO (Farmer Producer Organisations) that can supply, install and maintain electricity for our projects: solar, wind, battery generators such as the E-Generator, and energy storage.",
     points: [
+      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
       ["Items required", "Renewable energy from sun and wind, and battery storage."],
     ] as [string, string][],
     terms: [
-      ["Who can apply", "Companies, firms, contractors and individuals registered as vendors, who can supply, install or maintain electricity generation and storage."],
+      ["Who can apply", "Only registered FPO (Farmer Producer Organisations), including new FPO, who can supply, install or maintain electricity generation and storage."],
       ["PAN and GST", "You need a PAN to apply, and a valid GST registration where the law requires one."],
       ["What the work covers", "Each tender says what is needed: supply, installation, testing, training, maintenance, or a mix of these."],
       ["Price", "Quote a firm price that includes taxes, transport and installation where they apply, unless the tender says otherwise. Your price must stay valid for the time stated in the tender."],
@@ -444,12 +445,13 @@ export const tenderTracks = {
     href: "/tenders/water",
     categories: ["water"] as ProductCategory[],
     intro:
-      "For companies, firms and contractors who can supply, install and maintain what our water project needs: atmospheric water generators (AWG), water purification, and bottling.",
+      "Only for FPO (Farmer Producer Organisations) that can supply, install and maintain what our water project needs: atmospheric water generators (AWG), water purification, and bottling.",
     points: [
+      ["Who can apply", "Only FPO (Farmer Producer Organisations)."],
       ["Items required", "AWG machines that make drinking water from air, and water purification and bottling."],
     ] as [string, string][],
     terms: [
-      ["Who can apply", "Companies, firms, contractors and individuals registered as vendors, who can supply, install or maintain drinking water machines, purification or bottling."],
+      ["Who can apply", "Only registered FPO (Farmer Producer Organisations), including new FPO, who can supply, install or maintain drinking water machines, purification or bottling."],
       ["PAN and GST", "You need a PAN to apply, and a valid GST registration where the law requires one."],
       ["What the work covers", "Each tender says what is needed: supply, installation, testing, training, maintenance, or a mix of these."],
       ["Price", "Quote a firm price that includes taxes, transport and installation where they apply, unless the tender says otherwise. Your price must stay valid for the time stated in the tender."],

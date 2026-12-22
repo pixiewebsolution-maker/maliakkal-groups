@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "./Button";
+import { greenFpo } from "./Fpo";
 import { PackGallery } from "./PackGallery";
 import { FEE_TEXT, tenderTracks, type TenderTrack } from "@/lib/portal";
 import { foodRange } from "@/lib/site";
@@ -13,21 +14,28 @@ const packsFor: Partial<Record<TenderTrack["key"], { packs: { name: string; imag
 };
 
 const looks: Record<TenderTrack["key"], { card: string; title: string; bracket: string; tick: string; text: string; num: string; dark: boolean }> = {
-  fpo: { card: "bg-forest text-paper", title: "text-lime", bracket: "text-paper/80", tick: "text-lime", text: "text-paper/85", num: "bg-lime text-forest", dark: true },
-  foods: { card: "bg-paper-2 text-forest ring-1 ring-line", title: "text-forest", bracket: "text-saffron-2", tick: "text-leaf", text: "text-stone", num: "bg-forest text-lime", dark: false },
+  fpo: { card: "bg-forest text-paper", title: "text-lime", bracket: "text-lime", tick: "text-lime", text: "text-paper/85", num: "bg-lime text-forest", dark: true },
+  foods: { card: "bg-paper-2 text-forest ring-1 ring-line", title: "text-forest", bracket: "text-leaf", tick: "text-leaf", text: "text-stone", num: "bg-forest text-lime", dark: false },
   power: { card: "bg-saffron/10 text-forest ring-1 ring-saffron/25", title: "text-forest", bracket: "text-saffron-2", tick: "text-saffron-2", text: "text-stone", num: "bg-forest text-lime", dark: false },
   water: { card: "bg-water text-forest", title: "text-forest", bracket: "text-leaf", tick: "text-leaf", text: "text-stone", num: "bg-forest text-lime", dark: false },
   others: { card: "bg-lime/30 text-forest", title: "text-forest", bracket: "text-leaf", tick: "text-leaf", text: "text-stone", num: "bg-forest text-lime", dark: false },
 };
 
-/** A tender's name with its bracket, e.g. "(FPO)", set smaller so the main words lead. With `stacked`, a long bracket gets its own line; a short one, such as "(FPO)", always stays beside the name. */
+/** An extra line on the small cards for the other tenders. */
+const restNote: Partial<Record<TenderTrack["key"], { text: string; className: string }>> = {
+  power: { text: "(Only FPO)", className: "text-[0.7em] text-leaf" },
+  water: { text: "(Only FPO)", className: "text-[0.7em] text-leaf" },
+  others: { text: "(Except Power & Water and Food & Foods)", className: "text-[0.7em] text-leaf" },
+};
+
+/** A tender's name with its bracket, e.g. "(Only FPO)", set smaller so the main words lead. With `stacked`, a long bracket gets its own line; an FPO bracket always stays beside the name. */
 export function TenderName({ name, bracketClass = "", stacked = false }: { name: string; bracketClass?: string; stacked?: boolean }) {
   const i = name.indexOf(" (");
   if (i < 0) return <>{name}</>;
   return (
     <>
       {name.slice(0, i)}{" "}
-      <span className={`${stacked && name.length - i > 8 ? "mt-2 block text-[0.6em]" : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
+      <span className={`${name.includes("FPO)") ? "text-[0.7em] whitespace-nowrap" : stacked && name.length - i > 8 ? "mt-2 block text-[0.6em]" : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
     </>
   );
 }
@@ -58,15 +66,18 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">
-              {fpoOnly ? <>Apply for Tenders <span className="text-[0.7em] whitespace-nowrap text-leaf">(FPO)</span></> : "Apply for Tenders"}
+              Apply for Tenders
+              {fpoOnly ? <span className="mt-2 block text-[0.55em] leading-none text-leaf">Only Farmer Producer Organisations (FPO)</span> : null}
             </h2>
             <p className="mt-2 max-w-[44ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
           </div>
           <div className="max-w-[46ch]">
             <p className="text-lg text-stone">
-              {fpoOnly
-                ? "Only Farmer Producer Organisations (FPO) can apply for the Food and Foods tenders. Choose yours below and apply online."
-                : "Farmer Producer Organisations (FPO) can apply for the Food and Foods tenders, and suppliers for the others. Choose your tender below and apply online."}
+              {greenFpo(
+                fpoOnly
+                  ? "Only Farmer Producer Organisations (FPO) can apply for the Food and Foods tenders. Choose yours below and apply online."
+                  : "Only Farmer Producer Organisations (FPO) can apply for the Food, Foods, Power and Water tenders, and suppliers for the others. Choose your tender below and apply online.",
+              )}
             </p>
             <p className="mt-3 inline-block rounded-2xl bg-saffron/10 px-4 py-2.5 text-forest ring-1 ring-saffron/30">
               <strong>Tender registration fee:</strong> {FEE_TEXT} for each tender application, paid online.
@@ -94,19 +105,20 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                       <TenderName name={t.name} bracketClass={l.bracket} stacked />
                     </h3>
                   </div>
-                  {tenderSub(t) ? <p className={`mt-4 text-lg font-semibold ${l.dark ? "text-paper" : "text-forest"}`}>{tenderSub(t)}</p> : null}
+                  {tenderSub(t) ? <p className={`mt-4 text-[1.3rem] leading-snug font-bold md:text-2xl ${l.dark ? "text-paper" : "text-forest"}`}>{tenderSub(t)}</p> : null}
                   {tenderLife(t) ? <p className={`mt-1 font-semibold ${l.tick}`}>{tenderLife(t)}</p> : null}
                   {t.points.length > 0 && (
-                    <ul className="mt-6 space-y-3">
-                      {t.points.map(([p, d]) => (
-                        <li key={p} className="flex gap-2.5">
-                          <Check className={`mt-1 h-4 w-4 shrink-0 ${l.tick}`} aria-hidden />
+                    <ol className="mt-6 space-y-3">
+                      {t.points.map(([p, d], n) => (
+                        <li key={p} className="flex gap-3">
+                          <span aria-hidden className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold ${l.num}`}>{n + 1}</span>
                           <span>
-                            <strong className="font-semibold">{d ? `${p}:` : p}</strong> {d ? <span className={l.text}>{d}</span> : null}
+                            <strong className="font-semibold">{d ? `${p}:` : p}</strong>{" "}
+                            {d ? <span className={l.text}>{greenFpo(d, l.dark ? "text-lime" : "text-leaf")}</span> : null}
                           </span>
                         </li>
                       ))}
-                    </ul>
+                    </ol>
                   )}
                   {packsFor[t.key] ? (
                     <div className="mt-8">
@@ -115,7 +127,7 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                     </div>
                   ) : null}
                   <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
-                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
+                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>Click here to {t.cta.charAt(0).toLowerCase() + t.cta.slice(1)}</ButtonLink>
                     <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>
                   </div>
                 </div>
@@ -130,11 +142,17 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
             <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {rest.map((t) => (
                 <li key={t.key}>
-                  <Link href={t.href} className={`lift group flex h-full items-start justify-between gap-4 rounded-[1.5rem] p-6 ${looks[t.key].card}`}>
-                    <span className="display text-[clamp(1.6rem,2.4vw,2rem)] leading-none">
-                      <TenderName name={t.name} bracketClass={looks[t.key].bracket} stacked />
+                  <Link href={t.href} className={`lift group flex h-full flex-col gap-5 rounded-[1.5rem] p-6 ${looks[t.key].card}`}>
+                    <span className="flex items-start justify-between gap-4">
+                      <span className="display text-[clamp(1.6rem,2.4vw,2rem)] leading-none">
+                        <TenderName name={t.name} bracketClass={looks[t.key].bracket} stacked />
+                        {restNote[t.key] ? <span className={`mt-2 block ${restNote[t.key]!.className}`}>{restNote[t.key]!.text}</span> : null}
+                      </span>
+                      <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                     </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    <span className="mt-auto inline-flex w-fit items-center rounded-full bg-forest px-5 py-2.5 font-semibold text-paper transition-colors group-hover:bg-leaf">
+                      Click here
+                    </span>
                   </Link>
                 </li>
               ))}

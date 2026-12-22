@@ -27,9 +27,10 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
             <p className="display mt-2 text-[clamp(2.6rem,6vw,4.2rem)] leading-[0.9] text-saffron-2">
               Kissan Ki Jawan{" "}
               {/* The dot moves with the Hindi, so it never sits alone at the end of a line. */}
-              <span className="whitespace-nowrap">
+              {/* Its own line height, so the tall Hindi letters never run into the line above. */}
+              <span className="inline-block leading-[1.3] whitespace-nowrap">
                 <span className="text-[0.55em] text-forest">•</span>{" "}
-                <span lang="hi" className="font-sans text-[0.5em] font-bold">किसान की जवान</span>
+                <span lang="hi" className="font-sans font-bold text-leaf">किसान की जवान</span>
               </span>
             </p>
             <p className="mt-3 max-w-[60ch] text-lg text-forest">

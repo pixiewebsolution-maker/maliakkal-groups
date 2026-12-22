@@ -10,6 +10,7 @@ import { TenderTracks } from "@/components/TenderTracks";
 import { PackGallery } from "@/components/PackGallery";
 import { ProjectTeam } from "@/components/ProjectTeam";
 import { FarmPhotos } from "@/components/FarmPhotos";
+import { greenFpo } from "@/components/Fpo";
 import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
 import { divisions, foodRange, homeFaqs, photo, registrations, shares, waLink, img } from "@/lib/site";
 import { advisorDivisions } from "@/lib/portal";
@@ -18,7 +19,7 @@ const tenderRegistration = {
   name: "Tender registration",
   fee: "₹2,024 + GST",
   note: "For each tender you apply for, paid online (₹2,388.32 with 18% GST)",
-  text: "For FPO (Farmer Producer Organisations) who supply Food (Ready to Eat & Drink) products or raw material for Foods (Ready to Cook), and for vendors who supply electricity, water, land, vehicles, machinery and other needs.",
+  text: "For FPO (Farmer Producer Organisations) who supply Food (Ready to Eat & Drink) products, raw material for Foods (Ready to Cook), power or water, and for vendors who supply land, vehicles, machinery and other needs.",
   href: "/registration-portal",
 };
 
@@ -109,13 +110,13 @@ export default function Home() {
     <>
       {/* Hero: the heading and what we do side by side from the same top line, then the two actions underneath both. */}
       <section className="container-x grid gap-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[2.1fr_1fr] lg:items-start lg:gap-x-12 lg:gap-y-10 lg:pt-16 lg:pb-24">
-        {/* Three columns (pointer, name, bracket), so each lines up down the page and sits level with its row. */}
+        {/* Three columns (number, name, bracket), so each lines up down the page and sits level with its row. */}
         <h1 className="rise display grid grid-cols-[auto_auto_1fr] items-center gap-x-[0.14em] sm:gap-x-[0.2em] gap-y-[0.08em] text-[clamp(2.7rem,5vw,4.5rem)] text-forest">
-          {heroLines.map(([name, what]) => (
+          {heroLines.map(([name, what], n) => (
             <Fragment key={name}>
-              <svg viewBox="0 0 10 12" aria-hidden className="mt-[0.08em] h-[0.3em] w-[0.25em] fill-saffron">
-                <path d="M0 0 10 6 0 12Z" />
-              </svg>
+              <span aria-hidden className="mt-[0.1em] grid h-[1.55em] w-[1.55em] place-items-center rounded-full bg-saffron text-[0.4em] leading-none text-white">
+                {n + 1}
+              </span>
               <span>{name} </span>
               {/* One line each; only phones are too narrow for that. */}
               <span className="text-[0.34em] leading-[1.25] text-balance text-leaf sm:pt-[0.4em] sm:text-[0.39em] sm:whitespace-nowrap lg:text-[max(0.285em,1.05rem)]">
@@ -144,7 +145,9 @@ export default function Home() {
           <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:gap-8">
             {inThePackage.map(([k, items]) => (
               <div key={k}>
-                <dt className="display text-2xl text-forest">{k}</dt>
+                <dt className="display text-2xl text-forest">
+                  {k} <span className="text-[0.75em] whitespace-nowrap text-leaf">(Retort Packing)</span>
+                </dt>
                 <dd>
                   <ul className="mt-2 space-y-1.5 text-stone">
                     {items.map(([name, inside]) => (
@@ -170,11 +173,11 @@ export default function Home() {
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
           <div className="p-8 md:p-14">
             <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4rem)]">
-              <span className="block text-[0.42em] leading-none text-lime">Only</span>
+              <span className="block text-[0.7em] leading-none text-lime">Only</span>
               Farmer Producer Organisations <span className="text-[0.55em] whitespace-nowrap text-lime">(FPO)</span>
             </h2>
             <p data-reveal className="mt-5 max-w-[52ch] text-lg text-paper/85">
-              We work only with FPO (Farmer Producer Organisations). They are at the heart of our work: we procure
+              We work only with <span className="text-lime">FPO</span> (Farmer Producer Organisations). They are at the heart of our work: we procure
               products directly from farmers&apos; organisations for our Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook) initiatives.
             </p>
             <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">
@@ -193,13 +196,13 @@ export default function Home() {
               ].map((t) => (
                 <li key={t} className="flex gap-2.5">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
-                  {t}
+                  <span>{greenFpo(t, "text-lime")}</span>
                 </li>
               ))}
             </ul>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/register" variant="light">Register your Farmer Producer Organisation (FPO)</ButtonLink>
-              <ButtonLink href="/fpos" variant="outline-light">Why FPO (Farmer Producer Organisations) work with us</ButtonLink>
+              <ButtonLink href="/register" variant="light"><span>Register your Farmer Producer Organisation (<span className="text-leaf">FPO</span>)</span></ButtonLink>
+              <ButtonLink href="/fpos" variant="outline-light"><span>Why <span className="text-lime">FPO</span> (Farmer Producer Organisations) work with us</span></ButtonLink>
             </div>
           </div>
           {/* On wide screens the four photos stack down the full height of the text, each still a wide landscape. */}
@@ -222,6 +225,7 @@ export default function Home() {
       <section className="bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div data-reveal="zoom" className="shadow-card self-center rounded-[2rem] bg-white p-6 md:p-10">
+            <p className="display mb-5 text-center text-[clamp(1.8rem,3.2vw,2.6rem)] leading-none text-forest">We Stand Together</p>
             <Image
               src="/images/site/janamithra-logo.png"
               alt="The Janamithra logo: Boss of India, with doctor, engineer, lawyer, farmer, soldier, housewife, teacher, scientist and artist around it, and Janamithra written in English, Malayalam and Hindi"
@@ -230,6 +234,7 @@ export default function Home() {
               sizes="(min-width: 1024px) 36vw, 85vw"
               className="h-auto w-full"
             />
+            <p className="display mt-5 text-center text-[clamp(1.8rem,3.2vw,2.6rem)] leading-none text-leaf">For the People</p>
           </div>
           <div className="flex flex-col justify-center">
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">About Us</h2>

@@ -1,11 +1,11 @@
 import Image from "next/image";
 
-/** What our FPO (Farmer Producer Organisations) grow, as one fixed picture in four parts: a tea estate, a vegetable farm, a fruit farm and a millet farm. */
+/** What our FPO (Farmer Producer Organisations) grow, as one fixed picture in four parts: a tea estate, a vegetable farm, a fruit farm (pineapple and other fruits) and millets and pulses. */
 const photos = [
   { image: "/images/site/fpo-tea-terraces.jpg", alt: "A tea estate: rows of bright green tea bushes on terraced hills" },
-  { image: "/images/site/fpo-vegetable-farm.jpg", alt: "A vegetable farm: long rows of cabbages growing in a field, seen from above" },
-  { image: "/images/site/fpo-fruit-orchard.jpg", alt: "A fruit farm: an apple orchard with rows of trees full of ripe red apples" },
-  { image: "/images/site/fpo-millet-field.jpg", alt: "A millet farm: a field of foxtail millet, with one ripe millet head bending over" },
+  { image: "/images/site/fpo-vegetable-garden.jpg", alt: "A vegetable farm: cabbage, cauliflower, broccoli, tomatoes, brinjal, peppers, gourds and leafy greens growing in rows" },
+  { image: "/images/site/fpo-fruit-farm.jpg", alt: "A fruit farm: pineapples in front, with jackfruit, pomegranate, guava, papaya, mango, banana, grapes, strawberries and watermelon" },
+  { image: "/images/site/fpo-millets-pulses.jpg", alt: "Millets and pulses: pearl millet, sorghum and foxtail millet growing beside pulse plants, with a wooden tray of millets, green gram, chickpeas and lentils" },
 ];
 
 /** With `stack`, the photos sit one under another on wide screens instead of two by two. */
