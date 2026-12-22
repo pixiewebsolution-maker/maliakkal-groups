@@ -3,13 +3,13 @@ import Link from "next/link";
 
 /**
  * The Maliakkal brand card is the logo. Its master is assets/images/brand-logo.png
- * (the logo, assets/brand/logo.jpg, with the white around it cut away);
+ * (the logo the client sent on 22-12-2026, with the white around it cut away);
  * scripts/optimize-images.mjs builds the sizes the site serves.
  */
 export const brandCard = {
   src: "/images/brand-logo.png",
-  width: 1295,
-  height: 790,
+  width: 1303,
+  height: 799,
   alt: "Maliakkal Groups brand card: One Nation One Price 24, Agri Mall 24, Mala Johnson, DG of the Maliakkal Foundation, and Maliakkal International Group Pvt. Ltd around an orange cross, with the phone number +91 73 73 831 831, maliakkalgroup.com and helpworldwide24@gmail.com",
 };
 

@@ -10,7 +10,6 @@ import { TenderTracks } from "@/components/TenderTracks";
 import { PackGallery } from "@/components/PackGallery";
 import { ProjectTeam } from "@/components/ProjectTeam";
 import { FarmPhotos } from "@/components/FarmPhotos";
-import { BrandCard } from "@/components/Logo";
 import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
 import { divisions, foodRange, homeFaqs, photo, registrations, shares, waLink, img } from "@/lib/site";
 import { advisorDivisions } from "@/lib/portal";
@@ -223,7 +222,14 @@ export default function Home() {
       <section className="bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div data-reveal="zoom" className="shadow-card self-center rounded-[2rem] bg-white p-6 md:p-10">
-            <BrandCard className="h-auto w-full" sizes="(min-width: 1024px) 36vw, 85vw" />
+            <Image
+              src="/images/site/janamithra-logo.png"
+              alt="The Janamithra logo: Boss of India, with doctor, engineer, lawyer, farmer, soldier, housewife, teacher, scientist and artist around it, and Janamithra written in English, Malayalam and Hindi"
+              width={1242}
+              height={1242}
+              sizes="(min-width: 1024px) 36vw, 85vw"
+              className="h-auto w-full"
+            />
           </div>
           <div className="flex flex-col justify-center">
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">About Us</h2>
