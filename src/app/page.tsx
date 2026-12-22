@@ -186,20 +186,20 @@ export default function Home() {
               necessary documentation.
             </p>
             <p data-reveal className="mt-4 max-w-[52ch] text-paper/80">Payments will be processed securely through banks.</p>
-            <ul data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ol data-reveal-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
                 "We will provide production cost + 50% profit margin.",
                 "Transparent disclosure of production costs.",
                 "Raw materials for Food (Ready to Eat & Drink) & Foods (Ready to Cook).",
                 "Secure payments through banks.",
                 "New FPO (Farmer Producer Organisations) are welcome worldwide.",
-              ].map((t) => (
-                <li key={t} className="flex gap-2.5">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-lime" aria-hidden />
+              ].map((t, n) => (
+                <li key={t} className="flex gap-3">
+                  <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-forest">{n + 1}</span>
                   <span>{greenFpo(t, "text-lime")}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/register" variant="light"><span>Register your Farmer Producer Organisation (<span className="text-leaf">FPO</span>)</span></ButtonLink>
               <ButtonLink href="/fpos" variant="outline-light"><span>Why <span className="text-lime">FPO</span> (Farmer Producer Organisations) work with us</span></ButtonLink>
