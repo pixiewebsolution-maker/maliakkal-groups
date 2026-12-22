@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { greenFpo } from "./Fpo";
 import { PackGallery } from "./PackGallery";
@@ -66,7 +65,7 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">
-              Apply for Tenders
+              Apply for Tenders{fpoOnly ? " (Food & Foods)" : null}
               {fpoOnly ? <span className="mt-2 block text-[0.55em] leading-none text-leaf">Only Farmer Producer Organisations (FPO)</span> : null}
             </h2>
             <p className="mt-2 max-w-[44ch] text-lg font-semibold text-forest">{ONLY_WAY}</p>
@@ -127,8 +126,11 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
                     </div>
                   ) : null}
                   <div className={`flex flex-wrap gap-3 ${extra ? "pt-8" : wide ? "mt-auto pt-6" : "mt-auto pt-8"}`}>
-                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"}>{t.cta}</ButtonLink>
-                    <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "outline-light" : "outline"}>Terms &amp; conditions and details</ButtonLink>
+                    {/* Both buttons look the same and open the same page: the tender, with its terms further down. */}
+                    <ButtonLink href={t.href} variant={l.dark ? "light" : "primary"} plain>
+                      Click here to {t.cta.charAt(0).toLowerCase() + t.cta.slice(1)}
+                    </ButtonLink>
+                    <ButtonLink href={`${t.href}#terms`} variant={l.dark ? "light" : "primary"}>Terms &amp; conditions and details</ButtonLink>
                   </div>
                 </div>
                 {extra}
@@ -139,19 +141,17 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
         {rest.length > 0 && (
           <div className="mt-10">
             <h3 className="text-xl font-semibold text-forest">Other tenders, each on its own page</h3>
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            {/* One row each, so the note sits on the right of the tender's name. */}
+            <ul className="mt-4 grid gap-4">
               {rest.map((t) => (
                 <li key={t.key}>
-                  <Link href={t.href} className={`lift group flex h-full flex-col gap-5 rounded-[1.5rem] p-6 ${looks[t.key].card}`}>
-                    <span className="flex items-start justify-between gap-4">
-                      <span className="display text-[clamp(1.6rem,2.4vw,2rem)] leading-none">
-                        <TenderName name={t.name} bracketClass={looks[t.key].bracket} stacked />
-                        {restNote[t.key] ? <span className={`mt-2 block ${restNote[t.key]!.className}`}>{restNote[t.key]!.text}</span> : null}
-                      </span>
-                      <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                  <Link href={t.href} className={`lift group grid items-center gap-x-8 gap-y-4 rounded-[1.5rem] p-6 md:grid-cols-[auto_1fr_auto] ${looks[t.key].card}`}>
+                    <span className="display text-[clamp(1.6rem,2.4vw,2rem)] leading-none">
+                      <TenderName name={t.name} bracketClass={looks[t.key].bracket} stacked />
                     </span>
+                    {restNote[t.key] ? <span className={`display text-[clamp(1.6rem,2.4vw,2rem)] leading-none`}><span className={`lg:whitespace-nowrap ${restNote[t.key]!.className}`}>{restNote[t.key]!.text}</span></span> : <span className="hidden md:block" />}
                     {/* Looks the same on every card, and stays dark green when pointed at. */}
-                    <span className="mt-auto inline-flex w-fit flex-wrap items-center gap-x-1.5 rounded-full bg-forest px-6 py-3 text-[0.98rem] font-semibold text-paper">
+                    <span className="inline-flex w-fit shrink-0 flex-wrap items-center gap-x-1.5 rounded-full bg-forest px-6 py-3 text-[0.98rem] font-semibold text-paper">
                       <span className="whitespace-nowrap">Click here -</span>
                       <span>{t.cta}</span>
                     </span>

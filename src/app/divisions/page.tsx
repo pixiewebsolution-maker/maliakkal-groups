@@ -65,7 +65,7 @@ export default function DivisionsPage() {
                     </span>
                   ) : null}
                   {d.org ? <span className={`mt-2 block text-[0.6em] ${dark ? "text-lime" : "text-leaf"}`}>{d.org}</span> : null}
-                  {d.note ? <span className={`mt-2 block text-[0.5em] ${dark ? "text-lime" : "text-leaf"}`}>{d.note}</span> : null}
+                  {d.note ? <span className={`mt-2 block text-[0.6em] ${dark ? "text-lime" : "text-leaf"}`}>{d.note}</span> : null}
                 </h2>
                 <p className={`mt-5 max-w-[52ch] text-lg ${dark ? "text-paper/80" : "text-stone"}`}>{d.body}</p>
                 <ul data-reveal-stagger className="mt-6 space-y-2.5">

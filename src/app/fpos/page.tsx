@@ -9,6 +9,7 @@ import { moreFaqs, sectors, site, waLink } from "@/lib/site";
 import { MAX_UPLOAD_MB, REPLY_DAYS, foodProducts, tenderTracks } from "@/lib/portal";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
+import { FpoSignUp } from "@/components/FpoSignUp";
 
 export const metadata: Metadata = {
   title: "FPO (Farmer Producer Organisations)",
@@ -56,7 +57,7 @@ export default function FposPage() {
         image={sectors[0].image}
         alt={sectors[0].alt}
       >
-        <ButtonLink href="/register">Register your Farmer Producer Organisation (FPO)</ButtonLink>
+        <ButtonLink href="#register" plain>For registering your Farmer Producer Organisation (FPO) click here</ButtonLink>
         <ButtonLink href="/tenders" variant="outline">See open tenders</ButtonLink>
       </PageHero>
 
@@ -119,7 +120,8 @@ export default function FposPage() {
 
       <TenderTracks only={["fpo", "foods"]} />
 
-      <section className="bg-paper-2">
+      {/* The sign-up form is here, so the FPO details and registering are one page. */}
+      <section id="register" className="scroll-mt-28 bg-paper-2">
         <div className="container-x py-20 md:py-28">
           <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">How to register your Farmer Producer Organisation (FPO)</h2>
           <ol data-reveal-stagger className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -131,8 +133,17 @@ export default function FposPage() {
               </li>
             ))}
           </ol>
-          <div data-reveal className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/register">Register your Farmer Producer Organisation (FPO)</ButtonLink>
+          <div className="shadow-card mt-10 grid gap-8 rounded-[2rem] bg-paper p-7 md:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+            <div>
+              <h3 className="display text-[clamp(2rem,3.2vw,2.8rem)] text-forest">Create your account</h3>
+              <p className="mt-3 max-w-[40ch] text-stone">
+                Step 1. Then complete your registration: your Farmer Producer Organisation (FPO), team, qualification, two
+                referees and documents.
+              </p>
+            </div>
+            <FpoSignUp />
+          </div>
+          <div data-reveal className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={waLink("Hello, we are a Farmer Producer Organisation (FPO) and would like to supply Maliakkal Groups.")} variant="outline">
               Ask on WhatsApp
             </ButtonLink>

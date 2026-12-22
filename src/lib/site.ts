@@ -75,6 +75,7 @@ export const site = {
 export const consultancy = {
   name: "Pixie Webs LLP",
   address: "Vidya Nagar, Vidya Nagar Colony, Kalamassery, Kochi, Keralam 682022, India",
+  /** Not shown for now, as the client asked. To come back later as "+91-484-2274201/73 73 831 831". */
   landline: "0484 2274201",
   landlineHref: "tel:+914842274201",
 };
@@ -312,7 +313,7 @@ export const shares = {
 
 /** The nine management divisions, shown at the bottom of every page. */
 export const managementDivisions = {
-  title: "Our Nine Management Divisions",
+  title: "Our Nine Departments and Management",
   intro:
     "Our operations are structured across nine divisions, working together to ensure effective management, sustainable development and public welfare.",
   items: [
@@ -326,6 +327,8 @@ export const managementDivisions = {
     ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating Christian churches."],
     ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors."],
   ] as [string, string][],
+  /** After the nine, numbered "9+1". */
+  extra: { number: "9+1", name: "NGO (Under Construction)" },
 };
 
 /** Who runs the projects: each partner's role and responsibilities. */
@@ -341,7 +344,7 @@ export const projectTeam: { org: string; role: string; duties: string[] }[] = [
     ],
   },
   {
-    org: "Group 4S (Ex-Military Teams)",
+    org: "Group 4S (Ex-Military Teams) worldwide",
     role: "Management and supervision",
     duties: [
       "Supervise production units and quality control",
@@ -375,7 +378,7 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹124.", href: "/projects/food" },
+  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹148.", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
@@ -411,10 +414,10 @@ export const foodRange = {
   /** The bucket the Food & Foods packs are given out in. */
   bucket: { image: "/images/site/bucket-we-serve.png", alt: "The Food (Ready to Eat & Drink) & Foods (Ready to Cook) bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus, the words \"we serve food and foods\" and the Bible verse Matthew 11:28" },
   /** The package: five products and the bucket. */
-  price: 124,
+  price: 148,
   itemPrice: 24,
-  /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹4 = ₹124. */
-  bucketPrice: 4,
+  /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹28 = ₹148. */
+  bucketPrice: 28,
   /** The five packs and the bucket, shown together: the bucket behind, the packs in front. */
   set: { image: "/images/site/food-bucket-set.jpg", alt: "The Food (Ready to Eat & Drink) set: the bucket behind, and in front the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
   bplPrice: 24,
@@ -580,6 +583,9 @@ export const foodItems = {
 
 
 /** Registrations other than tenders, each with its own form. */
+/** The Advisory Board terms and conditions, linked from each Advisory Board division. */
+export const advisoryTermsPdf = "/assets/trust-advisory-board-terms-and-conditions.pdf";
+
 export const registrations = [
   {
     name: "Advisory Board",
@@ -589,8 +595,9 @@ export const registrations = [
     href: "/registration-portal/advisory-board",
   },
   {
-    name: "BPL family",
-    fee: "₹24",
+    name: "BPL family for subsidised products",
+    /** No price shown on this card, as the client asked. */
+    fee: "",
     note: "For the full Food (Ready to Eat & Drink) package, for life, once your documents are verified",
     text: "For families below the poverty line. Register online or through a participating local Christian church under the supervision of our authorised Group 4S (Ex-Military Teams) representatives.",
     href: "/registration-portal/bpl-family",
@@ -633,7 +640,7 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "The full package, with every Food product in one kit, is ₹124, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
+    a: "The full package, with every Food product in one kit, is ₹148, the same price everywhere: One Nation One Price. Registered BPL families pay just ₹24 for the whole package.",
   },
   {
     q: "How do BPL families get the package for ₹24?",

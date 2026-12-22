@@ -115,8 +115,12 @@ export default function RegistrationPortalPage() {
             {registrations.map((r) => (
               <li key={r.name} className="shadow-card flex flex-col rounded-[1.5rem] border border-line bg-paper p-8">
                 <h3 className="display text-3xl text-forest">{r.name}</h3>
-                <p className="display mt-4 text-5xl text-leaf">{r.fee}</p>
-                <p className="mt-1 text-sm text-stone">{r.note}</p>
+                {r.fee ? (
+                  <>
+                    <p className="display mt-4 text-5xl text-leaf">{r.fee}</p>
+                    <p className="mt-1 text-sm text-stone">{r.note}</p>
+                  </>
+                ) : null}
                 <p className="mt-5 text-stone">{r.text}</p>
                 <div className="mt-auto pt-8">
                   <ButtonLink href={r.href}>Register: {r.name}</ButtonLink>

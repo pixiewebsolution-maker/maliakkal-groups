@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export type Pack = { name: string; image: string; alt: string };
 
@@ -69,10 +69,6 @@ export function PackGallery({ packs, cols = 3, match = false, row = false, sizes
                   <ChevronLeft className="h-6 w-6" aria-hidden />
                 </button>
               )}
-              <button type="button" onClick={() => setOpen(null)} className="inline-flex h-12 items-center gap-2 rounded-full bg-paper px-5 font-semibold text-forest hover:bg-lime">
-                <X className="h-5 w-5" aria-hidden />
-                Close
-              </button>
               {packs.length > 1 && (
                 <button type="button" onClick={() => step(1)} className="grid h-12 w-12 place-items-center rounded-full bg-paper text-forest hover:bg-lime" aria-label="Next pack">
                   <ChevronRight className="h-6 w-6" aria-hidden />

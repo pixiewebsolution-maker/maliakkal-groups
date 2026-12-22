@@ -11,16 +11,8 @@ import { ProjectTeam } from "@/components/ProjectTeam";
 import { FarmPhotos } from "@/components/FarmPhotos";
 import { greenFpo } from "@/components/Fpo";
 import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
-import { divisions, foodRange, homeFaqs, photo, registrations, shares, waLink, img } from "@/lib/site";
+import { advisoryTermsPdf, divisions, foodRange, homeFaqs, photo, registrations, waLink, img } from "@/lib/site";
 import { advisorDivisions } from "@/lib/portal";
-
-const tenderRegistration = {
-  name: "Tender registration",
-  fee: "₹2,024 + GST",
-  note: "For each tender you apply for, paid online (₹2,388.32 with 18% GST)",
-  text: "For FPO (Farmer Producer Organisations) who supply Food (Ready to Eat & Drink) products, raw material for Foods (Ready to Cook), power or water, and for vendors who supply land, vehicles, machinery and other needs.",
-  href: "/registration-portal",
-};
 
 /** The two packages you can buy, with what's in each and how the price adds up. */
 const f = foodRange;
@@ -200,8 +192,8 @@ export default function Home() {
               ))}
             </ol>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/register" variant="light"><span>Register your Farmer Producer Organisation (<span className="text-leaf">FPO</span>)</span></ButtonLink>
-              <ButtonLink href="/fpos" variant="outline-light"><span>Why <span className="text-lime">FPO</span> (Farmer Producer Organisations) work with us</span></ButtonLink>
+              <ButtonLink href="/fpos#register" variant="light" plain><span>For registering your Farmer Producer Organisation (<span className="text-leaf">FPO</span>) click here</span></ButtonLink>
+              <ButtonLink href="/fpos" variant="light" plain>If you want details click here</ButtonLink>
             </div>
           </div>
           {/* On wide screens the four photos stack down the full height of the text, each still a wide landscape. */}
@@ -277,7 +269,6 @@ export default function Home() {
           </p>
           <div className="flex shrink-0 flex-wrap gap-3">
             <ButtonLink href="/registration-portal/bpl-family">Register a BPL family</ButtonLink>
-            <ButtonLink href="/projects/food" variant="outline">See every pack</ButtonLink>
           </div>
         </div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
@@ -327,7 +318,7 @@ export default function Home() {
                     </div>
                   </dl>
                   <p className="mt-4 text-paper/85">
-                    Or buy any single item for <strong className="text-paper">₹{p.itemPrice}</strong>.
+                    Or buy any single item for <strong className="text-paper">₹{p.itemPrice}</strong> (Except Transport and Taxes).
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3 border-t border-paper/15 pt-5">
                     <ButtonLink href={waLink(`Hello, I would like to buy the ${p.name} ${p.kind} kit for ₹${p.price}.`)} variant="light">Purchase, ₹{p.price}</ButtonLink>
@@ -416,10 +407,10 @@ export default function Home() {
                     </span>
                   ) : null}
                   {d.org ? <span className="mt-1 block text-[0.6em] text-leaf">{d.org}</span> : null}
-                  {d.note ? <span className="mt-1 block text-[0.55em] text-leaf">{d.note}</span> : null}
+                  {d.note ? <span className="mt-1 block text-[0.65em] text-leaf">{d.note}</span> : null}
                 </span>
                 )}
-                <span className="max-w-[46ch] text-stone">{d.summary}</span>
+                <span className="max-w-[46ch] text-lg text-stone md:text-xl">{d.summary}</span>
                 <span className="relative hidden h-24 w-36 overflow-hidden rounded-2xl md:block">
                   <Image src={img(d.image, 400)} alt="" fill sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </span>
@@ -445,8 +436,11 @@ export default function Home() {
       </section>
 
       {/* Leadership: the small logo only. */}
-      <section aria-label="Leadership" className="container-x flex justify-center py-14 md:py-16">
+      <section aria-label="Leadership" className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-14 md:py-16">
         <MalaJohnsonLogo />
+        <p className="display text-[clamp(1.6rem,2.6vw,2.2rem)] text-forest">
+          NGO <span className="text-leaf">(Under Construction)</span>
+        </p>
       </section>
 
       {/* Get involved */}
@@ -462,7 +456,6 @@ export default function Home() {
               {[
                 ["Choose how to take part", "Tender registration, the Advisory Board, a BPL family, or share investment."],
                 ["Pay the Fee for Tenders", "₹2,024 + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024, after we confirm."],
-                ["Hear back from our team", "We review every application and call you with next steps."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-5">
                   <span className="display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-lime text-2xl text-forest">{i + 1}</span>
@@ -475,7 +468,7 @@ export default function Home() {
             </ol>
           </div>
           <ul data-reveal-stagger className="grid content-start gap-4">
-            {[tenderRegistration, ...registrations].map((r) =>
+            {registrations.map((r) =>
               r.href === "/registration-portal/advisory-board" ? (
               // The Advisory Board, with Power, Water, Food and Foods shown as four separate choices.
               <li key={r.name} className="rounded-[1.5rem] border border-line bg-paper-2 p-7">
@@ -487,17 +480,22 @@ export default function Home() {
                 <p className="mt-2 text-sm text-stone/80">{r.note}</p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {Object.entries(advisorDivisions).map(([key, label]) => (
-                    <li key={key}>
-                      <Link
-                        href={`${r.href}?division=${key}`}
-                        className="lift group flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-paper p-5 hover:border-leaf/50"
-                      >
+                    <li key={key} className="flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-paper p-5">
+                      <Link href={`${r.href}?division=${key}`} className="group flex flex-col gap-3">
                         <span className="display text-2xl leading-tight text-forest group-hover:text-leaf">
-                          {label.split(" (")[0]}
+                          {label.split(" (")[0]} <span className="text-base text-leaf">for public</span>
                           {label.includes("(") ? <span className="block text-base text-leaf">({label.split(" (")[1]}</span> : null}
                         </span>
-                        <span className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">Register</span>
+                        <span className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 group-hover:text-leaf">Register</span>
                       </Link>
+                      <a
+                        href={advisoryTermsPdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-semibold text-leaf underline decoration-leaf underline-offset-4 hover:text-forest"
+                      >
+                        Click here for terms and conditions
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -507,10 +505,10 @@ export default function Home() {
                 <Link href={r.href} className="lift group block rounded-[1.5rem] border border-line bg-paper-2 p-7 hover:border-leaf/50">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="display text-3xl text-forest group-hover:text-leaf">{r.name}</h3>
-                    <p className="display text-3xl text-leaf">{r.fee}</p>
+                    {r.fee ? <p className="display text-3xl text-leaf">{r.fee}</p> : null}
                   </div>
                   <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
-                  <p className="mt-2 text-sm text-stone/80">{r.note}</p>
+                  {r.fee ? <p className="mt-2 text-sm text-stone/80">{r.note}</p> : null}
                   <span className="mt-4 inline-block font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
                     Register
                   </span>
@@ -518,27 +516,6 @@ export default function Home() {
               </li>
               ),
             )}
-            <li id="shares" className="scroll-mt-28 rounded-[1.5rem] bg-forest p-7 text-paper">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 className="display text-3xl text-lime">Share investment</h3>
-                <p className="display text-3xl">From 1.24 paise</p>
-              </div>
-              <p className="mt-3 max-w-[52ch] text-paper/85">
-                Take part in our projects by investing in shares. {shares.text}
-              </p>
-              <dl className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                {shares.facts.map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="text-sm text-paper/70">{k}</dt>
-                    <dd className="font-semibold">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href={waLink(shares.interestText)} variant="light">I&apos;m interested in shares</ButtonLink>
-                <ButtonLink href="/membership" variant="outline-light">Membership includes share investment</ButtonLink>
-              </div>
-            </li>
           </ul>
         </div>
       </section>
