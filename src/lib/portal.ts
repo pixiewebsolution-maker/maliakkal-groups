@@ -386,7 +386,7 @@ export const tenderTracks = {
   foods: {
     key: "foods",
     name: "Tender for Foods (Only. FPO)",
-    sub: "Raw Material for Foods (Ready to Cook).",
+    sub: "Raw Material for Foods (Ready to Cook • Retort Packing).",
     short: "Foods (FPO) tenders",
     cta: "Apply for Foods tenders",
     href: "/tenders/foods-raw-materials",

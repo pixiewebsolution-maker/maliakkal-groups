@@ -340,7 +340,7 @@ export default function Home() {
                 <h3 className="display text-5xl text-forest">{p.name}</h3>
                 {/* Written the same way as the hero: (what it is • what it holds). */}
                 <p className="mt-1 text-lg font-semibold text-leaf">
-                  ({p.kind.slice(1, -1)} • {p.note})
+                  ({p.kind.slice(1, -1)} • Retort Packing • {p.note})
                 </p>
                 {p.life ? <p className="mt-1 font-semibold text-forest">{p.life}</p> : null}
                 <p className="mt-3 text-lg text-forest">{p.plain}</p>
