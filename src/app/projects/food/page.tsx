@@ -4,7 +4,7 @@ import { Apple, Camera, Carrot, Check, Church, Flame, Leaf, Package, Sun, Video 
 import { PackGallery } from "@/components/PackGallery";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
-import { bplBenefits, foodRange, photo, retort, site, waLink } from "@/lib/site";
+import { bplBenefits, foodRange, retort, site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
@@ -64,8 +64,9 @@ export default function FoodPage() {
       <PageHero
         title="Food (Ready to Eat & Drink) & Foods (Ready to Cook)"
         intro={`Healthy food for all, made by FPO (Farmer Producer Organisations) and retort packed. Food (Ready to Eat & Drink) is ${rupees(f.itemPrice)} (Except Transport and Taxes) an item, for a complete meal. Foods (Ready to Cook) is dehydrated items of ${f.foods.weight} each at ${rupees(f.foods.itemPrice)} (Except Transport and Taxes), ${rupees(f.foods.price)} for the full package (Except Transport and Taxes). Registered BPL families get the full Food (Ready to Eat & Drink) package for just ${rupees(f.bplPrice)} (Except Transport and Taxes), and the full Foods (Ready to Cook) package for ${rupees(f.foods.bplPrice)} (Except Transport and Taxes).`}
-        image={photo("1589778655375-3e622a9fc91c")}
-        alt="A thali of rice, flatbread and small bowls of curries"
+        image={f.set.image}
+        alt={f.set.alt}
+        portrait
       >
         <ButtonLink href={orderLink}>Order on WhatsApp</ButtonLink>
         <ButtonLink href="/projects/food-security" variant="outline">Global Food Security Mission</ButtonLink>
