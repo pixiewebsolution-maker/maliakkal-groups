@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/Button";
 import { VendorButtons } from "@/components/VendorButtons";
 import { registrations } from "@/lib/site";
 import { getOpenTenders } from "@/lib/server/data";
-import { MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/portal";
+import { ADVISORY_FEE_NOTE, MAX_UPLOAD_MB, REPLY_DAYS, formatDate, productCategories } from "@/lib/portal";
 
 export const metadata: Metadata = {
   title: "Tender registration portal",
@@ -118,13 +118,13 @@ export default function RegistrationPortalPage() {
                 {r.fee ? (
                   <>
                     <p className="display mt-4 text-5xl text-leaf">{r.fee}</p>
-                    <p className="mt-1 font-semibold text-leaf">(Except Transport and Taxes)</p>
+                    <p className="mt-1 font-semibold text-leaf">{ADVISORY_FEE_NOTE}</p>
                     <p className="mt-1 text-sm text-stone">{r.note}</p>
                   </>
                 ) : null}
                 <p className="mt-5 text-stone">{r.text}</p>
                 <div className="mt-auto pt-8">
-                  <ButtonLink href={r.href}>Register: {r.name}</ButtonLink>
+                  <ButtonLink href={r.href}>Register: {r.short}</ButtonLink>
                 </div>
               </li>
             ))}

@@ -20,7 +20,7 @@ const joinText = "Hello, I would like to join Kissan Ki Jawan.";
 export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
-      <section aria-labelledby="kisan-ki-jawan-band" className="border-t border-line bg-paper-2">
+      <section id="motive" aria-labelledby="kisan-ki-jawan-band" className="scroll-mt-20 border-t border-line bg-paper-2">
         <div className="container-x flex flex-col gap-6 py-10 md:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 id="kisan-ki-jawan-band" className="display text-[clamp(1.9rem,3.6vw,2.8rem)] leading-none text-forest">Our Motive</h2>
@@ -39,7 +39,6 @@ export function KisanKiJawan({ compact = false }: { compact?: boolean }) {
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
             <ButtonLink href="/fpos#kisan-ki-jawan">See the roles</ButtonLink>
-            <ButtonLink href={waLink(joinText)} variant="outline">Join on WhatsApp</ButtonLink>
           </div>
         </div>
       </section>

@@ -153,8 +153,10 @@ export function requiredDocuments(p: { applicantType?: string | null; gstNumber?
 
 /** Non-refundable Advisory Board registration fee, paid after we confirm the application. */
 export const ADVISORY_FEE = "₹2,024";
-/** The same fee inside a sentence, with the client's price note. */
-export const ADVISORY_FEE_TEXT = `${ADVISORY_FEE} (Except Transport and Taxes)`;
+/** The Advisory Board fee's own note: there is no transport in a registration fee, so only taxes. */
+export const ADVISORY_FEE_NOTE = "(Except Taxes)";
+/** The same fee inside a sentence, with its note. */
+export const ADVISORY_FEE_TEXT = `${ADVISORY_FEE} ${ADVISORY_FEE_NOTE}`;
 
 export const advisorCategories = {
   legal: "Legal",

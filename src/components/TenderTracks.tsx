@@ -34,7 +34,7 @@ export function TenderName({ name, bracketClass = "", stacked = false }: { name:
   return (
     <>
       {name.slice(0, i)}{" "}
-      <span className={`${name.includes("FPO)") ? "text-[0.7em] whitespace-nowrap" : stacked && name.length - i > 8 ? "mt-2 block text-[0.6em]" : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
+      <span className={`${name.includes("FPO)") ? "text-[0.7em] whitespace-nowrap" : stacked && name.length - i > 8 ? `mt-2 block ${name.includes("(Water from Air)") ? "text-[0.9em]" : "text-[0.6em]"}` : "text-[0.55em] whitespace-nowrap"} ${bracketClass}`}>{name.slice(i + 1)}</span>
     </>
   );
 }
@@ -64,7 +64,7 @@ export function TenderTracks({ className = "", beside = {}, only }: { className?
       <div className="container-x py-16 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="tender-tracks" className="display text-[clamp(2.4rem,5vw,4rem)] text-forest">
+            <h2 id="tender-tracks" className="scroll-mt-28 display text-[clamp(2.4rem,5vw,4rem)] text-forest">
               Apply for Tenders{fpoOnly ? " (Food & Foods)" : null}
               {fpoOnly ? <span className="mt-2 block text-[0.55em] leading-none text-leaf">Only Farmer Producer Organisations (FPO)</span> : null}
             </h2>

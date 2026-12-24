@@ -12,7 +12,7 @@ import { FarmPhotos } from "@/components/FarmPhotos";
 import { greenFpo } from "@/components/Fpo";
 import { MalaJohnsonLogo } from "@/components/MalaJohnsonLogo";
 import { advisoryTermsPdf, divisions, foodRange, homeFaqs, registrations, waLink, img } from "@/lib/site";
-import { advisorDivisions } from "@/lib/portal";
+import { ADVISORY_FEE_NOTE, advisorDivisions } from "@/lib/portal";
 
 /** The two packages you can buy, with what's in each and how the price adds up. */
 const f = foodRange;
@@ -96,6 +96,21 @@ const heroLines: [string, string][] = [
   ["Water", "Clean Alkaline Water from the Air"],
 ];
 
+/** Every section of this page, in order, for the guide near the top: [section id, name]. */
+const pageGuide: [string, string][] = [
+  ["products", "What's in Food & Foods"],
+  ["motive", "Our Motive: Kissan Ki Jawan"],
+  ["fpo", "FPO details and sign-up"],
+  ["tender-tracks", "Apply for Tenders"],
+  ["about", "About Us"],
+  ["buy", "Buy Food & Foods"],
+  ["divisions", "Our four divisions"],
+  ["team", "Who runs the projects"],
+  ["work-with-us", "Advisory Board & BPL family"],
+  ["questions", "Questions people ask"],
+  ["donate", "Help others: donate"],
+];
+
 export default function Home() {
   return (
     <>
@@ -124,28 +139,44 @@ export default function Home() {
         </p>
         <div className="rise-2 lg:col-span-2">
           <div className="flex flex-wrap items-center gap-3">
-            <ButtonLink href="/divisions">See what we do</ButtonLink>
+            {/* One button, as the client asked. It goes to the kits, with the divisions right after them. */}
             <ButtonLink href="#buy" variant="donate">
-              Purchase &amp; Donate Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook)
+              <span>See what we do, Purchase &amp; Donate Food (Ready to Eat &amp; Drink) &amp; Foods (Ready to Cook)</span>
             </ButtonLink>
           </div>
           <p className="rise-2 mt-3 max-w-[50ch] text-stone">
             Buy Food (Ready to Eat &amp; Drink) packages and give them to families in need yourself.
           </p>
+          {/* Shows what is where on this page. */}
+          <nav aria-labelledby="page-guide" className="mt-8 rounded-[1.5rem] border border-line bg-paper-2 p-5 md:p-7">
+            <h2 id="page-guide" className="display text-3xl text-forest">Guide to this page</h2>
+            <p className="mt-1 text-lg text-stone">Click a name to go straight to that section.</p>
+            <ol className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+              {pageGuide.map(([id, label], n) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="group flex items-center gap-3 py-1.5 text-lg font-semibold text-forest hover:text-leaf">
+                    <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-base font-bold text-lime">{n + 1}</span>
+                    <span className="underline decoration-leaf/50 underline-offset-4 group-hover:decoration-leaf">{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
           {/* What's in each package: three columns, one item per row. */}
-          <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:gap-8">
+          <dl id="products" className="mt-10 grid scroll-mt-28 gap-8 md:grid-cols-3">
             {inThePackage.map(([k, items]) => (
               <div key={k}>
-                <dt className="display text-2xl text-forest">
-                  {k} <span className="text-[0.75em] whitespace-nowrap text-leaf">(Retort Packing)</span>
+                <dt className="display text-[clamp(2.2rem,3vw,2.7rem)] text-forest">
+                  {k}{" "}
+                  <span className="block text-[0.62em] leading-tight text-leaf">(Retort Packing{k === "Ready to Cook" ? " • Raw Material of Natural Food" : ""})</span>
                 </dt>
                 <dd>
-                  <ol className="mt-2 space-y-1.5 text-stone">
+                  <ol className="mt-4 space-y-3 text-stone">
                     {items.map(([name, inside], n) => (
                       <li key={name} className="flex gap-2.5">
-                        <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-forest">{n + 1}</span>
+                        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime font-bold text-forest">{n + 1}</span>
                         <span>
-                          <span className="font-semibold text-forest">{name}</span> <span className="text-sm">({inside})</span>
+                          <span className="text-xl font-semibold text-forest">{name}</span> <span className="text-lg">({inside})</span>
                         </span>
                       </li>
                     ))}
@@ -160,7 +191,7 @@ export default function Home() {
       <KisanKiJawan compact />
 
       {/* FPO (Farmer Producer Organisations) */}
-      <section className="container-x pt-16 md:pt-20">
+      <section id="fpo" className="scroll-mt-16 container-x pt-16 md:pt-20">
         <div className="shadow-card grid overflow-hidden rounded-[2rem] bg-forest text-paper lg:grid-cols-[1.1fr_1fr]">
           <div className="p-8 md:p-14">
             <h2 data-reveal className="display max-w-[16ch] text-[clamp(2.4rem,5vw,4rem)]">
@@ -208,7 +239,7 @@ export default function Home() {
       <TenderTracks only={["fpo", "foods"]} />
 
       {/* About us */}
-      <section className="bg-paper-2">
+      <section id="about" className="scroll-mt-20 bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div data-reveal="zoom" className="shadow-card self-center rounded-[2rem] bg-white p-6 md:p-10">
             <p className="display mb-5 text-center text-[clamp(1.8rem,3.2vw,2.6rem)] leading-none text-forest">We Stand Together</p>
@@ -386,7 +417,7 @@ export default function Home() {
       </section>
 
       {/* Divisions */}
-      <section className="container-x py-20 md:py-28">
+      <section id="divisions" className="scroll-mt-20 container-x py-20 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four divisions, one purpose</h2>
           <p className="max-w-[44ch] text-stone">
@@ -417,7 +448,7 @@ export default function Home() {
                   {d.note ? <span className="mt-1 block text-[0.65em] text-leaf">{d.note}</span> : null}
                 </span>
                 )}
-                <span className="max-w-[46ch] text-lg text-stone md:text-xl">{d.summary}</span>
+                <span className={`max-w-[46ch] text-lg md:text-xl ${d.slug === "maliakkal-international-group" ? "font-semibold text-saffron-2" : "text-stone"}`}>{d.summary}</span>
                 <span className="relative hidden h-24 w-36 overflow-hidden rounded-2xl md:block">
                   <Image src={img(d.image, 400)} alt="" fill sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </span>
@@ -428,7 +459,7 @@ export default function Home() {
       </section>
 
       {/* Who runs the projects */}
-      <section className="bg-forest text-paper">
+      <section id="team" className="scroll-mt-20 bg-forest text-paper">
         <div className="container-x py-20 md:py-28">
           <div>
             <h2 className="display text-[clamp(2rem,4vw,3.2rem)]">Who runs the projects</h2>
@@ -442,16 +473,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Leadership: the small logo only. */}
-      <section aria-label="Leadership" className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-14 md:py-16">
-        <MalaJohnsonLogo />
-        <p className="display text-[clamp(1.6rem,2.6vw,2.2rem)] text-forest">
-          NGO <span className="text-leaf">(Under Construction)</span>
-        </p>
-      </section>
-
       {/* Get involved */}
-      <section className="container-x pb-20 md:pb-28">
+      <section id="work-with-us" className="scroll-mt-20 container-x py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Work with us</h2>
@@ -462,7 +485,7 @@ export default function Home() {
             <ol data-reveal-stagger className="mt-10 space-y-6">
               {[
                 ["Choose how to take part", "Tender registration, the Advisory Board, a BPL family, or share investment."],
-                ["Pay the Fee for Tenders", "₹2,024 (Except Transport and Taxes) + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024 (Except Transport and Taxes), after we confirm."],
+                ["Pay the Fee for Tenders", "₹2,024 (Except Transport and Taxes) + 18% GST for each tender you apply for, paid online. The Advisory Board has its own fee: ₹2,024 (Except Taxes), after we confirm."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-5">
                   <span className="display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-lime text-2xl text-forest">{i + 1}</span>
@@ -482,7 +505,7 @@ export default function Home() {
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="display text-3xl text-forest">{r.name}</h3>
                   <p className="display text-3xl text-leaf">
-                    {r.fee} <span className="inline-block text-base">(Except Transport and Taxes)</span>
+                    {r.fee} <span className="inline-block text-base">{ADVISORY_FEE_NOTE}</span>
                   </p>
                 </div>
                 <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
@@ -493,7 +516,8 @@ export default function Home() {
                       <Link href={`${r.href}?division=${key}`} className="group flex flex-col gap-3">
                         <span className="display text-2xl leading-tight text-forest group-hover:text-leaf">
                           {label.split(" (")[0]} <span className="text-base text-leaf">for public</span>
-                          {label.includes("(") ? <span className="block text-base text-leaf">({label.split(" (")[1]}</span> : null}
+                          {/* The same words as beside each name at the top of the page. */}
+                          <span className="mt-1 block text-lg leading-snug text-leaf">({heroLines.find(([name]) => name.toLowerCase() === key)?.[1]})</span>
                         </span>
                         <span className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 group-hover:text-leaf">Register</span>
                       </Link>
@@ -515,7 +539,7 @@ export default function Home() {
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="display text-3xl text-forest group-hover:text-leaf">{r.name}</h3>
                     {r.fee ? <p className="display text-3xl text-leaf">
-                    {r.fee} <span className="inline-block text-base">(Except Transport and Taxes)</span>
+                    {r.fee} <span className="inline-block text-base">{ADVISORY_FEE_NOTE}</span>
                   </p> : null}
                   </div>
                   <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
@@ -532,7 +556,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-paper-2">
+      <section id="questions" className="scroll-mt-20 bg-paper-2">
         <div className="container-x grid gap-12 py-20 md:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Questions people ask</h2>
@@ -555,7 +579,7 @@ export default function Home() {
       </section>
 
       {/* Donate */}
-      <section className="container-x py-20 md:py-28">
+      <section id="donate" className="scroll-mt-20 container-x py-20 md:py-28">
         <div className="shadow-card relative isolate overflow-hidden rounded-[2rem] bg-forest">
           <Image src={img("/images/site/help-others.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-65" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/30 to-transparent" />

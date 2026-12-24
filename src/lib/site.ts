@@ -184,7 +184,7 @@ export const divisions: Division[] = [
     name: "Mala Johnson",
     badge: "DG",
     org: "Maliakkal Foundation",
-    summary: "Public charitable trust, NGO (under construction), serving the deserving community with drinking water, food and livelihood.",
+    summary: "A public charitable trust, NGO (under construction), serving the deserving community with drinking water, food and livelihood.",
     body: "A public charitable trust and NGO, now under construction. Led by Mala Johnson, DG of the Maliakkal Foundation, it directs donations to where they are needed most.",
     points: ["Drinking water and food for families", "Livelihood support for families", "Meals and food at ₹24 (Except Transport and Taxes) for BPL families"],
     image: photo("1488521787991-ed7bbaae773c"),
@@ -589,13 +589,16 @@ export const advisoryTermsPdf = "/assets/trust-advisory-board-terms-and-conditio
 export const registrations = [
   {
     name: "Advisory Board",
+    short: "Advisory Board",
     fee: "₹2,024",
     note: "Non-refundable registration fee",
     text: "Join the board that guides our projects and helps us reach the communities that need us.",
     href: "/registration-portal/advisory-board",
   },
   {
-    name: "BPL family for subsidised products",
+    name: "Registration for BPL family for subsidised products",
+    /** For the button, which already starts with "Register". */
+    short: "BPL family for subsidised products",
     /** No price shown on this card, as the client asked. */
     fee: "",
     note: "For the full Food (Ready to Eat & Drink) package, for life, once your documents are verified",
@@ -698,7 +701,7 @@ export const moreFaqs = {
     },
     {
       q: "Are registration fees refundable?",
-      a: "No. Registration fees, such as ₹2,024 (Except Transport and Taxes) for the Advisory Board, are not refundable.",
+      a: "No. Registration fees, such as ₹2,024 (Except Taxes) for the Advisory Board, are not refundable.",
     },
   ],
 

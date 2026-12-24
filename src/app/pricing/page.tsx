@@ -114,7 +114,7 @@ export default function PricingPage() {
           body: (
             <PriceTable
               rows={[
-                ["Trust Advisory Board registration, paid on enrolment (Except Transport and Taxes)", ADVISORY_FEE],
+                ["Trust Advisory Board registration, paid on enrolment (Except Taxes)", ADVISORY_FEE],
                 ["BPL family registration", "No charge"],
                 ["Vendor registration on the tender portal", "No charge"],
               ]}

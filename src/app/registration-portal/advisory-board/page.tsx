@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SimpleHero } from "@/components/SimpleHero";
 import { AdvisorForm } from "@/components/RegistrationForms";
-import { ADVISORY_FEE, ADVISORY_FEE_TEXT, REPLY_DAYS, advisorCategories } from "@/lib/portal";
+import { ADVISORY_FEE, ADVISORY_FEE_NOTE, ADVISORY_FEE_TEXT, REPLY_DAYS, advisorCategories } from "@/lib/portal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function AdvisoryBoardPage() {
           <div className="rounded-[1.5rem] bg-forest p-7 text-paper">
             <p className="text-paper/75">Registration fee</p>
             <p className="display mt-1 text-5xl text-lime">{ADVISORY_FEE}</p>
-            <p className="mt-1">(Except Transport and Taxes)</p>
+            <p className="mt-1">{ADVISORY_FEE_NOTE}</p>
             <p className="mt-1 text-sm text-paper/75">Non-refundable. Paid online or by bank transfer after we confirm your application.</p>
           </div>
           <div className="rounded-[1.5rem] border border-line bg-paper-2 p-7">
