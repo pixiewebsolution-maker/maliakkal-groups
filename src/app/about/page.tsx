@@ -31,7 +31,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="A group built to serve"
-        intro={`First registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Four divisions share that work from Mala, Thrissur.`}
+        intro={`First registered on Airport Road, Ernakulam, we are a non-profit, charitable organisation working to bring the best possible things to people in need at affordable costs. Five divisions share that work from Mala, Thrissur.`}
         image="/images/site/janamithra-logo.png"
         alt="The Janamithra logo: Boss of India, with doctor, engineer, lawyer, farmer, soldier, housewife, teacher, scientist and artist around it, and Janamithra written in English, Malayalam and Hindi"
         contain
@@ -130,7 +130,7 @@ export default function AboutPage() {
         <div className="container-x py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four divisions</h2>
+              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Five divisions</h2>
               <ul data-reveal-stagger className="mt-8 divide-y divide-line border-y border-line">
                 {divisions.map((d) => (
                   <li key={d.slug} className="flex items-center justify-between gap-4 py-4">
@@ -145,7 +145,7 @@ export default function AboutPage() {
               </ul>
             </div>
             <div>
-              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four ventures</h2>
+              <h2 data-reveal className="display text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Five ventures</h2>
               <ul data-reveal-stagger className="mt-8 divide-y divide-line border-y border-line">
                 {sectors.map((s) => (
                   <li key={s.name} className="py-4">
@@ -156,6 +156,12 @@ export default function AboutPage() {
                     <span className="block text-stone">{s.text}</span>
                   </li>
                 ))}
+                <li className="py-4">
+                  <a href="/divisions#indian-post-office" className="text-lg font-semibold text-forest hover:text-leaf">
+                    Indian Post Office Franchise
+                  </a>
+                  <span className="block text-sm font-semibold text-leaf">Coming soon</span>
+                </li>
               </ul>
             </div>
           </div>

@@ -137,6 +137,19 @@ docker compose up -d --build
 
 Database changes run automatically when the new version starts.
 
+### Coming soon page
+
+On the Droplet, every address shows only a "Coming soon" page, including login, the vendor portal and admin.
+Vercel is not affected and shows the full site. Data, uploads, backups and Razorpay's payment messages carry on.
+
+To open the site to everyone, put this in `.env` on the server:
+
+```bash
+COMING_SOON=false
+```
+
+Then run `docker compose up -d`. To hide it again, remove the line (or set it to `true`) and run the same command.
+
 ### 7. Automatic updates with GitHub Actions
 
 Once this is set up, every push to `main` updates the live site by itself. GitHub first runs the type check

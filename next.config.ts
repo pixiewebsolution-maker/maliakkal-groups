@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   experimental: {
     // Tender applications carry an EMD proof and up to 5 documents of 10 MB each.
     serverActions: { bodySizeLimit: "70mb" },
-    // src/proxy.ts runs on /portal and /admin, where documents are uploaded.
+    // src/proxy.ts also runs on /portal and /admin, where documents are uploaded.
     proxyClientMaxBodySize: "70mb",
   },
   // Images never go through Vercel's on-demand optimiser (it has a monthly cap):

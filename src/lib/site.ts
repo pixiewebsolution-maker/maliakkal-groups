@@ -155,8 +155,9 @@ export type Division = {
   summary: string;
   body: string;
   points: string[];
-  image: string;
-  alt: string;
+  /** Left out for a division that has no photo yet; an envelope is shown instead. */
+  image?: string;
+  alt?: string;
 };
 
 export const divisions: Division[] = [
@@ -200,6 +201,14 @@ export const divisions: Division[] = [
     image: photo("1521791136064-7986c2920216"),
     alt: "Two people shaking hands across a table",
   },
+  {
+    slug: "indian-post-office",
+    name: "Indian Post Office Franchise",
+    badge: "Coming soon",
+    summary: "Coming soon.",
+    body: "Our Indian Post Office franchise is coming soon.",
+    points: [],
+  },
 ];
 
 /** The four main projects: Food, Foods, Power and Water. */
@@ -217,7 +226,7 @@ export const sectors = [
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "(Ready to Cook)",
-    text: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹530 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
+    text: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹534 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
@@ -256,7 +265,7 @@ export const projects = [
   {
     slug: "foods",
     name: "Foods (Ready to Cook)",
-    short: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹530 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
+    short: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹534 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     fit: "contain",
@@ -317,15 +326,15 @@ export const managementDivisions = {
   intro:
     "Our operations are structured across nine divisions, working together to ensure effective management, sustainable development and public welfare.",
   items: [
-    ["Food (Ready to Eat & Drink)", "Ready-to-eat food and ready-to-drink beverages."],
-    ["Foods (Ready to Cook)", "Ready-to-cook food products."],
-    ["Power", "Renewable energy solutions."],
-    ["Water", "Production of clean, alkaline drinking water from air."],
-    ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination."],
-    ["Group 4S (Ex-Military Teams)", "Management, supervision, monitoring and security."],
-    ["Pixie Webs LLP", "Administration & consultancy."],
-    ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating Christian churches."],
-    ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors."],
+    ["Food (Ready to Eat & Drink)", "Ready-to-eat food and ready-to-drink beverages: noodles, vegetable pickle, dehydrated mixed fruits, immunity tea and immunity black coffee. Retort packed, so nothing needs cooking or a fridge."],
+    ["Foods (Ready to Cook)", "Ready-to-cook food products, the raw material of natural food: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, in 1 kg packs."],
+    ["Power", "Renewable energy solutions from sun and wind, with battery storage and the silent E-Generator that replaces diesel generators."],
+    ["Water", "Production of clean, alkaline drinking water from air. The machines make up to 1000 litres a day, with no well, river or pipeline."],
+    ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination. Farmers' organisations grow and make our Food & Foods, and are paid the production cost plus a 50% profit margin."],
+    ["Group 4S (Ex-Military Teams)", "Management, supervision, monitoring and security. They supervise production units and quality, check raw materials and packing, and oversee BPL family registrations."],
+    ["Pixie Webs LLP", "Administration & consultancy. They run the website, the tender portal and online registrations, keep the records, and give technical support."],
+    ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating Christian churches. They help people who can't register online and give food packages to registered BPL families."],
+    ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors. The company runs manufacturing and supply, and works with vendors under supply agreements."],
   ] as [string, string][],
   /** After the nine, numbered "9+1". */
   extra: { number: "9+1", name: "NGO (Under Construction)" },
@@ -353,7 +362,7 @@ export const projectTeam: { org: string; role: string; duties: string[] }[] = [
     ],
   },
   {
-    org: "Pixie Webs Group",
+    org: "Pixie Webs LLP",
     role: "Administration and consultation",
     duties: [
       "Run the website, the tender portal and online registrations",
@@ -418,18 +427,18 @@ export const foodRange = {
   itemPrice: 24,
   /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹34 = ₹154. */
   bucketPrice: 34,
-  /** The five packs and the bucket, shown together: the bucket behind, the packs in front. */
-  set: { image: "/images/site/food-bucket-set.jpg", alt: "The Food (Ready to Eat & Drink) set: the bucket behind, and in front the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
+  /** The five packs and both sides of the bucket, shown together: the buckets behind, the packs in front. */
+  set: { image: "/images/site/food-kit-set.jpg", alt: "The Food (Ready to Eat & Drink) set: behind, both sides of the bucket, one with \"we serve food and foods\" and Matthew 11:28, the other with Acts 16:31 and Acts 4:12; in front, the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
   bplPrice: 24,
   /** Foods (Ready to Cook): items of 1 kg each. */
   foods: {
     itemPrice: 124,
     weight: "1 kg",
-    price: 530,
+    price: 534,
     bplPrice: 124,
-    /** The bucket and packing: 4 × ₹124 = ₹496, plus ₹34 = ₹530. */
-    bucketPrice: 34,
-    set: { image: "/images/site/foods-bucket-set.jpg", alt: "The Foods (Ready to Cook) set: the bucket behind, and in front the Mixed Rice, Dehydrated Vegetables, Mixed Millets & Pulses and Dehydrated Fruits packs, 1 kg and ₹124 each" },
+    /** The bucket and packing: 4 × ₹124 = ₹496, plus ₹38 = ₹534. */
+    bucketPrice: 38,
+    set: { image: "/images/site/foods-kit-set.jpg", alt: "The Foods (Ready to Cook) set: behind, both sides of the bucket, one with \"we serve food and foods\" and Matthew 11:28, the other with Acts 16:31 and Acts 4:12; in front, the Mixed Rice, Dehydrated Vegetables, Mixed Millets & Pulses and Dehydrated Fruits packs, 1 kg and ₹124 each" },
   },
   /** Proposed, depending on the product and the validated preservation process. */
   shelfLife: { min: 5, max: 25, text: "Proposed shelf life: a minimum of 5 years and a maximum of 25 years, depending on the product and validated preservation process." },
@@ -511,7 +520,7 @@ export const foodRange = {
   foodsDetails: [
     ["Price per item", "₹124 (Except Transport and Taxes)"],
     ["Net weight per item", "1 kg"],
-    ["Full package (every item)", "₹530 (Except Transport and Taxes)"],
+    ["Full package (every item)", "₹534 (Except Transport and Taxes)"],
     ["Registered BPL families", "₹124 (Except Transport and Taxes) for the full package"],
     ["Product type", "Ready to cook"],
     ["Packaging", "Retort packaging"],
@@ -609,7 +618,7 @@ export const registrations = [
 
 /** Documents copied from the old site into public/assets. */
 export const downloads = [
-  { name: "NCND agreement", format: "Word", size: "111 KB", file: "/assets/ncnd-agreement.docx", warn: true },
+  { name: "NCND agreement", format: "PDF", size: "1.3 MB", file: "/assets/ncnd-agreement.pdf", warn: true },
   { name: "MOU template", format: "Word", size: "15 KB", file: "/assets/mou-template.docx", warn: true },
   { name: "Dealer Authorisation Certificate template", format: "PDF", size: "234 KB", file: "/assets/authorized-dealer-certificate.pdf" },
   { name: "Duties and responsibilities of service providers", format: "PDF", size: "145 KB", file: "/assets/duties-and-responsibilities-service-provider.pdf" },
@@ -624,7 +633,7 @@ export const bankDetailsFile = { file: "/assets/bank-details.pdf", size: "97 KB"
 export const homeFaqs = [
   {
     q: "What is Maliakkal International Group Pvt. Ltd?",
-    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson), it runs four ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (Ready to Eat & Drink) at food.maliakkalgroup.com, and Foods (Ready to Cook) at foods.maliakkalgroup.com.",
+    a: "Maliakkal International Group Pvt. Ltd is the company behind our trade and manufacturing in India and abroad. Together with Food & Foods 24, One Nation One Price 24 and the Maliakkal Foundation (DG: Mala Johnson), it runs five ventures: Power (power.maliakkalgroup.com), Water (water.maliakkalgroup.com), Food (Ready to Eat & Drink) at food.maliakkalgroup.com, Foods (Ready to Cook) at foods.maliakkalgroup.com, and an Indian Post Office franchise, which is coming soon.",
   },
   {
     q: "Can FPO (Farmer Producer Organisations) supply to Maliakkal Groups?",

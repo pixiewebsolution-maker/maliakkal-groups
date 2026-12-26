@@ -9,7 +9,7 @@ import { bplBenefits, foodRange, retort, site, waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)",
   description:
-    "Food (Ready to Eat & Drink): ₹24 each, individually packed in one kit for a complete meal, ₹154 (Except Transport and Taxes). Foods (Ready to Cook): dehydrated items, 1 kg each at ₹124, ₹530 for the full package (Except Transport and Taxes). Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods (Except Transport and Taxes).",
+    "Food (Ready to Eat & Drink): ₹24 each, individually packed in one kit for a complete meal, ₹154 (Except Transport and Taxes). Foods (Ready to Cook): dehydrated items, 1 kg each at ₹124, ₹534 for the full package (Except Transport and Taxes). Retort packed, with a proposed shelf life of 5 to 25 years. BPL families: ₹24 for Food, ₹124 for Foods (Except Transport and Taxes).",
   alternates: { canonical: "/projects/food" },
 };
 

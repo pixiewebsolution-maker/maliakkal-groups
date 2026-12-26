@@ -22,7 +22,7 @@ export function Footer() {
             <h2 className="display mb-4 text-xl text-paper">Our Brand</h2>
             <Logo className="h-auto w-full max-w-[17rem]" sizes="272px" />
             <p className="mt-5 max-w-[34ch]">
-              Four divisions working {site.tagline.toLowerCase()}.
+              Five divisions working {site.tagline.toLowerCase()}.
             </p>
           </div>
 

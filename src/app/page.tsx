@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { ButtonLabel, ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
@@ -88,12 +88,12 @@ const inThePackage: [string, [string, string][]][] = [
   ],
 ];
 
-/** The four projects in the hero heading, each with the words beside it. */
-const heroLines: [string, string][] = [
-  ["Food", "Ready to Eat & Drink • Immunity Tea & Immunity Black Coffee"],
-  ["Foods", "Ready to Cook • Raw Material of Natural Food"],
-  ["Power", "Renewable Energy • Solar and Wind"],
-  ["Water", "Clean Alkaline Water from the Air"],
+/** The four projects in the hero heading: name, the words beside it, and the page its "Click here" opens. */
+const heroLines: [string, string, string][] = [
+  ["Food", "Ready to Eat & Drink • Immunity Tea & Immunity Black Coffee", "/projects/food#ready-to-eat"],
+  ["Foods", "Ready to Cook • Raw Material of Natural Food", "/projects/food#ready-to-cook"],
+  ["Power", "Renewable Energy • Solar and Wind", "/projects/power"],
+  ["Water", "Clean Alkaline Water from the Air", "/projects/water"],
 ];
 
 /** Every section of this page, in order, for the guide near the top: [section id, name]. */
@@ -104,7 +104,7 @@ const pageGuide: [string, string][] = [
   ["tender-tracks", "Apply for Tenders"],
   ["about", "About Us"],
   ["buy", "Buy Food & Foods"],
-  ["divisions", "Our four divisions"],
+  ["divisions", "Our five divisions"],
   ["team", "Who runs the projects"],
   ["work-with-us", "Advisory Board & BPL family"],
   ["questions", "Questions people ask"],
@@ -118,7 +118,7 @@ export default function Home() {
       <section className="container-x grid gap-8 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[2.1fr_1fr] lg:items-start lg:gap-x-12 lg:gap-y-10 lg:pt-16 lg:pb-24">
         {/* Three columns (number, name, bracket), so each lines up down the page and sits level with its row. */}
         <h1 className="rise display grid grid-cols-[auto_auto_1fr] items-center gap-x-[0.14em] sm:gap-x-[0.2em] gap-y-[0.08em] text-[clamp(2.7rem,5vw,4.5rem)] text-forest">
-          {heroLines.map(([name, what], n) => (
+          {heroLines.map(([name, what, href], n) => (
             <Fragment key={name}>
               <span aria-hidden className="mt-[0.1em] grid h-[1.55em] w-[1.55em] place-items-center rounded-full bg-saffron text-[0.4em] leading-none text-white">
                 {n + 1}
@@ -127,6 +127,12 @@ export default function Home() {
               {/* One line each; only phones are too narrow for that. */}
               <span className="text-[0.34em] leading-[1.25] text-balance text-leaf sm:pt-[0.4em] sm:text-[0.39em] sm:whitespace-nowrap lg:text-[max(0.285em,1.05rem)]">
                 ({what})
+                <Link
+                  href={href}
+                  className="mt-1.5 block w-fit rounded-full bg-forest px-4 py-1.5 font-sans text-base leading-tight font-semibold tracking-normal text-paper normal-case transition-colors hover:bg-leaf"
+                >
+                  Click here<span className="sr-only"> for {name}</span>
+                </Link>
               </span>
             </Fragment>
           ))}
@@ -277,7 +283,7 @@ export default function Home() {
             </p>
             <dl data-reveal-stagger className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-8">
               {[
-                ["4", "Ventures"],
+                ["5", "Ventures"],
                 ["24×7", "Customer care"],
               ].map(([v, l]) => (
                 <div key={l} className="flex flex-col-reverse justify-end gap-1.5">
@@ -306,16 +312,6 @@ export default function Home() {
         </div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
-            {/* The other side of the bucket, with the two Bible verses. */}
-            <div data-reveal="zoom" className="shadow-card relative mb-8 aspect-[1122/1402] w-full max-w-[24rem] overflow-hidden rounded-[2rem]">
-              <Image
-                src={img("/images/site/bucket-bible-verses.webp", 800)}
-                alt="The other side of the bucket, with two Bible verses. Believe in the Lord Jesus, and then you will be saved, with your household. Acts 16:31. And there is no salvation in any other. For there is no other name under heaven given to men, by which it is necessary for us to be saved. Acts 4:12."
-                fill
-                sizes="(min-width: 640px) 24rem, 90vw"
-                className="object-cover"
-              />
-            </div>
             <h2 id="buy-heading" data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
             <p className="display mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Kit, One Meal</p>
           </div>
@@ -429,7 +425,7 @@ export default function Home() {
       {/* Divisions */}
       <section id="divisions" className="scroll-mt-20 container-x py-20 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Four divisions, one purpose</h2>
+          <h2 data-reveal className="display max-w-[14ch] text-[clamp(2.6rem,5.5vw,4.6rem)] text-forest">Five divisions, one purpose</h2>
           <p className="max-w-[44ch] text-stone">
             Each division answers one everyday need. Together they make food, farming and fair trade work for ordinary
             families.
@@ -461,7 +457,11 @@ export default function Home() {
                 )}
                 <span className={`max-w-[46ch] text-lg md:text-xl ${d.slug === "maliakkal-international-group" ? "font-semibold text-saffron-2" : "text-stone"}`}>{d.summary}</span>
                 <span className="relative hidden h-24 w-36 overflow-hidden rounded-2xl md:block">
-                  <Image src={img(d.image, 400)} alt="" fill sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  {d.image ? (
+                    <Image src={img(d.image, 400)} alt="" fill sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  ) : (
+                    <span className="grid h-full place-items-center bg-forest text-lime"><Mail className="h-10 w-10" aria-hidden /></span>
+                  )}
                 </span>
               </Link>
             </li>
@@ -595,12 +595,8 @@ export default function Home() {
           <div className="flex min-h-[32rem] flex-col justify-end p-8 md:p-14 [&_p]:[text-shadow:0_1px_12px_rgb(0_0_0/0.6)]">
             <p className="display text-[clamp(4.5rem,15vw,12rem)] leading-[0.82] text-paper">Help others</p>
             <p className="display mt-3 text-[clamp(1.6rem,3.5vw,2.6rem)] text-lime">For poor families</p>
-            <div data-reveal className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <p className="max-w-[52ch] text-lg text-paper/85">
-                We find poor families and hand them food: Food (Ready to Eat & Drink) and Foods (Ready to Cook). Every donation puts
-                more packs in the hands of a family that needs them.
-              </p>
-              <ButtonLink href="/donate" variant="donate" className="shrink-0 px-8 py-4 text-center text-lg">
+            <div data-reveal className="mt-8">
+              <ButtonLink href="/donate" variant="donate" className="px-8 py-4 text-center text-lg">
                 Donate now for Food (Ready to Eat & Drink) & Foods (Ready to Cook) for deserving poor families
               </ButtonLink>
             </div>
