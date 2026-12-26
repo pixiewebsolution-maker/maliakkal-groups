@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
-import { ButtonLink } from "@/components/Button";
+import { ButtonLabel, ButtonLink } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { KisanKiJawan } from "@/components/KisanKiJawan";
 import { TenderTracks } from "@/components/TenderTracks";
@@ -434,6 +434,7 @@ export default function Home() {
               >
                 {d.slug === "maliakkal-foundation" ? (
                   <span className="transition-[translate] duration-300 group-hover:translate-x-2">
+                    <span className="display mb-3 block text-[clamp(1.5rem,2.4vw,2rem)] text-leaf">Charity is our mission</span>
                     <MalaJohnsonLogo className="w-64 md:w-72" />
                   </span>
                 ) : (
@@ -519,7 +520,7 @@ export default function Home() {
                           {/* The same words as beside each name at the top of the page. */}
                           <span className="mt-1 block text-lg leading-snug text-leaf">({heroLines.find(([name]) => name.toLowerCase() === key)?.[1]})</span>
                         </span>
-                        <span className="font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 group-hover:text-leaf">Register</span>
+                        <ButtonLabel>Register</ButtonLabel>
                       </Link>
                       <a
                         href={advisoryTermsPdf}
@@ -544,9 +545,7 @@ export default function Home() {
                   </div>
                   <p className="mt-3 max-w-[52ch] text-stone">{r.text}</p>
                   {r.fee ? <p className="mt-2 text-sm text-stone/80">{r.note}</p> : null}
-                  <span className="mt-4 inline-block font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4">
-                    Register
-                  </span>
+                  <ButtonLabel className="mt-5">Register</ButtonLabel>
                 </Link>
               </li>
               ),
@@ -581,7 +580,7 @@ export default function Home() {
       {/* Donate */}
       <section id="donate" className="scroll-mt-20 container-x py-20 md:py-28">
         <div className="shadow-card relative isolate overflow-hidden rounded-[2rem] bg-forest">
-          <Image src={img("/images/site/help-others.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-65" />
+          <Image src={img("/images/site/help-others-children.webp", 1600)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-65" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest via-forest/30 to-transparent" />
           <div className="flex min-h-[32rem] flex-col justify-end p-8 md:p-14 [&_p]:[text-shadow:0_1px_12px_rgb(0_0_0/0.6)]">
             <p className="display text-[clamp(4.5rem,15vw,12rem)] leading-[0.82] text-paper">Help others</p>

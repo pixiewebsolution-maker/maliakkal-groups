@@ -19,7 +19,7 @@ export function Footer() {
       <footer className="bg-forest-2 text-paper/80">
         <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.2fr_0.8fr_1fr_1fr_1.25fr] xl:gap-10">
           <div>
-            <h2 className="display mb-4 text-xl text-paper">Our Logo</h2>
+            <h2 className="display mb-4 text-xl text-paper">Our Brand</h2>
             <Logo className="h-auto w-full max-w-[17rem]" sizes="272px" />
             <p className="mt-5 max-w-[34ch]">
               Four divisions working {site.tagline.toLowerCase()}.

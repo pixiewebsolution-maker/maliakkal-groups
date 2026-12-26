@@ -106,7 +106,7 @@ export default function PrivacyPage() {
                 <li>with delivery partners, such as couriers and India Post, to deliver your order</li>
                 <li>with our hosting provider, DigitalOcean, which stores the website&apos;s data for us</li>
                 <li>
-                  with our project partners, such as Group 4S (Ex-Military Teams), who check BPL registrations, and Pixie Webs, who run the
+                  with our project partners, such as Group 4S (Ex-Military Teams), who check BPL registrations, and Pixie Webs LLP, who run the
                   website and tender portal, only as far as their work needs
                 </li>
                 <li>with government authorities, when the law requires it</li>

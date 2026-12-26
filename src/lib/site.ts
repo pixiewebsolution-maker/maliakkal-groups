@@ -217,7 +217,7 @@ export const sectors = [
     name: "Foods",
     web: "foods.maliakkalgroup.com",
     kind: "(Ready to Cook)",
-    text: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
+    text: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹530 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     alt: "The four Foods (Ready to Cook) packs: mixed millets and pulses, mixed rice, dehydrated vegetables and dehydrated fruits, each 1 kg for ₹124",
@@ -256,7 +256,7 @@ export const projects = [
   {
     slug: "foods",
     name: "Foods (Ready to Cook)",
-    short: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹524 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
+    short: "Dehydrated items, 1 kg each at ₹124 (Except Transport and Taxes): mixed millets and pulses, mixed rice, vegetables and fruits. ₹530 (Except Transport and Taxes) for the full package, ₹124 for registered BPL families (Except Transport and Taxes). Retort packed.",
     href: "/projects/food#ready-to-cook",
     image: "/images/site/foods-range-packs.jpg",
     fit: "contain",
@@ -323,7 +323,7 @@ export const managementDivisions = {
     ["Water", "Production of clean, alkaline drinking water from air."],
     ["FPO (Farmer Producer Organisation)", "Agricultural production, manufacturing and worldwide project coordination."],
     ["Group 4S (Ex-Military Teams)", "Management, supervision, monitoring and security."],
-    ["Pixie Webs", "Administration & consultancy."],
+    ["Pixie Webs LLP", "Administration & consultancy."],
     ["Christian Churches Worldwide", "Public registration, product purchases and charity distribution through participating Christian churches."],
     ["Maliakkal International Group Pvt. Ltd.", "Corporate governance and finalisation of the Board of Directors."],
   ] as [string, string][],
@@ -378,7 +378,7 @@ export const productLines = [
   { name: "AWG Water", text: "Safe drinking water from the atmosphere, up to 1000 litres a day.", href: "/projects/water#generator" },
   { name: "E-Generator", text: "Battery-powered, silent and emission-free generators from 24 kWh to 124 kWh.", href: "/projects/e-generator" },
   { name: "iBOI Fresh Chicken & Meat", text: "Quality frozen meat processed and packed by Meat Products of India Ltd, a Government of Kerala undertaking.", href: "https://www.iboi24.com/iboi-fresh-chicken/page-59412472" },
-  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹148 (Except Transport and Taxes).", href: "/projects/food" },
+  { name: "Food (Ready to Eat & Drink) & Foods (Ready to Cook)", text: "Organic ready-to-eat and ready-to-cook food, retort packed. The full Food kit is ₹154 (Except Transport and Taxes).", href: "/projects/food" },
   { name: "iBOI Home", text: "Products for the home.", href: "/homeboi" },
   { name: "iBOI Agro & Organic Farming (AgriBOI)", text: "Inputs and produce from organic and traditional farming.", href: "/agriboi" },
   { name: "iBOI Power", text: "Clean energy projects: wind and sun.", href: "/projects/power" },
@@ -414,10 +414,10 @@ export const foodRange = {
   /** The bucket the Food & Foods packs are given out in. */
   bucket: { image: "/images/site/bucket-we-serve.png", alt: "The Food (Ready to Eat & Drink) & Foods (Ready to Cook) bucket: a clear plastic bucket with a lid and handle, with a picture of Jesus, the words \"we serve food and foods\" and the Bible verse Matthew 11:28" },
   /** The package: five products and the bucket. */
-  price: 148,
+  price: 154,
   itemPrice: 24,
-  /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹28 = ₹148. */
-  bucketPrice: 28,
+  /** The bucket and packing: 5 × ₹24 = ₹120, plus ₹34 = ₹154. */
+  bucketPrice: 34,
   /** The five packs and the bucket, shown together: the bucket behind, the packs in front. */
   set: { image: "/images/site/food-bucket-set.jpg", alt: "The Food (Ready to Eat & Drink) set: the bucket behind, and in front the Immunity Tea, Herbal Black Coffee, Noodles, Vegetable Pickle and Dehydrated Mixed Fruits packs, ₹24 each" },
   bplPrice: 24,
@@ -425,10 +425,10 @@ export const foodRange = {
   foods: {
     itemPrice: 124,
     weight: "1 kg",
-    price: 524,
+    price: 530,
     bplPrice: 124,
-    /** The bucket and packing: 4 × ₹124 = ₹496, plus ₹28 = ₹524. */
-    bucketPrice: 28,
+    /** The bucket and packing: 4 × ₹124 = ₹496, plus ₹34 = ₹530. */
+    bucketPrice: 34,
     set: { image: "/images/site/foods-bucket-set.jpg", alt: "The Foods (Ready to Cook) set: the bucket behind, and in front the Mixed Rice, Dehydrated Vegetables, Mixed Millets & Pulses and Dehydrated Fruits packs, 1 kg and ₹124 each" },
   },
   /** Proposed, depending on the product and the validated preservation process. */
@@ -511,7 +511,7 @@ export const foodRange = {
   foodsDetails: [
     ["Price per item", "₹124 (Except Transport and Taxes)"],
     ["Net weight per item", "1 kg"],
-    ["Full package (every item)", "₹524 (Except Transport and Taxes)"],
+    ["Full package (every item)", "₹530 (Except Transport and Taxes)"],
     ["Registered BPL families", "₹124 (Except Transport and Taxes) for the full package"],
     ["Product type", "Ready to cook"],
     ["Packaging", "Retort packaging"],
@@ -643,7 +643,7 @@ export const homeFaqs = [
 export const productFaqs = [
   {
     q: "How much does the Food (Ready to Eat & Drink) package cost?",
-    a: "The full package, with every Food product in one kit, is ₹148 (Except Transport and Taxes), the same price everywhere: One Nation One Price (Except Transport and Taxes). Registered BPL families pay just ₹24 (Except Transport and Taxes) for the whole package.",
+    a: "The full package, with every Food product in one kit, is ₹154 (Except Transport and Taxes), the same price everywhere: One Nation One Price (Except Transport and Taxes). Registered BPL families pay just ₹24 (Except Transport and Taxes) for the whole package.",
   },
   {
     q: "How do BPL families get the package for ₹24 (Except Transport and Taxes)?",
