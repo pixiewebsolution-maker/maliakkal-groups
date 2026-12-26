@@ -306,10 +306,20 @@ export default function Home() {
         </div>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
           <div>
+            {/* The other side of the bucket, with the two Bible verses. */}
+            <div data-reveal="zoom" className="shadow-card relative mb-8 aspect-[1122/1402] w-full max-w-[24rem] overflow-hidden rounded-[2rem]">
+              <Image
+                src={img("/images/site/bucket-bible-verses.webp", 800)}
+                alt="The other side of the bucket, with two Bible verses. Believe in the Lord Jesus, and then you will be saved, with your household. Acts 16:31. And there is no salvation in any other. For there is no other name under heaven given to men, by which it is necessary for us to be saved. Acts 4:12."
+                fill
+                sizes="(min-width: 640px) 24rem, 90vw"
+                className="object-cover"
+              />
+            </div>
             <h2 id="buy-heading" data-reveal className="display max-w-[14ch] text-[clamp(2.8rem,6vw,5rem)] text-forest">Healthy Food for All</h2>
             <p className="display mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] text-leaf">One Kit, One Meal</p>
           </div>
-          <div className="max-w-[52ch] text-lg text-stone lg:pt-2">
+          <div className="max-w-[52ch] text-lg text-stone lg:self-end">
             <p className="text-xl text-forest">
               Buy a kit for your family, or buy it and donate it to a family in need. You can see everything in each kit
               below.
